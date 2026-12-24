@@ -42,7 +42,7 @@ footer{text-align:center;color:#6d6484;margin-top:24px}
 <h2>3. Cadangan Google Drive opsional</h2>
 <p>Upami anjeun milih nyambungkeun Google Drive, Vault nganggo login resmi Google sareng idin anu paling heureut, <code>drive.appdata</code>. Idin ieu ngan masihan aksés ka folder khusus aplikasi (<i>appDataFolder</i>) dina Drive anjeun sorangan, sanés sadaya file Drive anjeun.</p>
 <p>Anu diunggah ngan file cadangan anu <b>tetep terenkripsi</b>. Master password sareng eusi vault anu kabuka henteu dikirim ka Google. File cadangan henteu katingali dina daptar Drive biasa sareng ngan aplikasi ieu anu tiasa ngaksésna nganggo idin anu anjeun pasihkeun.</p>
-<p>Token aksés Google dianggo kanggo sesi anu aktip sareng tiasa disimpen samentara dina <i>sessionStorage</i> tab browser; token dipupus nalika vault dikonci atanapi sambungan diputuskeun. Google ngolah login sareng file numutkeun kawijakan privasi Google.</p>
+<p>Token aksés Google ngan aya dina memori halaman anu aktip (teu disimpen di panyimpenan browser) sareng dipupus nalika vault dikonci, sambungan diputuskeun, atanapi halaman direfresh. Google ngolah login sareng file numutkeun kawijakan privasi Google.</p>
 
 <h2>4. PIN sareng biometrik opsional</h2>
 <p>Upami diaktipkeun, PIN atanapi biometrik WebAuthn ngan ngabantosan muka konci vault dina alat anu sami. Data bungkus konci disimpen sacara lokal. Vault henteu nampi sidik jari atanapi data wajah anjeun; pamariksaan biometrik dilakukeun ku alat/browser anjeun.</p>
@@ -65,7 +65,7 @@ footer{text-align:center;color:#6d6484;margin-top:24px}
 
 <h2>9. Kontak developer</h2>
 <p>Developer: <b>Jea &amp; Nansmuse</b>. Patarosan ngeunaan aplikasi tiasa dikirimkeun ngalangkungan <a href="https://github.com/nansmuse/Nansmuse" rel="noopener">repositori GitHub Nansmuse</a>. Ulah pernah ngirim master password atanapi kecap sandi anjeun ka developer.</p>
-</section>
+<p>Kode TOTP/2FA dijieun lokal dina alat anjeun tina konci rahasia anu disimpen terenkripsi di jero vault. Ekspor CSV anu dipilih ku anjeun sorangan teh file teks biasa teu terenkripsi — pupus sanggeus dianggo pindah pengelola sandi.</p></section>
 
 <hr>
 
@@ -85,7 +85,7 @@ footer{text-align:center;color:#6d6484;margin-top:24px}
 <h2>3. Cadangan Google Drive opsional</h2>
 <p>Jika Anda memilih menghubungkan Google Drive, Vault menggunakan login resmi Google dan izin tersempit, <code>drive.appdata</code>. Izin ini hanya memberi akses ke folder khusus aplikasi (<i>appDataFolder</i>) di Drive Anda sendiri, bukan seluruh file Drive Anda.</p>
 <p>Yang diunggah hanya file cadangan yang <b>tetap terenkripsi</b>. Master password dan isi vault yang terbuka tidak dikirim ke Google. File cadangan tidak terlihat di daftar Drive biasa dan hanya aplikasi ini yang dapat mengaksesnya dengan izin yang Anda berikan.</p>
-<p>Token akses Google digunakan untuk sesi aktif dan dapat disimpan sementara di <i>sessionStorage</i> tab browser; token dihapus saat vault dikunci atau sambungan diputuskan. Google memproses login dan file menurut kebijakan privasi Google.</p>
+<p>Token akses Google hanya ada di memori halaman yang aktif (tidak disimpan di penyimpanan browser) dan dihapus saat vault dikunci, sambungan diputuskan, atau halaman direfresh. Google memproses login dan file menurut kebijakan privasi Google.</p>
 
 <h2>4. PIN dan biometrik opsional</h2>
 <p>Jika diaktifkan, PIN atau biometrik WebAuthn hanya membantu membuka kunci vault di perangkat yang sama. Data pembungkus kunci disimpan secara lokal. Vault tidak menerima sidik jari atau data wajah Anda; pemeriksaan biometrik dilakukan oleh perangkat/browser Anda.</p>
@@ -112,5 +112,5 @@ footer{text-align:center;color:#6d6484;margin-top:24px}
 </article>
 <footer><a href="./">← Balik ka Vault / Kembali ke Vault</a><br>Vault • Developer: Jea &amp; Nansmuse 🤍</footer>
 </main>
-</body>
+<p>Kode TOTP/2FA dibuat lokal di perangkat Anda dari kunci rahasia yang disimpan terenkripsi di dalam vault. Ekspor CSV yang Anda pilih sendiri adalah file teks biasa tidak terenkripsi — hapus setelah digunakan untuk pindah pengelola sandi.</p></body>
 </html>

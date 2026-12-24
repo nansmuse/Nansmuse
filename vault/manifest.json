@@ -1,6 +1,6 @@
 {
   "background_color": "#f7f5ff",
-  "description": "Penyimpan kata sandi terenkripsi lokal untuk semua orang. Kata sandi Anda, kunci Anda, tetap di perangkat Anda.",
+  "description": "Penyimpan kata sandi terenkripsi lokal untuk semua orang, dengan TOTP, favorit, dan cadangan Google Drive terenkripsi. Kata sandi Anda, kunci Anda, tetap di perangkat Anda.",
   "display": "standalone",
   "icons": [
     {
@@ -22,5 +22,11 @@
   "scope": ".",
   "short_name": "Vault",
   "start_url": ".",
-  "theme_color": "#f4f1ff"
+  "theme_color": "#f4f1ff",
+  "id": "./",
+  "categories": [
+    "utilities",
+    "security",
+    "productivity"
+  ]
 }
