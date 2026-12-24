@@ -2,7 +2,11 @@ package id.nansmuse.browser;
 
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.app.Dialog;
 import android.app.DownloadManager;
+import android.view.Window;
+import android.widget.ScrollView;
+import java.util.function.IntConsumer;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.database.Cursor;
@@ -75,6 +79,7 @@ public abstract class BrowserActivity extends Activity {
     private ProgressBar progress;
     private TextView chip;
     private Button starBtn;
+    private Button desktopBtn;
     private final List<Button> toolButtons = new ArrayList<>();
     private SharedPreferences prefs;
     private String profileName;
@@ -90,6 +95,7 @@ public abstract class BrowserActivity extends Activity {
     private int blockedCount = 0;
     private int textZoom = 100;
     private LinearLayout findBar;
+    private int lastTabCount = -1;
     private EditText findInput;
     private TextView findCount;
     private static final String[] AD_HOSTS = {
@@ -114,15 +120,15 @@ public abstract class BrowserActivity extends Activity {
     // UI modern bening: lavender glass
     private GradientDrawable glass(int alpha) {
         GradientDrawable g = new GradientDrawable();
-        g.setColor(darkMode ? (alpha<<24)|0x352A5E : (alpha<<24)|0xFFFFFF);
+        g.setColor(darkMode ? (alpha<<24)|0x4A3A7A : (alpha<<24)|0xFFFFFF);
         g.setCornerRadius(dp(18));
-        g.setStroke(dp(1), darkMode ? 0x66CBBFFF : 0x99E4DBFF);
+        g.setStroke(dp(1), darkMode ? 0x80FFFFFF : 0xB3D9CCFF);
         return g;
     }
     private GradientDrawable pageGradient() {
         GradientDrawable g = new GradientDrawable(GradientDrawable.Orientation.TL_BR,
-            darkMode ? new int[]{0xFF17122B,0xFF241A47,0xFF13233D}
-                     : new int[]{0xFFF8F4FF,0xFFEDF5FF,0xFFFFF4F8});
+            darkMode ? new int[]{0xFF241A47,0xFF33265E,0xFF1D2F4D}
+                     : new int[]{0xFFFFFFFF,0xFFF2F7FF,0xFFFFF6FA});
         return g;
     }
     private GradientDrawable chipGradient() {
@@ -143,7 +149,70 @@ public abstract class BrowserActivity extends Activity {
             return false;
         });
     }
-    private int bg() { return darkMode ? 0xFF17122B : 0xFFF4F1FF; }
+    private void animateIn(View v, long delay) {
+        v.setAlpha(0f); v.setTranslationY(dp(14));
+        v.animate().alpha(1f).translationY(0).setStartDelay(delay)
+                .setDuration(320).setInterpolator(
+                        new android.view.animation.DecelerateInterpolator()).start();
+    }
+    /** Menu premium: bottom sheet bodas transparan, item muncul staggered. */
+    private void showGlassMenu(String title, String[] items, IntConsumer action) {
+        final Dialog dialog = new Dialog(this);
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        LinearLayout sheet = new LinearLayout(this);
+        sheet.setOrientation(LinearLayout.VERTICAL);
+        sheet.setPadding(dp(16), dp(14), dp(16), dp(18));
+        GradientDrawable bgd = new GradientDrawable(
+                GradientDrawable.Orientation.TL_BR,
+                darkMode ? new int[]{0xF03B2A6B, 0xE6241A47}
+                         : new int[]{0xF2FFFFFF, 0xE6F4EFFF});
+        bgd.setCornerRadius(dp(28));
+        bgd.setStroke(dp(1), darkMode ? 0x66FFFFFF : 0xCCFFFFFF);
+        sheet.setBackground(bgd);
+        sheet.setElevation(dp(12));
+        TextView handle = new TextView(this);
+        handle.setText("— — —"); handle.setGravity(Gravity.CENTER);
+        handle.setTextColor(darkMode ? 0xFFB9AEE0 : 0xFFC9BCE8); handle.setTextSize(12);
+        sheet.addView(handle);
+        TextView t = new TextView(this);
+        t.setText(title); t.setTextSize(18); t.setTypeface(Typeface.DEFAULT_BOLD);
+        t.setTextColor(ink()); t.setPadding(dp(4), dp(4), dp(4), dp(10));
+        sheet.addView(t);
+        ScrollView scroll = new ScrollView(this);
+        LinearLayout listBox = new LinearLayout(this);
+        listBox.setOrientation(LinearLayout.VERTICAL);
+        scroll.addView(listBox);
+        sheet.addView(scroll, new LinearLayout.LayoutParams(-1, dp(420)));
+        for (int i = 0; i < items.length; i++) {
+            final int which = i;
+            TextView row = new TextView(this);
+            row.setText(items[i]); row.setTextSize(15.5f); row.setTextColor(ink());
+            row.setPadding(dp(14), dp(12), dp(14), dp(12));
+            row.setBackground(glass(darkMode ? 0x80 : 0xB8));
+            row.setElevation(dp(1));
+            pressFx(row);
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
+            lp.bottomMargin = dp(6);
+            row.setLayoutParams(lp);
+            row.setOnClickListener(v -> { dialog.dismiss(); action.accept(which); });
+            listBox.addView(row);
+            animateIn(row, 40L + i * 35L);
+        }
+        dialog.setContentView(sheet);
+        Window win = dialog.getWindow();
+        if (win != null) {
+            win.setBackgroundDrawableResource(android.R.color.transparent);
+            win.setGravity(Gravity.BOTTOM);
+            win.setLayout(-1, -2);
+            win.setDimAmount(0.28f);
+        }
+        dialog.show();
+        sheet.setAlpha(0f); sheet.setTranslationY(dp(48));
+        sheet.animate().alpha(1f).translationY(0).setDuration(340)
+                .setInterpolator(new android.view.animation.DecelerateInterpolator())
+                .start();
+    }
+    private int bg() { return darkMode ? 0xFF241A47 : 0xFFFBFAFF; }
     private int surface() { return darkMode ? 0xFF2A2145 : Color.WHITE; }
     private int ink() { return darkMode ? 0xFFF0EBFF : 0xFF34275E; }
     private int toolBg() { return darkMode ? 0xFF33285C : 0xFFE9E3FF; }
@@ -178,8 +247,8 @@ public abstract class BrowserActivity extends Activity {
         btn.setElevation(dp(2));
         pressFx(btn);
         btn.setPadding(0, 0, 0, 0);
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(dp(42), dp(42));
-        lp.leftMargin = dp(3);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(dp(40), dp(42));
+        lp.leftMargin = dp(2);
         btn.setLayoutParams(lp);
         toolButtons.add(btn);
         return btn;
@@ -255,11 +324,15 @@ public abstract class BrowserActivity extends Activity {
         Button reload = toolBtn("⟳"); reload.setOnClickListener(v -> web().reload());
         Button home = toolBtn("⌂"); home.setOnClickListener(v -> loadHome(web()));
         starBtn = toolBtn("☆"); starBtn.setOnClickListener(v -> toggleBookmark());
+        desktopBtn = toolBtn("🖥"); desktopBtn.setTextSize(13);
+        desktopBtn.setOnClickListener(v -> toggleDesktop());
+        updateDesktopBtn();
         Button profiles = toolBtn("👥"); profiles.setTextSize(14);
         profiles.setOnClickListener(v -> finish());
         Button menu = toolBtn("⋮"); menu.setOnClickListener(v -> showMenu());
         tools.addView(back); tools.addView(fwd); tools.addView(reload);
-        tools.addView(home); tools.addView(starBtn); tools.addView(profiles); tools.addView(menu);
+        tools.addView(home); tools.addView(starBtn); tools.addView(desktopBtn);
+        tools.addView(profiles); tools.addView(menu);
         root.addView(tools);
 
         progress = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
@@ -273,6 +346,7 @@ public abstract class BrowserActivity extends Activity {
         container.setLayoutParams(new LinearLayout.LayoutParams(-1, 0, 1f));
         root.addView(container);
 
+        animateIn(chip, 60); animateIn(urlBar, 120); animateIn(tools, 180);
         setContentView(root);
         root.setAlpha(0f); root.setTranslationY(dp(10));
         root.animate().alpha(1f).translationY(0).setDuration(320).start();
@@ -386,7 +460,7 @@ public abstract class BrowserActivity extends Activity {
                 return true;
             }
             @Override public void onPageStarted(WebView view, String url, Bitmap fav) {
-                if (view == web() && url != null && !url.startsWith("data:")) urlBar.setText(url);
+                if (view == web()) urlBar.setText(url != null && url.startsWith("http") ? url : "");
             }
             @Override public void onPageFinished(WebView view, String url) {
                 if (view == web()) {
@@ -471,14 +545,20 @@ public abstract class BrowserActivity extends Activity {
 
     private void refreshTabStrip() {
         if (tabStrip == null) return;
+        boolean countChanged = tabs.size() != lastTabCount;
+        lastTabCount = tabs.size();
         tabStrip.removeAllViews();
         for (int i = 0; i < tabs.size(); i++) {
             final int idx = i;
             String title = tabs.get(i).getTitle();
-            if (title == null || title.trim().isEmpty()) {
-                String u = tabs.get(i).getUrl();
-                title = (u == null || u.startsWith("data:")) ? "Beranda"
-                        : u.replaceFirst("^https?://(www\\.)?", "");
+            String u0 = tabs.get(i).getUrl();
+            if (title == null || title.trim().isEmpty()
+                    || title.trim().equalsIgnoreCase("about:blank")
+                    || u0 == null || u0.startsWith("data:")
+                    || u0.equals("about:blank")) {
+                title = (u0 != null && u0.startsWith("http"))
+                        ? u0.replaceFirst("^https?://(www\\.)?", "")
+                        : (incognito() ? "🕶 Incognito" : "🏠 Beranda");
             }
             if (title.length() > 16) title = title.substring(0, 16) + "…";
             LinearLayout tab = new LinearLayout(this);
@@ -504,6 +584,7 @@ public abstract class BrowserActivity extends Activity {
             tab.addView(x);
             tab.setOnClickListener(v -> selectTab(idx));
             tabStrip.addView(tab);
+            if (countChanged) animateIn(tab, idx * 45L);
         }
         Button plus = new Button(this);
         plus.setText("+ Tab"); plus.setTextSize(12.5f);
@@ -721,6 +802,21 @@ public abstract class BrowserActivity extends Activity {
               + "(KHTML, like Gecko) Chrome/120.0 Safari/537.36"
             : defaultUa);
     }
+    private void updateDesktopBtn() {
+        if (desktopBtn == null) return;
+        desktopBtn.setText(desktopMode ? "🖥✓" : "🖥");
+        desktopBtn.setTextColor(desktopMode ? Color.WHITE : ink());
+        desktopBtn.setBackground(desktopMode ? chipGradient() : glass(darkMode?0xCC:0xD9));
+    }
+    private void toggleDesktop() {
+        desktopMode = !desktopMode;
+        prefs.edit().putBoolean("desktop", desktopMode).apply();
+        for (WebView w : tabs) applyUa(w);
+        updateDesktopBtn();
+        Toast.makeText(this, desktopMode ? "Mode desktop ON 🖥" : "Mode desktop OFF — tampilan HP",
+                Toast.LENGTH_SHORT).show();
+        if (web() != null) web().reload();
+    }
     private void applyDark(WebView w) {
         if (Build.VERSION.SDK_INT >= 29) {
             try {
@@ -740,6 +836,7 @@ public abstract class BrowserActivity extends Activity {
             btn.setTextColor(ink());
         }
         for (WebView w : tabs) applyDark(w);
+        updateDesktopBtn();
         refreshTabStrip();
     }
 
@@ -768,7 +865,7 @@ public abstract class BrowserActivity extends Activity {
     private void loadHome(WebView w) {
         if (w == null) return;
         String color = String.format("#%06X", 0xFFFFFF & profileColor);
-        String bgC = darkMode ? "#17122B" : "#F4F1FF";
+        String bgC = darkMode ? "#241A47" : "#FBFAFF";
         String inkC = darkMode ? "#F0EBFF" : "#34275E";
         String cardC = darkMode ? "#2A2145" : "#FFFFFF";
         String subC = darkMode ? "#B9AEE0" : "#5B5480";
@@ -778,9 +875,19 @@ public abstract class BrowserActivity extends Activity {
             + "margin:0;padding:24px}h1{font-size:24px;margin:8px 0 4px}"
             + "p{color:" + subC + ";line-height:1.5}.grid{display:grid;"
             + "grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}"
-            + "a{display:block;background:" + (darkMode?"rgba(53,42,94,.72)":"rgba(255,255,255,.68)") + ";border:1px solid rgba(216,204,255,.75);border-radius:20px;padding:18px 14px;"
+            + "a{display:block;background:" + (darkMode?"rgba(255,255,255,.14)":"rgba(255,255,255,.85)") + ";border:1px solid rgba(216,204,255,.8);border-radius:20px;padding:18px 14px;"
             + "text-decoration:none;color:" + inkC + ";font-weight:bold;font-size:16px;"
             + "box-shadow:0 2px 10px rgba(52,39,94,.08)}"
+            + "@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}"
+            + "to{opacity:1;transform:none}}"
+            + "a{animation:fadeUp .45s both}"
+            + "a:nth-child(2){animation-delay:.05s}a:nth-child(3){animation-delay:.1s}"
+            + "a:nth-child(4){animation-delay:.15s}a:nth-child(5){animation-delay:.2s}"
+            + "a:nth-child(6){animation-delay:.25s}a:nth-child(7){animation-delay:.3s}"
+            + "a:nth-child(8){animation-delay:.35s}a:nth-child(9){animation-delay:.4s}"
+            + "a:nth-child(10){animation-delay:.45s}a:nth-child(11){animation-delay:.5s}"
+            + "a:nth-child(12){animation-delay:.55s}"
+            + "h1,p,.chip{animation:fadeUp .4s both}"
             + ".chip{display:inline-block;background:" + color + ";color:#fff;"
             + "border-radius:999px;padding:5px 12px;font-size:13px;font-weight:bold}</style>"
             + "</head><body><span class='chip'>"
@@ -791,18 +898,9 @@ public abstract class BrowserActivity extends Activity {
                   + "Cookie & cache dihapus pas kaluar. IP tetep sami, sanes proxy.</p>"
                 : "<p>Login di profil ieu misah ti profil sanes — cookie-na sorangan, "
                   + "tanpa proxy. Tab, bookmark, sareng riwayat oge misah per profil.</p>")
-            + "<div class='grid'>"
-            + link("https://m.facebook.com/", "📘 Facebook")
-            + link("https://www.instagram.com/", "📸 Instagram")
-            + link("https://www.tiktok.com/", "🎵 TikTok")
-            + link("https://m.youtube.com/", "▶️ YouTube")
-            + link("https://www.google.com/", "🔎 Google")
-            + link("https://x.com/", "✖️ X / Twitter")
-            + link("https://web.telegram.org/", "✈️ Telegram Web")
-            + link("https://www.threads.net/", "🧵 Threads")
-            + link("https://chatgpt.com/", "🤖 ChatGPT")
-            + link("https://gemini.google.com/", "✨ Gemini")
-            + "</div><p style='font-size:12px;margin-top:18px'>Catetan: login Google "
+            + "<div class='grid'>" + speedDialHtml() + "</div>"
+            + "<p style='font-size:12px;margin-top:18px'>Speed dial tiasa digentos: "
+            + "menu ⋮ → Tambah / Hapus speed dial. Catetan: login Google "
             + "tiasa ditolak ku Google di browser WebView. Kanggo Google nganggo Chrome.</p>"
             + "</body></html>";
         w.loadDataWithBaseURL(null, html, "text/html", "utf-8", null);
@@ -810,7 +908,134 @@ public abstract class BrowserActivity extends Activity {
     }
 
     private String link(String url, String label) {
-        return "<a href='" + url + "'>" + label + "</a>";
+        return "<a href='" + escape(url).replace("'", "&#39;") + "'>"
+                + escape(label) + "</a>";
+    }
+    private JSONArray speedDial() {
+        JSONArray a = loadJson("speeddial");
+        if (a.length() > 0) return a;
+        String[][] def = {
+            {"🔐 Vault (sandi)", "https://nansmuse.github.io/Nansmuse/vault/"},
+            {"📘 Facebook", "https://m.facebook.com/"},
+            {"📸 Instagram", "https://www.instagram.com/"},
+            {"🎵 TikTok", "https://www.tiktok.com/"},
+            {"▶️ YouTube", "https://m.youtube.com/"},
+            {"🔎 Google", "https://www.google.com/"},
+            {"✖️ X / Twitter", "https://x.com/"},
+            {"✈️ Telegram Web", "https://web.telegram.org/"},
+            {"🧵 Threads", "https://www.threads.net/"},
+            {"🤖 ChatGPT", "https://chatgpt.com/"},
+            {"✨ Gemini", "https://gemini.google.com/"}
+        };
+        try {
+            for (String[] d : def) {
+                JSONObject o = new JSONObject();
+                o.put("t", d[0]); o.put("u", d[1]); a.put(o);
+            }
+        } catch (Exception ignored) {}
+        return a;
+    }
+    private void addSpeedDial() {
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setPadding(dp(20), dp(8), dp(20), 0);
+        final EditText nameIn = new EditText(this);
+        nameIn.setHint("Nami pintasan, misal: 🌸 Toko Aa");
+        final EditText urlIn = new EditText(this);
+        urlIn.setHint("Alamat, misal: tokopedia.com");
+        String cur = web() != null ? web().getUrl() : null;
+        if (cur != null && cur.startsWith("http")) {
+            urlIn.setText(cur);
+            if (web().getTitle() != null) nameIn.setText(web().getTitle());
+        }
+        box.addView(nameIn); box.addView(urlIn);
+        new AlertDialog.Builder(this).setTitle("⭐ Tambah speed dial")
+            .setMessage("Pintasan di beranda profil ieu. Profil sanes teu kapangaruhan.")
+            .setView(box)
+            .setPositiveButton("Simpen", (d, w) -> {
+                String n = nameIn.getText().toString().trim();
+                String u = urlIn.getText().toString().trim();
+                if (u.isEmpty()) {
+                    Toast.makeText(this, "Alamatna kosong", Toast.LENGTH_SHORT).show();
+                    return;
+                }
+                if (!u.startsWith("http://") && !u.startsWith("https://")) u = "https://" + u;
+                if (n.isEmpty()) n = u.replaceFirst("^https?://(www\\.)?", "");
+                try {
+                    JSONArray a = speedDial();
+                    JSONObject o = new JSONObject(); o.put("t", n); o.put("u", u);
+                    a.put(o); saveJson("speeddial", a);
+                    Toast.makeText(this, "Speed dial disimpen ⭐", Toast.LENGTH_SHORT).show();
+                    String cu = web() != null ? web().getUrl() : null;
+                    if (cu == null || !cu.startsWith("http")) loadHome(web());
+                } catch (Exception ignored) {}
+            })
+            .setNegativeButton("Batal", null).show();
+    }
+    private void removeSpeedDial() {
+        final JSONArray a = speedDial();
+        if (a.length() == 0) return;
+        String[] labels = new String[a.length()];
+        for (int i = 0; i < a.length(); i++) {
+            JSONObject o = a.optJSONObject(i);
+            labels[i] = o != null ? o.optString("t", o.optString("u")) : "?";
+        }
+        new AlertDialog.Builder(this).setTitle("Hapus speed dial — ketuk anu bade dihapus")
+            .setItems(labels, (d, which) -> {
+                a.remove(which); saveJson("speeddial", a);
+                Toast.makeText(this, "Speed dial dihapus", Toast.LENGTH_SHORT).show();
+                String cu = web() != null ? web().getUrl() : null;
+                if (cu == null || !cu.startsWith("http")) loadHome(web());
+            })
+            .setNeutralButton("Balikkeun standar", (d, w) -> {
+                saveJson("speeddial", new JSONArray());
+                String cu = web() != null ? web().getUrl() : null;
+                if (cu == null || !cu.startsWith("http")) loadHome(web());
+            })
+            .setNegativeButton("Tutup", null).show();
+    }
+    private void openVault() {
+        try {
+            Intent launch = getPackageManager()
+                    .getLaunchIntentForPackage("id.nansmuse.vault");
+            if (launch != null) {
+                startActivity(launch);
+                Toast.makeText(this, "Muka aplikasi Vault 🔐", Toast.LENGTH_SHORT).show();
+                return;
+            }
+        } catch (Exception ignored) {}
+        addTab("https://nansmuse.github.io/Nansmuse/vault/", true);
+        Toast.makeText(this, "Vault dibuka di tab anyar 🔐", Toast.LENGTH_SHORT).show();
+    }
+    private void translatePage() {
+        final String url = web() != null ? web().getUrl() : null;
+        if (url == null || !url.startsWith("http")) {
+            Toast.makeText(this, "Buka halaman heula kanggo ditarjamahkeun",
+                    Toast.LENGTH_SHORT).show();
+            return;
+        }
+        new AlertDialog.Builder(this).setTitle("🌐 Tarjamahkeun halaman ieu ka…")
+            .setItems(new CharSequence[]{"🇮🇩 Indonesia", "🌸 Sunda", "🇬🇧 English"},
+                (d, which) -> {
+                    String tl = which == 0 ? "id" : (which == 1 ? "su" : "en");
+                    try {
+                        addTab("https://translate.google.com/translate?sl=auto&tl=" + tl
+                                + "&u=" + URLEncoder.encode(url, "UTF-8"), true);
+                    } catch (Exception e) {
+                        Toast.makeText(this, "Tarjamahan gagal dimimitian",
+                                Toast.LENGTH_SHORT).show();
+                    }
+                })
+            .setNegativeButton("Batal", null).show();
+    }
+    private String speedDialHtml() {
+        StringBuilder sb = new StringBuilder();
+        JSONArray a = speedDial();
+        for (int i = 0; i < a.length(); i++) {
+            JSONObject o = a.optJSONObject(i);
+            if (o != null) sb.append(link(o.optString("u"), o.optString("t", o.optString("u"))));
+        }
+        return sb.toString();
     }
     private String escape(String s) {
         return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;");
@@ -827,6 +1052,10 @@ public abstract class BrowserActivity extends Activity {
             "🔠  Ukuran téks: " + textZoom + "%",
             "↗  Bagikeun halaman (share)",
             "📷  Scan QR",
+            "🔐  Vault — manajer sandi",
+            "🌐  Tarjamahkeun halaman",
+            "⭐  Tambah speed dial (beranda)",
+            "🗑  Hapus speed dial",
             adBlock ? "🛡  Adblock: ON (" + blockedCount + " diblokir) — ketuk kanggo pareum"
                     : "🛡  Adblock: OFF — ketuk kanggo hurung",
             darkMode ? "🌙  Mode poek: ON (ketuk kanggo pareum)"
@@ -837,8 +1066,7 @@ public abstract class BrowserActivity extends Activity {
             "🧹  Hapus cookie & data profil ieu",
             "💜  Tentang profil ieu"
         };
-        new AlertDialog.Builder(this).setTitle(profileName)
-            .setItems(items, (d, which) -> {
+        showGlassMenu(profileName, items, which -> {
                 switch (which) {
                     case 0: addTab(null, true); break;
                     case 1: showList("Bookmark", "bookmarks", false); break;
@@ -849,27 +1077,26 @@ public abstract class BrowserActivity extends Activity {
                     case 6: textZoomDialog(); break;
                     case 7: sharePage(); break;
                     case 8: scanQr(); break;
-                    case 9:
+                    case 9: openVault(); break;
+                    case 10: translatePage(); break;
+                    case 11: addSpeedDial(); break;
+                    case 12: removeSpeedDial(); break;
+                    case 13:
                         adBlock = !adBlock;
                         prefs.edit().putBoolean("adblock", adBlock).apply();
                         Toast.makeText(this, adBlock ? "Adblock hurung" : "Adblock pareum",
                                 Toast.LENGTH_SHORT).show();
                         web().reload();
                         break;
-                    case 10:
+                    case 14:
                         darkMode = !darkMode;
                         prefs.edit().putBoolean("dark", darkMode).apply();
                         applyTheme();
                         String u = web().getUrl();
                         if (u == null || u.startsWith("data:")) loadHome(web());
                         break;
-                    case 11:
-                        desktopMode = !desktopMode;
-                        prefs.edit().putBoolean("desktop", desktopMode).apply();
-                        for (WebView w : tabs) applyUa(w);
-                        web().reload();
-                        break;
-                    case 12: {
+                    case 15: toggleDesktop(); break;
+                    case 16: {
                         String url = web().getUrl();
                         if (url != null && url.startsWith("http")) {
                             try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url))); }
@@ -880,7 +1107,7 @@ public abstract class BrowserActivity extends Activity {
                                 Toast.LENGTH_SHORT).show();
                         break;
                     }
-                    case 13: confirmClear(); break;
+                    case 17: confirmClear(); break;
                     default:
                         new AlertDialog.Builder(this)
                             .setTitle("Profil " + profileName)
@@ -892,7 +1119,7 @@ public abstract class BrowserActivity extends Activity {
                                 + "tina hiji HP.")
                             .setPositiveButton("Ngarti", null).show();
                 }
-            }).show();
+            });
     }
 
     private void sharePage() {
@@ -1032,7 +1259,7 @@ public abstract class BrowserActivity extends Activity {
                 WebStorage.getInstance().deleteAllData();
                 for (WebView t : tabs) { t.clearCache(true); t.clearHistory(); t.clearFormData(); }
                 prefs.edit().remove("last_url").remove("tabs").remove("tab_current")
-                        .remove("bookmarks").remove("history").remove("downloads").apply();
+                        .remove("bookmarks").remove("history").remove("downloads").remove("speeddial").apply();
             } catch (Exception ignored) {}
         }
         super.onDestroy();
