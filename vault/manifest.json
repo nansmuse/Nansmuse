@@ -1,6 +1,6 @@
 {
   "background_color": "#f7f5ff",
-  "description": "Penyimpan kata sandi terenkripsi lokal Aa. Data ngan di HP sorangan, dikonci master password.",
+  "description": "Penyimpan kata sandi terenkripsi lokal untuk semua orang. Kata sandi Anda, kunci Anda, tetap di perangkat Anda.",
   "display": "standalone",
   "icons": [
     {
@@ -17,10 +17,10 @@
     }
   ],
   "lang": "id",
-  "name": "Vault Aa — Penyimpan Kata Sandi",
+  "name": "Vault — Penyimpan Kata Sandi untuk Semua",
   "orientation": "portrait",
   "scope": ".",
-  "short_name": "Vault Aa",
+  "short_name": "Vault",
   "start_url": ".",
   "theme_color": "#f4f1ff"
 }
