@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="su">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f4f1ff">
+<meta name="description" content="Kawijakan Privasi Vault — lokal terenkripsi, cadangan Google Drive opsional. Kebijakan Privasi Vault.">
+<title>Kawijakan Privasi — Vault</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#2b2140;background:linear-gradient(160deg,#f4f1ff,#eef4ff 55%,#fdf2f8);line-height:1.65}
+main{max-width:760px;margin:0 auto;padding:28px 18px 56px}
+.card{background:rgba(255,255,255,.82);border:1px solid rgba(255,255,255,.9);border-radius:28px;padding:28px 24px;box-shadow:0 18px 50px rgba(91,63,166,.13);backdrop-filter:blur(14px)}
+.logo{width:64px;height:64px;border-radius:18px}
+h1{margin:.45em 0 .1em;font-size:1.9rem;line-height:1.2}h2{margin:1.5em 0 .35em;font-size:1.18rem;color:#4b2e8f}
+p,li{font-size:1rem}.muted{color:#6d6484}.pill{display:inline-block;background:#efe9ff;color:#4b2e8f;border-radius:999px;padding:.25em .8em;font-weight:650;font-size:.9rem}
+a{color:#5b3fa6;font-weight:650}hr{border:0;border-top:1px solid #e4dcf7;margin:34px 0}
+.lang{display:flex;gap:8px;margin:18px 0 4px}.lang a{text-decoration:none;background:#fff;border:1px solid #ddd2f5;padding:.45em 1em;border-radius:999px}
+.note{background:#f6f2ff;border-left:4px solid #8b6fe8;border-radius:14px;padding:14px 16px}
+footer{text-align:center;color:#6d6484;margin-top:24px}
+</style>
+</head>
+<body>
+<main>
+<article class="card">
+<img class="logo" src="icon.svg" alt="Vault">
+<div class="lang"><a href="#sunda">Basa Sunda</a><a href="#indonesia">Bahasa Indonesia</a></div>
+
+<section id="sunda" lang="su">
+<h1>Kawijakan Privasi Vault</h1>
+<p><span class="pill">Terakhir diropéa: 24 Désémber 2026</span></p>
+<p>Vault nyaéta aplikasi pangatur kecap sandi anu dikembangkeun ku <b>Jea &amp; Nansmuse</b>. Kawijakan ieu ngajelaskeun data anu diolah, tempat nyimpenna, sareng pilihan anjeun sacara jujur.</p>
+
+<h2>1. Data utama tetep dina alat anjeun</h2>
+<p>Akun, username, kecap sandi, alamat situs, kategori, sareng catetan anu anjeun simpen diolah dina browser/alat anjeun. Data vault disimpen sacara lokal dina <i>localStorage</i> browser dina bentuk terenkripsi nganggo <b>AES-GCM 256-bit</b>. Konci enkripsi diturunkeun tina master password nganggo <b>PBKDF2-SHA256 600.000 puteran</b>, salt acak, sareng IV acak.</p>
+<p>Master password henteu disimpen ku Vault sareng henteu dikirim ka developer. Upami master password hilap, developer henteu tiasa muka atanapi mulihkeun eusi vault anjeun.</p>
+
+<h2>2. Teu aya server, akun Vault, iklan, atanapi analitik developer</h2>
+<p>Vault henteu gaduh server sorangan kanggo nampi eusi vault, henteu meryogikeun akun Vault, sareng henteu nganggo iklan atanapi analitik ti developer. Developer henteu nampi, ningali, ngajual, atanapi ngabagikeun kecap sandi anjeun.</p>
+<p>Aplikasi ieu di-hosting di GitHub Pages. Nalika halaman dibuka, GitHub salaku panyadia hosting tiasa ngolah data téknis biasa sapertos alamat IP sareng log aksés numutkeun kawijakan GitHub.</p>
+
+<h2>3. Cadangan Google Drive opsional</h2>
+<p>Upami anjeun milih nyambungkeun Google Drive, Vault nganggo login resmi Google sareng idin anu paling heureut, <code>drive.appdata</code>. Idin ieu ngan masihan aksés ka folder khusus aplikasi (<i>appDataFolder</i>) dina Drive anjeun sorangan, sanés sadaya file Drive anjeun.</p>
+<p>Anu diunggah ngan file cadangan anu <b>tetep terenkripsi</b>. Master password sareng eusi vault anu kabuka henteu dikirim ka Google. File cadangan henteu katingali dina daptar Drive biasa sareng ngan aplikasi ieu anu tiasa ngaksésna nganggo idin anu anjeun pasihkeun.</p>
+<p>Token aksés Google dianggo kanggo sesi anu aktip sareng tiasa disimpen samentara dina <i>sessionStorage</i> tab browser; token dipupus nalika vault dikonci atanapi sambungan diputuskeun. Google ngolah login sareng file numutkeun kawijakan privasi Google.</p>
+
+<h2>4. PIN sareng biometrik opsional</h2>
+<p>Upami diaktipkeun, PIN atanapi biometrik WebAuthn ngan ngabantosan muka konci vault dina alat anu sami. Data bungkus konci disimpen sacara lokal. Vault henteu nampi sidik jari atanapi data wajah anjeun; pamariksaan biometrik dilakukeun ku alat/browser anjeun.</p>
+
+<h2>5. Preferensi sareng clipboard</h2>
+<p>Pilihan basa, status cadangan, Client ID OAuth publik anu anjeun simpen, sareng preferensi aplikasi sanésna tiasa disimpen sacara lokal dina browser. Nalika anjeun nyalin username atanapi kecap sandi, data éta asup ka clipboard alat anjeun; Vault nyobian ngabersihan clipboard saatos sakitar 45 detik sareng nalika dikonci, nanging aplikasi sanés anu gaduh aksés clipboard tiasa ningali eusina sateuacan dibersihan.</p>
+
+<h2>6. Ngahapus data sareng nyabut idin</h2>
+<ul>
+<li>Hapus vault tina menu Pangaturan, atanapi hapus data situs/browser pikeun mupus data lokal.</li>
+<li>Pareuman sambungan Google dina Vault sareng cabut aksés aplikasi tina pangaturan akun Google anjeun upami henteu hoyong nganggo deui cadangan Drive.</li>
+<li>Cadangan anu tos diunduh atanapi diunggah kedah dihapus ku anjeun sorangan upami henteu diperyogikeun deui.</li>
+</ul>
+
+<h2>7. Kaamanan sareng watesna</h2>
+<div class="note">Vault dirancang supados eusi kecap sandi tetep terenkripsi sareng lokal, nanging teu aya aplikasi anu tiasa ngajamin kaamanan mutlak. Jaga master password, anggo PIN anu panjang upami muka gancang diaktipkeun, aktipkeun verifikasi dua léngkah dina akun penting, sareng simpen cadangan terenkripsi sacara rutin. Vault acan diaudit kaamanan sacara mandiri ku pihak luar.</div>
+
+<h2>8. Parobahan kawijakan</h2>
+<p>Upami cara Vault ngolah data robih, halaman ieu bakal diropéa sareng tanggal di luhur digentos.</p>
+
+<h2>9. Kontak developer</h2>
+<p>Developer: <b>Jea &amp; Nansmuse</b>. Patarosan ngeunaan aplikasi tiasa dikirimkeun ngalangkungan <a href="https://github.com/nansmuse/Nansmuse" rel="noopener">repositori GitHub Nansmuse</a>. Ulah pernah ngirim master password atanapi kecap sandi anjeun ka developer.</p>
+</section>
+
+<hr>
+
+<section id="indonesia" lang="id">
+<h1>Kebijakan Privasi Vault</h1>
+<p><span class="pill">Terakhir diperbarui: 24 Desember 2026</span></p>
+<p>Vault adalah aplikasi pengelola kata sandi yang dikembangkan oleh <b>Jea &amp; Nansmuse</b>. Kebijakan ini menjelaskan data yang diproses, tempat penyimpanannya, dan pilihan Anda secara jujur.</p>
+
+<h2>1. Data utama tetap di perangkat Anda</h2>
+<p>Akun, username, kata sandi, alamat situs, kategori, dan catatan yang Anda simpan diproses di browser/perangkat Anda. Data vault disimpan secara lokal di <i>localStorage</i> browser dalam bentuk terenkripsi menggunakan <b>AES-GCM 256-bit</b>. Kunci enkripsi diturunkan dari master password menggunakan <b>PBKDF2-SHA256 600.000 putaran</b>, salt acak, dan IV acak.</p>
+<p>Master password tidak disimpan oleh Vault dan tidak dikirim ke developer. Jika master password hilang, developer tidak dapat membuka atau memulihkan isi vault Anda.</p>
+
+<h2>2. Tanpa server, akun Vault, iklan, atau analitik developer</h2>
+<p>Vault tidak memiliki server sendiri untuk menerima isi vault, tidak memerlukan akun Vault, dan tidak menggunakan iklan atau analitik dari developer. Developer tidak menerima, melihat, menjual, atau membagikan kata sandi Anda.</p>
+<p>Aplikasi ini di-hosting di GitHub Pages. Saat halaman dibuka, GitHub sebagai penyedia hosting dapat memproses data teknis biasa seperti alamat IP dan log akses menurut kebijakan GitHub.</p>
+
+<h2>3. Cadangan Google Drive opsional</h2>
+<p>Jika Anda memilih menghubungkan Google Drive, Vault menggunakan login resmi Google dan izin tersempit, <code>drive.appdata</code>. Izin ini hanya memberi akses ke folder khusus aplikasi (<i>appDataFolder</i>) di Drive Anda sendiri, bukan seluruh file Drive Anda.</p>
+<p>Yang diunggah hanya file cadangan yang <b>tetap terenkripsi</b>. Master password dan isi vault yang terbuka tidak dikirim ke Google. File cadangan tidak terlihat di daftar Drive biasa dan hanya aplikasi ini yang dapat mengaksesnya dengan izin yang Anda berikan.</p>
+<p>Token akses Google digunakan untuk sesi aktif dan dapat disimpan sementara di <i>sessionStorage</i> tab browser; token dihapus saat vault dikunci atau sambungan diputuskan. Google memproses login dan file menurut kebijakan privasi Google.</p>
+
+<h2>4. PIN dan biometrik opsional</h2>
+<p>Jika diaktifkan, PIN atau biometrik WebAuthn hanya membantu membuka kunci vault di perangkat yang sama. Data pembungkus kunci disimpan secara lokal. Vault tidak menerima sidik jari atau data wajah Anda; pemeriksaan biometrik dilakukan oleh perangkat/browser Anda.</p>
+
+<h2>5. Preferensi dan clipboard</h2>
+<p>Pilihan bahasa, status cadangan, Client ID OAuth publik yang Anda simpan, dan preferensi aplikasi lain dapat disimpan secara lokal di browser. Saat Anda menyalin username atau kata sandi, data itu masuk ke clipboard perangkat Anda; Vault berusaha membersihkan clipboard setelah sekitar 45 detik dan saat dikunci, tetapi aplikasi lain yang memiliki akses clipboard dapat melihat isinya sebelum dibersihkan.</p>
+
+<h2>6. Menghapus data dan mencabut izin</h2>
+<ul>
+<li>Hapus vault dari menu Pengaturan, atau hapus data situs/browser untuk menghapus data lokal.</li>
+<li>Putuskan sambungan Google di Vault dan cabut akses aplikasi dari pengaturan akun Google Anda jika tidak ingin lagi menggunakan cadangan Drive.</li>
+<li>Cadangan yang sudah diunduh atau diunggah harus Anda hapus sendiri jika tidak diperlukan lagi.</li>
+</ul>
+
+<h2>7. Keamanan dan batasnya</h2>
+<div class="note">Vault dirancang agar isi kata sandi tetap terenkripsi dan lokal, tetapi tidak ada aplikasi yang dapat menjamin keamanan mutlak. Jaga master password, gunakan PIN yang panjang jika buka cepat diaktifkan, aktifkan verifikasi dua langkah pada akun penting, dan simpan cadangan terenkripsi secara rutin. Vault belum diaudit keamanan secara mandiri oleh pihak luar.</div>
+
+<h2>8. Perubahan kebijakan</h2>
+<p>Jika cara Vault memproses data berubah, halaman ini akan diperbarui dan tanggal di atas diganti.</p>
+
+<h2>9. Kontak developer</h2>
+<p>Developer: <b>Jea &amp; Nansmuse</b>. Pertanyaan tentang aplikasi dapat dikirim melalui <a href="https://github.com/nansmuse/Nansmuse" rel="noopener">repositori GitHub Nansmuse</a>. Jangan pernah mengirim master password atau kata sandi Anda kepada developer.</p>
+</section>
+</article>
+<footer><a href="./">← Balik ka Vault / Kembali ke Vault</a><br>Vault • Developer: Jea &amp; Nansmuse 🤍</footer>
+</main>
+</body>
+</html>
