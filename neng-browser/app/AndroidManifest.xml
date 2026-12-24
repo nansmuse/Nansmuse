@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="id.nansmuse.browser"
-    android:versionCode="110"
-    android:versionName="1.1.0">
+    android:versionCode="120"
+    android:versionName="1.2.0">
 
     <uses-sdk android:minSdkVersion="28" android:targetSdkVersion="34" />
     <uses-permission android:name="android.permission.INTERNET" />
@@ -54,6 +54,9 @@
             android:launchMode="singleTop" android:configChanges="orientation|screenSize|keyboardHidden"
             android:windowSoftInputMode="adjustResize" />
         <activity android:name=".Profile8Activity" android:exported="false" android:process=":p8"
+            android:launchMode="singleTop" android:configChanges="orientation|screenSize|keyboardHidden"
+            android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".IncognitoActivity" android:exported="false" android:process=":incognito"
             android:launchMode="singleTop" android:configChanges="orientation|screenSize|keyboardHidden"
             android:windowSoftInputMode="adjustResize" />
     </application>

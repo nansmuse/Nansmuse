@@ -9,6 +9,7 @@ import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
 import android.view.Gravity;
+import android.animation.LayoutTransition;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
@@ -60,16 +61,41 @@ public class MainActivity extends Activity {
         return g;
     }
 
+    private GradientDrawable glassCard() {
+        GradientDrawable g = new GradientDrawable();
+        g.setColor(0xA8FFFFFF); g.setCornerRadius(dp(22));
+        g.setStroke(dp(1), 0xB3E4DBFF);
+        return g;
+    }
+    private GradientDrawable lavenderGradient() {
+        GradientDrawable g = new GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT,
+            new int[]{0xFF7C5CD6, 0xFF9B7EDE, 0xFF6FA8DC});
+        g.setCornerRadius(dp(18)); g.setStroke(dp(1), 0x66FFFFFF);
+        return g;
+    }
+    private void pressFx(final View v) {
+        v.setOnTouchListener((view, ev) -> {
+            if (ev.getAction()==android.view.MotionEvent.ACTION_DOWN)
+                view.animate().scaleX(0.97f).scaleY(0.97f).setDuration(90).start();
+            else if (ev.getAction()==android.view.MotionEvent.ACTION_UP
+                    || ev.getAction()==android.view.MotionEvent.ACTION_CANCEL)
+                view.animate().scaleX(1f).scaleY(1f).setDuration(160).start();
+            return false;
+        });
+    }
+
     private void buildUi() {
         ScrollView scroll = new ScrollView(this);
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
         root.setPadding(dp(20), dp(24), dp(20), dp(24));
-        root.setBackgroundColor(0xFFF4F1FF);
+        root.setBackground(new GradientDrawable(GradientDrawable.Orientation.TL_BR,
+            new int[]{0xFFF8F4FF, 0xFFEDF5FF, 0xFFFFF4F8}));
+        root.setLayoutTransition(new LayoutTransition());
         scroll.addView(root);
 
         TextView title = new TextView(this);
-        title.setText("Neng Browser");
+        title.setText("💜 Neng Browser");
         title.setTextSize(28); title.setTypeface(Typeface.DEFAULT_BOLD);
         title.setTextColor(0xFF34275E);
         root.addView(title);
@@ -87,14 +113,37 @@ public class MainActivity extends Activity {
         root.addView(list);
 
         Button add = new Button(this);
-        add.setText("+ Tambah profil");
+        add.setText("＋  Tambah profil");
         add.setTextColor(Color.WHITE); add.setTextSize(16);
-        add.setBackground(round(0xFF7C5CD6, 14));
+        add.setBackground(lavenderGradient());
+        add.setElevation(dp(4));
+        pressFx(add);
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, dp(54));
         lp.topMargin = dp(8);
         add.setLayoutParams(lp);
         add.setOnClickListener(v -> addProfile());
         root.addView(add);
+
+        Button incognito = new Button(this);
+        incognito.setText("🕶  Mode Incognito — teu disimpen");
+        incognito.setTextColor(Color.WHITE); incognito.setTextSize(15);
+        GradientDrawable incBg = new GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT,
+            new int[]{0xFF241A47, 0xFF3B2A6B});
+        incBg.setCornerRadius(dp(18)); incBg.setStroke(dp(1), 0x66FFFFFF);
+        incognito.setBackground(incBg);
+        incognito.setElevation(dp(4));
+        pressFx(incognito);
+        LinearLayout.LayoutParams ilp = new LinearLayout.LayoutParams(-1, dp(54));
+        ilp.topMargin = dp(10);
+        incognito.setLayoutParams(ilp);
+        incognito.setOnClickListener(v -> {
+            Intent it = new Intent(this, IncognitoActivity.class);
+            it.putExtra("name", "Incognito");
+            it.putExtra("icon", "🕶");
+            it.putExtra("color", 0xFF241A47);
+            startActivity(it);
+        });
+        root.addView(incognito);
 
         TextView note = new TextView(this);
         note.setText("Catetan: profil misah di HP ieu, tapi IP/internetna sami. "
@@ -106,6 +155,8 @@ public class MainActivity extends Activity {
         root.addView(note);
 
         setContentView(scroll);
+        root.setAlpha(0f); root.setTranslationY(dp(12));
+        root.animate().alpha(1f).translationY(0).setDuration(340).start();
         refresh();
     }
 
@@ -119,7 +170,9 @@ public class MainActivity extends Activity {
             LinearLayout card = new LinearLayout(this);
             card.setOrientation(LinearLayout.HORIZONTAL);
             card.setGravity(Gravity.CENTER_VERTICAL);
-            card.setBackground(round(Color.WHITE, 16));
+            card.setBackground(glassCard());
+            card.setElevation(dp(3));
+            pressFx(card);
             card.setPadding(dp(14), dp(12), dp(14), dp(12));
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
             lp.bottomMargin = dp(10);
@@ -132,7 +185,8 @@ public class MainActivity extends Activity {
                     : icon);
             avatar.setTextColor(Color.WHITE); avatar.setTextSize(20);
             avatar.setTypeface(Typeface.DEFAULT_BOLD); avatar.setGravity(Gravity.CENTER);
-            avatar.setBackground(round(colorOf(slot), 24));
+            avatar.setBackground(round(colorOf(slot), 16));
+            avatar.setElevation(dp(2));
             avatar.setLayoutParams(new LinearLayout.LayoutParams(dp(48), dp(48)));
             card.addView(avatar);
 
