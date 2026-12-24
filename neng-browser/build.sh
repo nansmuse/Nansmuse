@@ -33,8 +33,8 @@ fi
 
 "$BT/zipalign" -f 4 "$OUT/browser-unsigned.apk" "$OUT/browser-aligned.apk"
 "$BT/apksigner" sign --ks debug.keystore --ks-pass pass:android \
-  --key-pass pass:android --out NengBrowser-1.0.0.apk "$OUT/browser-aligned.apk"
-"$BT/apksigner" verify --verbose NengBrowser-1.0.0.apk
-"$BT/aapt2" dump badging NengBrowser-1.0.0.apk | head -5
-ls -la NengBrowser-1.0.0.apk
-sha256sum NengBrowser-1.0.0.apk
+  --key-pass pass:android --out NengBrowser-1.1.0.apk "$OUT/browser-aligned.apk"
+"$BT/apksigner" verify --verbose NengBrowser-1.1.0.apk
+"$BT/aapt2" dump badging NengBrowser-1.1.0.apk | head -5
+ls -la NengBrowser-1.1.0.apk
+sha256sum NengBrowser-1.1.0.apk

@@ -24,6 +24,16 @@ public class MainActivity extends Activity {
         0xFF7C5CD6, 0xFF3E7CB1, 0xFFD65C8A, 0xFF2E9E7B,
         0xFFE08A2E, 0xFF5C6BD6, 0xFFB14E9E, 0xFF4E7A3A
     };
+    static final String[] COLOR_NAMES = {
+        "Lavender", "Biru", "Pink", "Hejo", "Oranye", "Indigo", "Ungu", "Hejo daun"
+    };
+    static final String[] ICONS = {
+        "👤", "💜", "🌸", "🐱", "⭐", "🔥", "🎮", "💼", "📱", "🌙", "☀️", "🦋"
+    };
+    int colorOf(int slot) {
+        return COLORS[prefs.getInt("color_" + slot, slot - 1) % COLORS.length];
+    }
+    String iconOf(int slot) { return prefs.getString("icon_" + slot, ""); }
     private SharedPreferences prefs;
     private LinearLayout list;
 
@@ -67,7 +77,7 @@ public class MainActivity extends Activity {
         TextView sub = new TextView(this);
         sub.setText("Browser multi-akun — tiap profil misah cookie & loginna, "
             + "tanpa proxy, langsung ka internet. Ketuk profil kanggo muka, "
-            + "tahan lami kanggo gentos nami / hapus.");
+            + "tahan lami kanggo gentos nami / ikon / warna / hapus.");
         sub.setTextSize(14); sub.setTextColor(0xFF5B5480);
         sub.setPadding(0, dp(6), 0, dp(18));
         root.addView(sub);
@@ -116,10 +126,13 @@ public class MainActivity extends Activity {
             card.setLayoutParams(lp);
 
             TextView avatar = new TextView(this);
-            avatar.setText(name.trim().isEmpty() ? "?" : name.trim().substring(0, 1).toUpperCase());
+            String icon = iconOf(slot);
+            avatar.setText(icon.isEmpty()
+                    ? (name.trim().isEmpty() ? "?" : name.trim().substring(0, 1).toUpperCase())
+                    : icon);
             avatar.setTextColor(Color.WHITE); avatar.setTextSize(20);
             avatar.setTypeface(Typeface.DEFAULT_BOLD); avatar.setGravity(Gravity.CENTER);
-            avatar.setBackground(round(COLORS[(slot - 1) % COLORS.length], 24));
+            avatar.setBackground(round(colorOf(slot), 24));
             avatar.setLayoutParams(new LinearLayout.LayoutParams(dp(48), dp(48)));
             card.addView(avatar);
 
@@ -158,6 +171,8 @@ public class MainActivity extends Activity {
         Intent it = new Intent(this, activityClass(slot));
         it.putExtra("slot", slot);
         it.putExtra("name", name);
+        it.putExtra("icon", iconOf(slot));
+        it.putExtra("color", colorOf(slot));
         startActivity(it);
     }
 
@@ -193,13 +208,32 @@ public class MainActivity extends Activity {
     private void profileMenu(int slot, String name) {
         new AlertDialog.Builder(this)
             .setTitle(name)
-            .setItems(new CharSequence[]{"Muka profil", "Gentos nami", "Hapus tina daptar"},
+            .setItems(new CharSequence[]{"Muka profil", "Gentos nami",
+                    "Gentos ikon", "Gentos warna", "Hapus tina daptar"},
                 (d, which) -> {
                     if (which == 0) openProfile(slot, name);
                     else if (which == 1) rename(slot, name);
+                    else if (which == 2) pickIcon(slot);
+                    else if (which == 3) pickColor(slot);
                     else delete(slot, name);
                 })
             .show();
+    }
+
+    private void pickIcon(int slot) {
+        new AlertDialog.Builder(this).setTitle("Pilih ikon profil")
+            .setItems(ICONS, (d, which) -> {
+                prefs.edit().putString("icon_" + slot, ICONS[which]).apply();
+                refresh();
+            }).show();
+    }
+
+    private void pickColor(int slot) {
+        new AlertDialog.Builder(this).setTitle("Pilih warna profil")
+            .setItems(COLOR_NAMES, (d, which) -> {
+                prefs.edit().putInt("color_" + slot, which).apply();
+                refresh();
+            }).show();
     }
 
     private void rename(int slot, String name) {
