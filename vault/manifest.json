@@ -1,1 +1,26 @@
-{"background_color": "#f4efff", "description": "Penyimpan kata sandi terenkripsi lokal Aa. Data ngan di HP sorangan, dikonci master password.", "display": "standalone", "icons": [{"purpose": "any", "sizes": "any", "src": "icon.svg", "type": "image/svg+xml"}, {"purpose": "maskable", "sizes": "any", "src": "icon.svg", "type": "image/svg+xml"}], "lang": "id", "name": "Vault Aa — Penyimpan Kata Sandi", "orientation": "portrait", "scope": ".", "short_name": "Vault Aa", "start_url": ".", "theme_color": "#4b2e8f"}
+{
+  "background_color": "#f7f5ff",
+  "description": "Penyimpan kata sandi terenkripsi lokal Aa. Data ngan di HP sorangan, dikonci master password.",
+  "display": "standalone",
+  "icons": [
+    {
+      "purpose": "any",
+      "sizes": "any",
+      "src": "icon.svg",
+      "type": "image/svg+xml"
+    },
+    {
+      "purpose": "maskable",
+      "sizes": "any",
+      "src": "icon.svg",
+      "type": "image/svg+xml"
+    }
+  ],
+  "lang": "id",
+  "name": "Vault Aa — Penyimpan Kata Sandi",
+  "orientation": "portrait",
+  "scope": ".",
+  "short_name": "Vault Aa",
+  "start_url": ".",
+  "theme_color": "#f4f1ff"
+}
