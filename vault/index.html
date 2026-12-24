@@ -484,7 +484,7 @@ details.howto .small{margin-top:10px}
         </ol>
         <p class="small">Client ID teh publik sareng aman ditempel di dieu. Anu teu meunang dibagikeun mah Client Secret sareng master password. Pami aplikasi bade dianggo ku batur, OAuth consent screen kedah dipublish; salami Testing, ngan Test users anu tiasa login.</p>
       </details>
-      <p class="small">Jujur: tanpa Client ID ti Google, tombol sambung can tiasa jalan — eta konci resmi OAuth, teu tiasa diganti ku developer. Samentawis can aya, unduh file cadangan terenkripsi di luhur teras simpen manual ka Drive.</p>
+      <p class="small">Client ID resmi Vault tos dipasang. Kantun pencét Sambungkeun Google, login, teras Unggah ka Drive. Salami OAuth masih Testing, ngan Test users anu tiasa login.</p>
     </div>
   </div>
 </section>
@@ -952,7 +952,7 @@ $("importFile").addEventListener("change",async e=>{
    Token akses ngan dina memori (teu disimpen), leungit nalika vault dikonci.
    Client ID publik: tiasa dieusi di dieu kanggo rilis umum, atanapi ditempel
    ku pangguna di menu Cadangan (disimpen lokal salaku preferensi). */
-const GDRIVE_CLIENT_ID_DEFAULT="";
+const GDRIVE_CLIENT_ID_DEFAULT="1004987263754-i2osmc364hiid4bhobrnrtluqb2f3f68.apps.googleusercontent.com";
 const GDRIVE_SCOPE="https://www.googleapis.com/auth/drive.appdata";
 const GDRIVE_FILE="vault-backup.json";
 const GDRIVE_META_KEY="vault-gdrive-meta-v1", GDRIVE_CID_KEY="vault-gdrive-client-id";
@@ -1449,7 +1449,7 @@ const I18N_PAIRS=[
 ["Salin","Salin"],["anu tungtungna","yang berakhiran"],["tempel di kolom di luhur, pencét","tempel di kolom di atas, tekan"],
 ["teras","lalu"],["sareng login sapertos biasa.","dan login seperti biasa."],
 ["Client ID teh publik sareng aman ditempel di dieu. Anu teu meunang dibagikeun mah Client Secret sareng master password. Pami aplikasi bade dianggo ku batur, OAuth consent screen kedah dipublish; salami Testing, ngan Test users anu tiasa login.","Client ID itu publik dan aman ditempel di sini. Yang tidak boleh dibagikan adalah Client Secret dan master password. Jika aplikasi akan dipakai orang lain, OAuth consent screen harus dipublish; selama Testing, hanya Test users yang dapat login."],
-["Jujur: tanpa Client ID ti Google, tombol sambung can tiasa jalan — eta konci resmi OAuth, teu tiasa diganti ku developer. Samentawis can aya, unduh file cadangan terenkripsi di luhur teras simpen manual ka Drive.","Jujur: tanpa Client ID dari Google, tombol sambung belum dapat jalan — itu kunci resmi OAuth, tidak dapat diganti oleh developer. Sementara belum ada, unduh file cadangan terenkripsi di atas lalu simpan manual ke Drive."],
+["Client ID resmi Vault tos dipasang. Kantun pencét Sambungkeun Google, login, teras Unggah ka Drive. Salami OAuth masih Testing, ngan Test users anu tiasa login.","Client ID resmi Vault sudah terpasang. Tinggal tekan Sambungkan Google, login, lalu Unggah ke Drive. Selama OAuth masih Testing, hanya Test users yang dapat login."],
 ["Status: can aya Client ID. Jieun heula di Google Cloud (panduan di handap), teras tempel di dieu.","Status: belum ada Client ID. Buat dulu di Google Cloud (panduan di bawah), lalu tempel di sini."],
 ["Status: kasambung ka Google dina sesi ieu. File cadangan:","Status: tersambung ke Google di sesi ini. File cadangan:"],
 ["(folder khusus aplikasi).","(folder khusus aplikasi)."],
