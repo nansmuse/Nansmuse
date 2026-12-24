@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="id"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Vault Aa — Penyimpan Kata Sandi</title>
+<meta name="description" content="Penyimpan kata sandi terenkripsi lokal. Data hanya di HP sendiri, dikunci master password.">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg">
+<meta name="theme-color" content="#5b3fa8"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Vault Aa">
+<style>
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#fbf9ff;color:#332b45;margin:0 auto;padding:14px 14px 104px;max-width:640px}
+header{background:linear-gradient(135deg,#5b3fa8,#9b7ede);color:#fff;border-radius:24px;padding:20px}
+header h1{margin:0 0 6px;font-size:24px}header p{margin:0;opacity:.96;line-height:1.5;font-size:14.5px}
+.card{background:#fff;border:1px solid #eadfff;border-radius:20px;padding:16px;margin:12px 0;box-shadow:0 8px 24px #7c5cbf14}
+.card h2{margin:0 0 8px;font-size:18px}.small{font-size:14px;color:#6b5f87;line-height:1.55}
+button,.btn{background:#7c5cbf;color:#fff;border:0;border-radius:999px;padding:11px 16px;font-size:15px;text-decoration:none;display:inline-block;cursor:pointer;font-family:inherit}
+button.ghost,.btn.ghost{background:#efe7ff;color:#5b3fa8}
+button.danger{background:#ffe9ec;color:#a12b3a}
+button.mini{padding:7px 12px;font-size:13px}
+button:active{transform:scale(.98)}
+button:disabled{opacity:.55}
+textarea,input,select{width:100%;border:1px solid #d9c8ff;border-radius:14px;padding:11px;font:inherit;margin:5px 0 10px;background:#fff;color:#332b45}
+label{font-size:14px;font-weight:600}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>*{flex:0 0 auto}.grow{flex:1 1 auto}
+nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #eadfff;display:flex;justify-content:space-around;padding:6px 2px calc(6px + env(safe-area-inset-bottom));z-index:9}
+nav button{background:none;color:#6b5f87;padding:7px 4px;font-size:11.5px;border-radius:14px;line-height:1.3;flex:1}
+nav button.on{background:#efe7ff;color:#5b3fa8;font-weight:700}
+.page{display:none}.page.on{display:block}
+.acct{border:1px solid #eadfff;border-radius:16px;padding:13px;margin:10px 0;background:#fdfbff}
+.acct h3{margin:0 0 2px;font-size:16.5px;word-break:break-word}
+.acct .u{color:#6b5f87;font-size:14px;word-break:break-all}
+.acct .pw{font-family:ui-monospace,monospace;font-size:14.5px;word-break:break-all;margin:6px 0}
+.tag{display:inline-block;background:#efe7ff;color:#5b3fa8;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600}
+.warn{background:#fff7e6;border:1px solid #f3ddab;border-radius:16px;padding:13px;font-size:14px;line-height:1.55}
+.err{background:#ffe9ec;border:1px solid #f6c3cb;border-radius:16px;padding:13px;font-size:14px;line-height:1.55;color:#7c1d2b}
+.ok{background:#e9f9ef;border:1px solid #b9e8c8;border-radius:16px;padding:13px;font-size:14px;line-height:1.55;color:#14532d}
+.meter{height:8px;background:#efe7ff;border-radius:99px;overflow:hidden;margin:4px 0 10px}
+.meter i{display:block;height:100%;width:0;background:#e0657a;transition:width .25s,background .25s}
+.stat{display:flex;gap:10px}.stat div{flex:1;background:#f6f0ff;border-radius:16px;padding:13px;text-align:center}
+.stat b{font-size:24px;display:block;color:#5b3fa8}.stat span{font-size:12.5px;color:#6b5f87}
+.chk{display:flex;gap:9px;align-items:center;font-weight:500;margin:8px 0}
+.chk input{width:auto;margin:0;transform:scale(1.25)}
+input[type=range]{padding:0;border:0}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:96px;background:#332b45;color:#fff;padding:11px 18px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:20;max-width:92vw;text-align:center}
+#toast.on{opacity:1}
+.hidden{display:none!important}
+.lockwrap{text-align:center;padding:8px 0}
+.lockwrap .big{font-size:54px;line-height:1.1}
+a{color:#5b3fa8}
+</style></head><body>
+
+<header>
+<h1>🔐 Vault Aa</h1>
+<p>Penyimpan kata sandi terenkripsi. Data ngan aya di HP ieu, dikonci ku master password Aa sorangan. Teu aya anu dikirim ka server mana waé.</p>
+</header>
+
+<!-- LAYAR KONCI / BUAT BARU -->
+<section id="lockScreen" class="card">
+  <div class="lockwrap"><div class="big" id="lockIcon">🔒</div>
+  <h2 id="lockTitle">Buka Vault</h2>
+  <p class="small" id="lockDesc">Lebetkeun master password kanggo muka.</p></div>
+  <div id="lockMsg"></div>
+  <label for="masterPw">Master password</label>
+  <input id="masterPw" type="password" autocomplete="current-password" placeholder="Master password Aa">
+  <div id="confirmWrap" class="hidden">
+    <label for="masterPw2">Ulangi master password</label>
+    <input id="masterPw2" type="password" autocomplete="new-password" placeholder="Ketik deui anu sami">
+    <div class="meter"><i id="masterMeter"></i></div>
+    <p class="small" id="masterHint">Anggo kalimat panjang anu gampang diapal, misalna 4–5 kecap ditambah angka. Minimal 10 karakter.</p>
+    <div class="warn">⚠️ <b>Penting pisan:</b> master password teu disimpen di mana waé. Pami hilap, data di vault <b>moal tiasa dibuka deui</b> ku saha waé, kaasup Neng. Catet di tempat aman di bumi.</div>
+  </div>
+  <p class="row" style="margin-top:14px">
+    <button id="unlockBtn" class="grow">Buka Vault</button>
+    <button id="toggleMaster" class="ghost" type="button">👁️ Tingali</button>
+  </p>
+  <p class="small">Enkripsi: AES-GCM 256-bit, konci diturunkeun tina master password nganggo PBKDF2 (600.000 puteran). Versi ieu lokal heula; cadangan Google Drive tahap salajengna.</p>
+</section>
+
+<!-- APLIKASI -->
+<main id="app" class="hidden">
+
+<section class="page on" id="page-beranda">
+  <div class="card"><h2>Wilujeng, Aa 🤍</h2>
+    <div class="stat">
+      <div><b id="statCount">0</b><span>akun kasimpen</span></div>
+      <div><b id="statCat">0</b><span>kategori</span></div>
+      <div><b id="statLock">5</b><span>menit auto-konci</span></div>
+    </div>
+    <p class="small" id="statUpdated"></p>
+    <p class="row"><button onclick="go('tambah')">➕ Tambah akun</button>
+    <button class="ghost" onclick="go('generator')">🎲 Jieun sandi kuat</button>
+    <button class="ghost" id="lockNow1">🔒 Konci ayeuna</button></p>
+  </div>
+  <div class="card"><h2>Kumaha cara anggo</h2>
+    <p class="small">1. Simpen akun (Gmail, Facebook, jsb) di menu <b>Tambah</b>.<br>
+    2. Pami bade login, buka menu <b>Akun</b>, pencét <b>Salin sandi</b>, teras tempel di halaman login.<br>
+    3. Rutin unduh <b>Cadangan</b> terenkripsi, simpen di tempat aman.<br><br>
+    Catetan jujur: aplikasi web teu tiasa ngeusi otomatis (autofill) ka aplikasi/situs sanés — eta peryogi aplikasi Android/ekstensi browser. Di dieu mah salin-tempel anu aman.</p>
+  </div>
+</section>
+
+<section class="page" id="page-akun">
+  <div class="card"><h2>Akun Aa</h2>
+    <input id="search" type="search" placeholder="🔎 Pilarian: gmail, facebook, bank…" autocomplete="off">
+    <div id="acctList"></div>
+  </div>
+</section>
+
+<section class="page" id="page-tambah">
+  <div class="card"><h2 id="formTitle">Tambah akun</h2>
+    <div id="formMsg"></div>
+    <label for="fName">Ngaran layanan *</label>
+    <input id="fName" placeholder="Misalna: Gmail, Facebook, TikTok" autocomplete="off">
+    <label for="fUser">Username / email</label>
+    <input id="fUser" placeholder="email atanapi username Aa" autocomplete="off">
+    <label for="fPw">Kata sandi *</label>
+    <div class="row"><input id="fPw" class="grow" type="password" placeholder="Kata sandi akun ieu" autocomplete="new-password">
+    <button class="ghost mini" id="toggleFPw" type="button">👁️</button>
+    <button class="ghost mini" id="genIntoForm" type="button">🎲 Jieun</button></div>
+    <div class="meter"><i id="formMeter"></i></div>
+    <label for="fUrl">Alamat situs (opsional)</label>
+    <input id="fUrl" placeholder="https://…" inputmode="url" autocomplete="off">
+    <label for="fCat">Kategori</label>
+    <select id="fCat"><option>Email</option><option>Sosial Media</option><option>Keuangan</option><option>Belanja</option><option>Gawe/Konten</option><option>Sanesna</option></select>
+    <label for="fNotes">Catetan (opsional)</label>
+    <textarea id="fNotes" rows="2" placeholder="Misalna: email pamulihan, patarosan kaamanan…"></textarea>
+    <p class="row"><button id="saveAcct" class="grow">💾 Simpen akun</button>
+    <button class="ghost hidden" id="cancelEdit">Batal edit</button></p>
+  </div>
+</section>
+
+<section class="page" id="page-generator">
+  <div class="card"><h2>🎲 Generator kata sandi</h2>
+    <label for="gLen">Panjang: <b id="gLenVal">20</b> karakter</label>
+    <input id="gLen" type="range" min="10" max="40" value="20">
+    <label class="chk"><input type="checkbox" id="gUpper" checked> Hurup ageung (A–Z)</label>
+    <label class="chk"><input type="checkbox" id="gLower" checked> Hurup alit (a–z)</label>
+    <label class="chk"><input type="checkbox" id="gDigit" checked> Angka (0–9)</label>
+    <label class="chk"><input type="checkbox" id="gSym" checked> Simbol (!@#$…)</label>
+    <input id="gOut" readonly placeholder="Hasilna di dieu" style="font-family:ui-monospace,monospace">
+    <div class="meter"><i id="genMeter"></i></div>
+    <p class="small" id="genInfo"></p>
+    <p class="row"><button id="genBtn" class="grow">🎲 Jieun deui</button>
+    <button class="ghost" id="genCopy">📋 Salin</button>
+    <button class="ghost" id="genUse">Anggo di Tambah</button></p>
+  </div>
+</section>
+
+<section class="page" id="page-cadangan">
+  <div class="card"><h2>💾 Cadangan terenkripsi</h2>
+    <p class="small">File cadangan tetep terenkripsi ku master password Aa — aman disimpen di Drive, email ka sorangan, atanapi kartu memori. Tanpa master password, file eta teu tiasa dibuka.</p>
+    <p><button id="exportBtn">⬇️ Unduh cadangan</button></p>
+    <hr style="border:0;border-top:1px solid #eadfff;margin:16px 0">
+    <label for="importFile">Pulihkeun tina file cadangan</label>
+    <input id="importFile" type="file" accept=".json,application/json">
+    <div class="warn">⚠️ Mulihkeun bakal <b>ngaganti</b> vault anu ayeuna di HP ieu. Sanggeusna Aa kedah muka nganggo master password tina file cadangan eta.</div>
+    <div id="backupMsg" style="margin-top:10px"></div>
+  </div>
+</section>
+
+<section class="page" id="page-atur">
+  <div class="card"><h2>⚙️ Pengaturan</h2>
+    <label for="autolockSel">Konci otomatis sanggeus teu dianggo</label>
+    <select id="autolockSel">
+      <option value="1">1 menit</option><option value="5">5 menit</option>
+      <option value="15">15 menit</option><option value="0">Ulah otomatis (manual wae)</option>
+    </select>
+    <p><button class="ghost" id="lockNow2">🔒 Konci ayeuna</button></p>
+  </div>
+  <div class="card"><h2>Ganti master password</h2>
+    <div id="changeMsg"></div>
+    <label for="curPw">Master password ayeuna</label>
+    <input id="curPw" type="password" autocomplete="current-password">
+    <label for="newPw">Master password anyar</label>
+    <input id="newPw" type="password" autocomplete="new-password">
+    <label for="newPw2">Ulangi anu anyar</label>
+    <input id="newPw2" type="password" autocomplete="new-password">
+    <p><button id="changeBtn">Ganti master password</button></p>
+    <p class="small">Sanggeus diganti, file cadangan heubeul tetep kabuka ku master password heubeul. Jieun cadangan anyar.</p>
+  </div>
+  <div class="card"><h2 style="color:#a12b3a">Zona bahaya</h2>
+    <p class="small">Mupus vault tina HP ieu permanen. Pastikeun tos gaduh file cadangan heula.</p>
+    <p><button class="danger" id="eraseBtn">🗑️ Pupus vault tina HP ieu</button></p>
+  </div>
+  <div class="card"><p class="small">Vault Aa v1 — lokal terenkripsi (AES-GCM + PBKDF2). Tahap salajengna anu direncanakeun: sinkron cadangan ka Google Drive nganggo login Google Aa, supados ganti HP cukup login deui. <a href="../">← Balik ka Catatan</a></p></div>
+</section>
+
+</main>
+
+<nav id="mainNav" class="hidden">
+  <button data-page="beranda" class="on">🏠<br>Beranda</button>
+  <button data-page="akun">👤<br>Akun</button>
+  <button data-page="tambah">➕<br>Tambah</button>
+  <button data-page="generator">🎲<br>Generator</button>
+  <button data-page="cadangan">💾<br>Cadangan</button>
+  <button data-page="atur">⚙️<br>Atur</button>
+</nav>
+<div id="toast"></div>
+
+<script>
+"use strict";
+const LS_KEY="nansmuse-vault-v1", ITER=600000;
+const $=id=>document.getElementById(id);
+const enc=new TextEncoder(), dec=new TextDecoder();
+let cryptoKey=null, saltBytes=null, iterations=ITER, data=null, editingId=null, lockTimer=null, lastActivity=Date.now();
+
+/* ---------- util ---------- */
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function b64(buf){const b=new Uint8Array(buf);let s="";for(let i=0;i<b.length;i+=0x8000)s+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000));return btoa(s)}
+function unb64(s){const bin=atob(s),b=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)b[i]=bin.charCodeAt(i);return b}
+let toastT=null;
+function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("on"),2600)}
+async function copyText(txt,label){
+  try{await navigator.clipboard.writeText(txt);toast("📋 "+label+" kasalin. Tempel di halaman login nya Aa 🤍");
+    setTimeout(async()=>{try{await navigator.clipboard.writeText("")}catch(e){}},45000);
+  }catch(e){
+    const ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();
+    try{document.execCommand("copy");toast("📋 "+label+" kasalin 🤍")}catch(e2){toast("Teu tiasa nyalin otomatis, salin manual nya Aa")}
+    ta.remove();
+  }
+}
+function strength(pw){
+  if(!pw)return{score:0,label:""};
+  let pool=0;if(/[a-z]/.test(pw))pool+=26;if(/[A-Z]/.test(pw))pool+=26;if(/[0-9]/.test(pw))pool+=10;if(/[^A-Za-z0-9]/.test(pw))pool+=32;
+  const bits=pw.length*Math.log2(pool||1);
+  const score=Math.min(100,Math.round(bits/1.28));
+  const label=bits<40?"Lemah":bits<65?"Sedeng":bits<90?"Kuat":"Kuat pisan 💪";
+  return{score,label,bits:Math.round(bits)};
+}
+function paintMeter(el,pw){const s=strength(pw);el.style.width=s.score+"%";
+  el.style.background=s.score<35?"#e0657a":s.score<60?"#e8a13a":s.score<85?"#7c5cbf":"#2e9e5b";return s}
+
+/* ---------- crypto ---------- */
+async function deriveKey(password,salt,iter){
+  const base=await crypto.subtle.importKey("raw",enc.encode(password),"PBKDF2",false,["deriveKey"]);
+  return crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:iter,hash:"SHA-256"},base,
+    {name:"AES-GCM",length:256},false,["encrypt","decrypt"]);
+}
+async function encryptVault(){
+  const iv=crypto.getRandomValues(new Uint8Array(12));
+  const ct=await crypto.subtle.encrypt({name:"AES-GCM",iv},cryptoKey,enc.encode(JSON.stringify(data)));
+  return{v:1,app:"vault-aa",kdf:"PBKDF2-SHA256",iterations,salt:b64(saltBytes),iv:b64(iv),data:b64(ct),updatedAt:new Date().toISOString()};
+}
+async function save(){data.updatedAt=new Date().toISOString();localStorage.setItem(LS_KEY,JSON.stringify(await encryptVault()));renderStats()}
+async function decryptBlob(blob,password){
+  const salt=unb64(blob.salt), key=await deriveKey(password,salt,blob.iterations||ITER);
+  const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:unb64(blob.iv)},key,unb64(blob.data));
+  return{key,salt,iterations:blob.iterations||ITER,parsed:JSON.parse(dec.decode(pt))};
+}
+function storedBlob(){try{const s=localStorage.getItem(LS_KEY);return s?JSON.parse(s):null}catch(e){return null}}
+
+/* ---------- layar konci ---------- */
+function refreshLockScreen(){
+  const exists=!!storedBlob();
+  $("confirmWrap").classList.toggle("hidden",exists);
+  $("lockTitle").textContent=exists?"Buka Vault":"Jieun Vault Anyar";
+  $("lockDesc").textContent=exists?"Lebetkeun master password kanggo muka.":
+    "Teu acan aya vault di HP ieu. Jieun master password heula — ieu konci hiji-hijina.";
+  $("unlockBtn").textContent=exists?"🔓 Buka Vault":"🔐 Jieun Vault";
+  $("masterPw").autocomplete=exists?"current-password":"new-password";
+}
+function lock(){
+  cryptoKey=null;saltBytes=null;data=null;editingId=null;clearTimeout(lockTimer);
+  $("acctList").innerHTML="";$("search").value="";
+  ["masterPw","masterPw2","fPw","gOut","curPw","newPw","newPw2"].forEach(id=>$(id).value="");
+  $("app").classList.add("hidden");$("mainNav").classList.add("hidden");
+  $("lockScreen").classList.remove("hidden");$("lockMsg").innerHTML="";
+  refreshLockScreen();
+}
+function enterApp(){
+  $("lockScreen").classList.add("hidden");
+  $("app").classList.remove("hidden");$("mainNav").classList.remove("hidden");
+  $("autolockSel").value=String(data.settings?.autolock??5);
+  go("beranda");renderAccounts();renderStats();armAutoLock();generate();
+}
+async function unlockOrCreate(){
+  const pw=$("masterPw").value, exists=!!storedBlob();
+  const msg=$("lockMsg");msg.innerHTML="";
+  if(!pw){msg.innerHTML='<div class="err">Lebetkeun master password heula nya Aa.</div>';return}
+  $("unlockBtn").disabled=true;$("unlockBtn").textContent="⏳ Sakedap…";
+  try{
+    if(exists){
+      const r=await decryptBlob(storedBlob(),pw);
+      cryptoKey=r.key;saltBytes=r.salt;iterations=r.iterations;data=r.parsed;
+    }else{
+      if(pw.length<10)throw new Error("Master password minimal 10 karakter nya Aa, langkung panjang langkung aman.");
+      if(pw!==$("masterPw2").value)throw new Error("Ulangan master password teu sami. Cobi deui lalaunan.");
+      saltBytes=crypto.getRandomValues(new Uint8Array(16));iterations=ITER;
+      cryptoKey=await deriveKey(pw,saltBytes,iterations);
+      data={accounts:[],settings:{autolock:5},createdAt:new Date().toISOString()};
+      await save();
+    }
+    if(!Array.isArray(data.accounts))data.accounts=[];
+    if(!data.settings)data.settings={autolock:5};
+    $("masterPw").value="";$("masterPw2").value="";
+    enterApp();toast(exists?"Wilujeng sumping deui Aa 🤍":"Vault janten! Wilujeng Aa 🎉");
+  }catch(e){
+    msg.innerHTML='<div class="err">'+esc(exists&&!/minimal|teu sami/.test(e.message)?
+      "Master password lepat, atanapi data ruksak. Cobi deui lalaunan nya Aa.":e.message)+"</div>";
+  }finally{$("unlockBtn").disabled=false;refreshLockScreen()}
+}
+
+/* ---------- auto-konci ---------- */
+function armAutoLock(){
+  clearTimeout(lockTimer);
+  const mins=data?.settings?.autolock??5;
+  if(!cryptoKey||!mins)return;
+  lockTimer=setTimeout(()=>{if(Date.now()-lastActivity>=mins*60000){lock();toast("🔒 Vault dikonci otomatis")}else armAutoLock()},mins*60000);
+}
+["pointerdown","keydown"].forEach(ev=>document.addEventListener(ev,()=>{
+  const wasIdle=Date.now()-lastActivity>30000;lastActivity=Date.now();
+  if(cryptoKey&&wasIdle)armAutoLock();
+},{passive:true}));
+
+/* ---------- navigasi ---------- */
+function go(page){
+  document.querySelectorAll(".page").forEach(p=>p.classList.toggle("on",p.id==="page-"+page));
+  document.querySelectorAll("#mainNav button").forEach(b=>b.classList.toggle("on",b.dataset.page===page));
+  window.scrollTo({top:0});
+}
+document.querySelectorAll("#mainNav button").forEach(b=>b.addEventListener("click",()=>go(b.dataset.page)));
+
+/* ---------- akun ---------- */
+function renderStats(){
+  if(!data)return;
+  $("statCount").textContent=data.accounts.length;
+  $("statCat").textContent=new Set(data.accounts.map(a=>a.cat)).size;
+  $("statLock").textContent=(data.settings?.autolock??5)||"—";
+  $("statUpdated").textContent=data.updatedAt?"Terakhir dirobah: "+new Date(data.updatedAt).toLocaleString("id-ID"):"";
+}
+function renderAccounts(){
+  const q=$("search").value.trim().toLowerCase();
+  const list=data.accounts.filter(a=>!q||(a.name+" "+a.user+" "+a.cat).toLowerCase().includes(q))
+    .sort((a,b)=>a.name.localeCompare(b.name));
+  $("acctList").innerHTML=list.length?list.map(a=>`
+   <div class="acct">
+     <h3>${esc(a.name)} <span class="tag">${esc(a.cat)}</span></h3>
+     ${a.user?`<div class="u">👤 ${esc(a.user)}</div>`:""}
+     <div class="pw" id="pw-${a.id}">••••••••••</div>
+     ${a.notes?`<div class="small">📝 ${esc(a.notes)}</div>`:""}
+     <p class="row" style="margin:8px 0 0">
+       <button class="mini" data-act="copyPw" data-id="${a.id}">📋 Salin sandi</button>
+       ${a.user?`<button class="mini ghost" data-act="copyUser" data-id="${a.id}">Salin username</button>`:""}
+       <button class="mini ghost" data-act="show" data-id="${a.id}">👁️ Tingali</button>
+       ${a.url?`<a class="btn ghost mini" href="${esc(a.url)}" target="_blank" rel="noopener">🌐 Buka situs</a>`:""}
+       <button class="mini ghost" data-act="edit" data-id="${a.id}">✏️ Edit</button>
+       <button class="mini danger" data-act="del" data-id="${a.id}">🗑️</button>
+     </p>
+   </div>`).join("")
+  :`<p class="small">${data.accounts.length?"Teu kapendak. Cobi kecap pilarian sanés.":
+      "Teu acan aya akun. Pencét menu <b>Tambah</b> kanggo nyimpen Gmail, Facebook, jsb."}</p>`;
+}
+$("acctList").addEventListener("click",async e=>{
+  const btn=e.target.closest("button[data-act]");if(!btn)return;
+  const a=data.accounts.find(x=>x.id===btn.dataset.id);if(!a)return;
+  if(btn.dataset.act==="copyPw")copyText(a.pw,"Kata sandi "+a.name);
+  if(btn.dataset.act==="copyUser")copyText(a.user,"Username "+a.name);
+  if(btn.dataset.act==="show"){const el=$("pw-"+a.id);
+    el.textContent=el.textContent.startsWith("•")?a.pw:"••••••••••";}
+  if(btn.dataset.act==="edit"){
+    editingId=a.id;$("formTitle").textContent="Edit akun: "+a.name;
+    $("fName").value=a.name;$("fUser").value=a.user||"";$("fPw").value=a.pw;
+    $("fUrl").value=a.url||"";$("fCat").value=a.cat;$("fNotes").value=a.notes||"";
+    paintMeter($("formMeter"),a.pw);$("cancelEdit").classList.remove("hidden");go("tambah");
+  }
+  if(btn.dataset.act==="del"){
+    if(!confirm("Pupus akun "+a.name+" tina vault?"))return;
+    data.accounts=data.accounts.filter(x=>x.id!==a.id);
+    await save();renderAccounts();toast("Akun "+a.name+" kapupus");
+  }
+});
+$("search").addEventListener("input",renderAccounts);
+function resetForm(){
+  editingId=null;$("formTitle").textContent="Tambah akun";
+  ["fName","fUser","fPw","fUrl","fNotes"].forEach(id=>$(id).value="");
+  $("fPw").type="password";paintMeter($("formMeter"),"");
+  $("cancelEdit").classList.add("hidden");$("formMsg").innerHTML="";
+}
+$("cancelEdit").addEventListener("click",()=>{resetForm();go("akun")});
+$("saveAcct").addEventListener("click",async()=>{
+  const name=$("fName").value.trim(),pw=$("fPw").value;
+  if(!name||!pw){$("formMsg").innerHTML='<div class="err">Ngaran layanan sareng kata sandi kedah dieusi nya Aa.</div>';return}
+  let url=$("fUrl").value.trim();
+  if(url&&!/^https?:\/\//i.test(url))url="https://"+url;
+  const rec={id:editingId||crypto.randomUUID(),name,user:$("fUser").value.trim(),pw,url,
+    cat:$("fCat").value,notes:$("fNotes").value.trim(),updatedAt:new Date().toISOString()};
+  if(editingId){const i=data.accounts.findIndex(x=>x.id===editingId);data.accounts[i]=rec}
+  else data.accounts.push(rec);
+  await save();resetForm();renderAccounts();go("akun");
+  toast("💾 "+name+" kasimpen aman 🤍");
+});
+
+/* ---------- generator ---------- */
+function generate(){
+  const sets=[];
+  if($("gUpper").checked)sets.push("ABCDEFGHJKLMNPQRSTUVWXYZ");
+  if($("gLower").checked)sets.push("abcdefghijkmnpqrstuvwxyz");
+  if($("gDigit").checked)sets.push("23456789");
+  if($("gSym").checked)sets.push("!@#$%^&*()-_=+[]{}?");
+  const len=+$("gLen").value;$("gLenVal").textContent=len;
+  if(!sets.length){$("gOut").value="";$("genInfo").textContent="Pilih minimal hiji jinis karakter nya Aa.";return""}
+  const all=sets.join(""),pick=s=>{const max=Math.floor(256/s.length)*s.length;let v;
+    do{v=crypto.getRandomValues(new Uint8Array(1))[0]}while(v>=max);return s[v%s.length]};
+  let out=sets.map(pick);                       // pastikeun unggal jinis aya
+  while(out.length<len)out.push(pick(all));
+  for(let i=out.length-1;i>0;i--){const j=crypto.getRandomValues(new Uint32Array(1))[0]%(i+1);[out[i],out[j]]=[out[j],out[i]]}
+  const pw=out.join("");$("gOut").value=pw;
+  const s=paintMeter($("genMeter"),pw);
+  $("genInfo").textContent="Kakuatan: "+s.label+" (±"+s.bits+" bit). Hurup anu mirip (O/0, l/1) dihaja teu dianggo supados teu lepat ketik.";
+  return pw;
+}
+["gLen","gUpper","gLower","gDigit","gSym"].forEach(id=>$(id).addEventListener("input",generate));
+$("genBtn").addEventListener("click",generate);
+$("genCopy").addEventListener("click",()=>{if($("gOut").value)copyText($("gOut").value,"Kata sandi anyar")});
+$("genUse").addEventListener("click",()=>{$("fPw").value=$("gOut").value||generate();paintMeter($("formMeter"),$("fPw").value);go("tambah");toast("Kantun eusi ngaran layananana Aa 🤍")});
+$("genIntoForm").addEventListener("click",()=>{$("fPw").value=generate();paintMeter($("formMeter"),$("fPw").value)});
+
+/* ---------- cadangan ---------- */
+$("exportBtn").addEventListener("click",async()=>{
+  const blob=await encryptVault();
+  const file=new Blob([JSON.stringify({exportedAt:new Date().toISOString(),...blob},null,2)],{type:"application/json"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(file);
+  a.download="cadangan-vault-aa-"+new Date().toISOString().slice(0,10)+".json";a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  $("backupMsg").innerHTML='<div class="ok">⬇️ Cadangan terenkripsi kaunduh. Simpen di tempat aman nya Aa 🤍</div>';
+});
+$("importFile").addEventListener("change",async e=>{
+  const f=e.target.files[0];if(!f)return;
+  try{
+    const blob=JSON.parse(await f.text());
+    if(blob.app!=="vault-aa"||!blob.salt||!blob.iv||!blob.data)throw new Error("format");
+    if(!confirm("Pulihkeun cadangan ieu? Vault ayeuna di HP bakal kaganti."))return;
+    localStorage.setItem(LS_KEY,JSON.stringify({v:1,app:"vault-aa",kdf:blob.kdf,iterations:blob.iterations,salt:blob.salt,iv:blob.iv,data:blob.data,updatedAt:blob.updatedAt}));
+    lock();toast("Cadangan kapulihkeun. Buka nganggo master password cadangan eta 🔐");
+  }catch(err){$("backupMsg").innerHTML='<div class="err">File eta sanes cadangan Vault Aa anu leres.</div>'}
+  e.target.value="";
+});
+
+/* ---------- pengaturan ---------- */
+$("autolockSel").addEventListener("change",async e=>{
+  data.settings.autolock=+e.target.value;await save();armAutoLock();
+  toast(+e.target.value?"Auto-konci "+e.target.value+" menit":"Auto-konci dipareuman");
+});
+$("changeBtn").addEventListener("click",async()=>{
+  const msg=$("changeMsg");msg.innerHTML="";
+  try{
+    await decryptBlob(storedBlob(),$("curPw").value);   // verifikasi anu ayeuna
+  }catch(e){msg.innerHTML='<div class="err">Master password ayeuna lepat.</div>';return}
+  const np=$("newPw").value;
+  if(np.length<10){msg.innerHTML='<div class="err">Master password anyar minimal 10 karakter nya Aa.</div>';return}
+  if(np!==$("newPw2").value){msg.innerHTML='<div class="err">Ulangan master password anyar teu sami.</div>';return}
+  saltBytes=crypto.getRandomValues(new Uint8Array(16));iterations=ITER;
+  cryptoKey=await deriveKey(np,saltBytes,iterations);
+  await save();
+  ["curPw","newPw","newPw2"].forEach(id=>$(id).value="");
+  msg.innerHTML='<div class="ok">✅ Master password kaganti. Jieun cadangan anyar nya Aa.</div>';
+});
+$("eraseBtn").addEventListener("click",()=>{
+  if(!confirm("Leres bade mupus vault tina HP ieu? Data moal tiasa balik tanpa file cadangan."))return;
+  if(!confirm("Sakali deui: pupus permanen?"))return;
+  localStorage.removeItem(LS_KEY);lock();toast("Vault kapupus tina HP ieu");
+});
+$("lockNow1").addEventListener("click",lock);
+$("lockNow2").addEventListener("click",lock);
+
+/* ---------- lain-lain ---------- */
+$("unlockBtn").addEventListener("click",unlockOrCreate);
+$("masterPw").addEventListener("keydown",e=>{if(e.key==="Enter")unlockOrCreate()});
+$("masterPw2").addEventListener("keydown",e=>{if(e.key==="Enter")unlockOrCreate()});
+$("masterPw").addEventListener("input",e=>{const s=paintMeter($("masterMeter"),e.target.value);
+  if(!storedBlob())$("masterHint").textContent="Kakuatan: "+(s.label||"—")+". Minimal 10 karakter; kalimat panjang langkung sae."});
+$("toggleMaster").addEventListener("click",()=>{const i=$("masterPw");i.type=i.type==="password"?"text":"password"});
+$("toggleFPw").addEventListener("click",()=>{const i=$("fPw");i.type=i.type==="password"?"text":"password"});
+$("fPw").addEventListener("input",e=>paintMeter($("formMeter"),e.target.value));
+
+refreshLockScreen();
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script></body></html>
