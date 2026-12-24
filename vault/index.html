@@ -268,6 +268,42 @@ h2{letter-spacing:-.025em}
 #page-tambah input,#page-tambah select,#page-tambah textarea,#page-tambah #saveAcct{scroll-margin-bottom:140px;scroll-margin-top:20px}
 #page-tambah .success-panel{margin-top:14px}
 #page-tambah .success-panel p{margin:0 0 10px}
+
+/* ---------- v2.1 dashboard rapih + ikon layanan ---------- */
+#page-beranda .card{margin:12px 0}
+#page-beranda .card h2{font-size:18px;margin-bottom:10px}
+#page-beranda .stat div{padding:13px 6px 11px;border-radius:20px}
+#page-beranda .stat b{font-size:25px}
+.dash-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0 0}
+.dash-actions button{min-height:52px}
+.dash-actions .primary-action{grid-column:1/-1}
+#statUpdated{margin:10px 2px 0}
+.dash-search{align-items:stretch}
+.dash-search input{margin:0;border-radius:999px;padding:14px 18px;background:rgba(255,255,255,.82)}
+.dash-search button{flex:0 0 auto}
+.security-hero{margin-top:14px}
+#page-beranda .quickgrid button{min-height:82px;border-radius:22px}
+.recent-item{padding:11px 12px}
+.recent-item .dot{color:#6d4bd8}
+.recent-item .dot .ic{width:20px;height:20px}
+.recent-item div{min-width:0}
+.svc-avatar{overflow:hidden;letter-spacing:-.02em}
+.svc-avatar .ic{width:27px;height:27px;stroke-width:2}
+.svc-avatar .svc-letter{font-size:23px;font-weight:900;line-height:1}
+.svc-avatar .svc-letter.sm{font-size:17px;letter-spacing:-.04em}
+.acct-head>div:last-child{min-width:0}
+.acct-head h3{overflow-wrap:anywhere}
+.google-soon{margin-top:16px;padding:16px;border-radius:24px;background:linear-gradient(145deg,rgba(224,242,254,.85),rgba(237,233,255,.8));border:1px dashed rgba(124,92,255,.35)}
+.google-soon h3{margin:0 0 6px;font-size:16px;display:flex;align-items:center;gap:8px;color:#45356f}
+.google-soon h3 .ic{color:#0284c7}
+.google-soon p{margin:0 0 12px}
+.google-soon button{opacity:.65}
+details.howto summary{cursor:pointer;font-weight:820;font-size:18px;letter-spacing:-.02em;color:var(--ink);list-style:none;display:flex;justify-content:space-between;align-items:center}
+details.howto summary::-webkit-details-marker{display:none}
+details.howto summary::after{content:"+";color:#7c5cff;font-size:22px;line-height:1}
+details.howto[open] summary::after{content:"–"}
+details.howto .small{margin-top:10px}
+@media(max-width:380px){.dash-actions{grid-template-columns:1fr}.dash-actions .primary-action{grid-column:auto}}
 </style></head><body>
 
 <header>
@@ -321,7 +357,7 @@ h2{letter-spacing:-.025em}
       <div><b id="statLock">5</b><span>menit auto-konci</span></div>
     </div>
     <p class="small" id="statUpdated"></p>
-    <p class="row"><button onclick="go('tambah')"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg>Tambah akun</button>
+    <p class="dash-actions"><button class="primary-action" onclick="go('tambah')"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg>Tambah akun</button>
     <button class="ghost" onclick="go('generator')"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="7.6" cy="15.8" r="4.4"/><path d="m10.9 12.5 8.4-8.4"/><path d="m15.2 7.2 2.9 2.9"/><path d="m18.2 4.2 1.7 1.7"/></svg>Jieun sandi kuat</button>
     <button class="ghost" id="lockNow1"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="10.8" width="14" height="9.2" rx="2.6"/><path d="M8.2 10.8V8a3.8 3.8 0 0 1 7.6 0v2.8"/><path d="M12 14.4v1.9"/></svg>Konci ayeuna</button></p>
   </div>
@@ -343,13 +379,13 @@ h2{letter-spacing:-.025em}
       <button type="button" onclick="lock()"><span class="qic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="10.8" width="14" height="9.2" rx="2.6"/><path d="M8.2 10.8V8a3.8 3.8 0 0 1 7.6 0v2.8"/><path d="M12 14.4v1.9"/></svg></span>Konci</button>
     </div>
   </div>
-  <div class="card"><h2>Kumaha cara anggo</h2>
+  <div class="card"><details class="howto"><summary>Kumaha cara anggo</summary>
     <p class="small">1. Simpen akun (Gmail, Facebook, jsb) di menu <b>Tambah</b>.<br>
     2. Pami bade login, buka menu <b>Akun</b>, pencét <b>Salin sandi</b>, teras tempel di halaman login.<br>
     3. Rutin unduh <b>Cadangan</b> terenkripsi, simpen di tempat aman.<br><br>
     Catetan jujur: aplikasi web teu tiasa ngeusi otomatis (autofill) ka aplikasi/situs sanés — eta peryogi aplikasi Android/ekstensi browser. Di dieu mah salin-tempel anu aman.</p>
     <p class="row"><a class="btn ghost mini" href="#tentang">Panduan lengkep &amp; FAQ</a></p>
-  </div>
+  </details></div>
 </section>
 
 <section class="page" id="page-akun">
@@ -419,6 +455,11 @@ h2{letter-spacing:-.025em}
     <input id="importFile" type="file" accept=".json,application/json">
     <div class="warn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4 2.8 20h18.4L12 4Z"/><path d="M12 10v4.2"/><path d="M12 17.2h.01"/></svg> Mulihkeun bakal <b>ngaganti</b> vault anu ayeuna dina alat ieu. Sanggeusna anjeun kedah muka nganggo master password tina file cadangan eta.</div>
     <div id="backupMsg" style="margin-top:10px"></div>
+    <div class="google-soon">
+      <h3><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 18h10.2a3.8 3.8 0 0 0 .7-7.5A5.6 5.6 0 0 0 7.2 8.7 4.4 4.4 0 0 0 7 18Z"/></svg>Cadangan Google Drive — tahap salajengna</h3>
+      <p class="small">Sinkron otomatis ka Google Drive <b>acan aktif</b>: peryogi login Google sareng idin resmi (OAuth) supados file ngan asup ka Drive anjeun sorangan. Samentawis, unduh file cadangan terenkripsi di luhur teras simpen manual ka Drive — eusina tetep aman tanpa master password.</p>
+      <button type="button" disabled>Google Drive: acan sayogi</button>
+    </div>
   </div>
 </section>
 
@@ -455,13 +496,13 @@ h2{letter-spacing:-.025em}
     <p class="small">Mupus vault tina alat ieu permanen. Pastikeun tos gaduh file cadangan heula.</p>
     <p><button class="danger" id="eraseBtn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6.8h16"/><path d="M9.2 6.8V4.4A.9.9 0 0 1 10.1 3.5h3.8a.9.9 0 0 1 .9.9v2.4"/><path d="m6.4 6.8.9 13A1.4 1.4 0 0 0 8.7 21h6.6a1.4 1.4 0 0 0 1.4-1.2l.9-13"/><path d="M10 11v5.8M14 11v5.8"/></svg>Pupus vault tina alat ieu</button></p>
   </div>
-  <div class="card"><p class="small"><b>Tentang Vault</b> — keterangan, cara menggunakan, FAQ, dan catatan keamanan ada di sini: <a href="#tentang">buka panduan</a>.</p><p class="small">Developer: <b>Jea &amp; Nansmuse</b> 🤍</p><p class="small">Vault v2.0 — lokal terenkripsi (AES-GCM + PBKDF2), untuk semua pengguna. Tahap selanjutnya yang direncanakan: sinkron cadangan ke Google Drive dengan login Google Anda, supaya ganti perangkat cukup login lagi. <a href="../">← Balik ka Catatan</a></p></div>
+  <div class="card"><p class="small"><b>Tentang Vault</b> — keterangan, cara menggunakan, FAQ, dan catatan keamanan ada di sini: <a href="#tentang">buka panduan</a>.</p><p class="small">Developer: <b>Jea &amp; Nansmuse</b> 🤍</p><p class="small">Vault v2.1 — lokal terenkripsi (AES-GCM + PBKDF2), untuk semua pengguna. Tahap selanjutnya yang direncanakan: sinkron cadangan ke Google Drive dengan login Google Anda, supaya ganti perangkat cukup login lagi. <a href="../">← Balik ka Catatan</a></p></div>
 </section>
 
 </main>
 
 
-<footer class="credit">Vault v2.0 • Untuk semua orang • Developer: <b>Jea &amp; Nansmuse</b> 🤍<br><a href="#tentang">Keterangan • Cara menggunakan • FAQ • Keamanan</a></footer>
+<footer class="credit">Vault v2.1 • Untuk semua orang • Developer: <b>Jea &amp; Nansmuse</b> 🤍<br><a href="#tentang">Keterangan • Cara menggunakan • FAQ • Keamanan</a></footer>
 
 <!-- TENTANG / BANTUAN (bisa dibuka tanpa membuka vault) -->
 <div class="modal" id="tentang" role="dialog" aria-modal="true" aria-labelledby="tentangTitle">
@@ -508,7 +549,7 @@ h2{letter-spacing:-.025em}
     <div class="devcard">
       <div class="eyebrow">DEVELOPER</div>
       <div class="devname">Jea &amp; Nansmuse</div>
-      <p>Vault v2.0 — dibuat dengan 🤍 untuk semua orang.<br>Lokal terenkripsi • AES-GCM 256-bit • PBKDF2 600.000 puteran</p>
+      <p>Vault v2.1 — dibuat dengan 🤍 untuk semua orang.<br>Lokal terenkripsi • AES-GCM 256-bit • PBKDF2 600.000 puteran</p>
       <p><a href="../">← Kembali ke Catatan</a></p>
     </div>
     <p style="text-align:center;margin:18px 0 4px"><a class="btn" href="#">Tutup panduan</a></p>
@@ -672,10 +713,78 @@ function renderStats(){
   $("securitySummary").textContent=!data.accounts.length?"Tambah akun kahiji, teras jieun cadangan terenkripsi.":`${strong} sandi kuat, ${weak} perlu diganti, ${reuse} dianggo deui. ${data.settings?.lastExportAt?"Cadangan terakhir: "+new Date(data.settings.lastExportAt).toLocaleDateString("id-ID"):"Teu acan aya cadangan anu diunduh."}`;
   renderCats($("dashCats"));renderCats($("acctCats"));
   const recent=(Array.isArray(data.activity)&&data.activity.length?data.activity:data.accounts.slice().sort((a,b)=>String(b.updatedAt||"").localeCompare(String(a.updatedAt||""))).slice(0,5).map(a=>({icon:"🔐",text:a.name,at:a.updatedAt})));
-  $("recentList").innerHTML=recent.length?recent.slice(0,6).map(x=>`<div class="recent-item"><span class="dot">${esc(x.icon||"•")}</span><div><b>${esc(x.text)}</b><span>${x.at?new Date(x.at).toLocaleString("id-ID"):""}</span></div></div>`).join(""):'<p class="small">Teu acan aya aktivitas.</p>';
+  $("recentList").innerHTML=recent.length?recent.slice(0,4).map(x=>`<div class="recent-item"><span class="dot">${recentIcon(x.icon)}</span><div><b>${esc(x.text)}</b><span>${x.at?new Date(x.at).toLocaleString("id-ID"):""}</span></div></div>`).join(""):'<p class="small">Teu acan aya aktivitas.</p>';
   renderQuickStatus();
 }
+function recentIcon(icon){
+  const paths={"➕":'<path d="M12 5v14M5 12h14"/>',"✏️":'<path d="M4 20h4.5L20 8.5a2.1 2.1 0 0 0-3-3L5.5 17 4 20Z"/>',
+  "🗑️":'<path d="M4 6.8h16"/><path d="m6.4 6.8.9 13A1.4 1.4 0 0 0 8.7 21h6.6a1.4 1.4 0 0 0 1.4-1.2l.9-13"/>',
+  "⬇️":'<path d="M12 3.5v11"/><path d="m7.2 10.2 4.8 4.8 4.8-4.8"/><path d="M4 17.5v1.7A1.8 1.8 0 0 0 5.8 21h12.4a1.8 1.8 0 0 0 1.8-1.8v-1.7"/>',
+  "🔒":'<rect x="5" y="10.8" width="14" height="9.2" rx="2.6"/><path d="M8.2 10.8V8a3.8 3.8 0 0 1 7.6 0v2.8"/>',
+  "🔢":'<circle cx="7.6" cy="15.8" r="4.4"/><path d="m10.9 12.5 8.4-8.4"/>',
+  "👆":'<path d="M9 11.5V5.8a1.8 1.8 0 0 1 3.6 0v4.7l.6-1a1.8 1.8 0 0 1 3 1.8l-1.5 5A5.5 5.5 0 0 1 9.4 20c-2.8 0-4.4-1.3-5.4-4L2.8 12a1.8 1.8 0 0 1 3.2-1.5L7.4 13V7"/>',
+  "🔐":'<rect x="5" y="10.8" width="14" height="9.2" rx="2.6"/><path d="M8.2 10.8V8a3.8 3.8 0 0 1 7.6 0v2.8"/>'};
+  const d=paths[icon]||paths["🔐"];
+  return '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+d+'</svg>';
+}
 function svcColor(name){let h=0;for(const c of name)h=(h*31+c.charCodeAt(0))%360;return `linear-gradient(145deg,hsl(${h} 78% 62%),hsl(${(h+55)%360} 82% 55%))`}
+/* Ikon layanan lokal: digambar di alat sorangan, teu nyandak favicon ti internet
+   (supados ngaran layanan teu bocor ka server batur). */
+const SVC_SVG={
+ mail:'<rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m4 7 8 6 8-6"/>',
+ chat:'<path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12Z"/><path d="M8.5 11h7M8.5 14h4.5"/>',
+ camera:'<rect x="3.5" y="7" width="17" height="13" rx="3"/><circle cx="12" cy="13.5" r="3.6"/><path d="M8.5 7 10 4.5h4L15.5 7"/>',
+ play:'<path d="M8 5.5v13l11-6.5-11-6.5Z"/>',
+ music:'<path d="M9 18.5V6l10-2v11.5"/><circle cx="6.5" cy="18.5" r="2.5"/><circle cx="16.5" cy="15.5" r="2.5"/>',
+ plane:'<path d="M21 3 10.5 13.5"/><path d="M21 3 14 21l-3.5-7.5L3 10 21 3Z"/>',
+ bag:'<path d="M5.5 8h13l-1 12.5h-11L5.5 8Z"/><path d="M9 10.5V6.5a3 3 0 0 1 6 0v4"/>',
+ bank:'<path d="m3.5 9.5 8.5-5.5 8.5 5.5"/><path d="M5 10v8M9.7 10v8M14.3 10v8M19 10v8"/><path d="M3.5 20.5h17"/>',
+ wallet:'<rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18"/><path d="M16.5 15h.01"/>',
+ briefcase:'<rect x="3.5" y="8" width="17" height="11.5" rx="2.5"/><path d="M9 8V6a2.5 2.5 0 0 1 2.5-2.5h1A2.5 2.5 0 0 1 15 6v2"/><path d="M3.5 13h17"/>',
+ code:'<path d="m8 8-4.5 4L8 16M16 8l4.5 4L16 16"/>',
+ cloud:'<path d="M7 18h10.2a3.8 3.8 0 0 0 .7-7.5A5.6 5.6 0 0 0 7.2 8.7 4.4 4.4 0 0 0 7 18Z"/>',
+ key:'<circle cx="7.6" cy="15.8" r="4.4"/><path d="m10.9 12.5 8.4-8.4"/><path d="m15.2 7.2 2.9 2.9"/>',
+ globe:'<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.2 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.2-3.6-8.5S9.6 5.8 12 3.5Z"/>',
+ phone:'<path d="M5 4h4l1.5 4.5L8 10a12 12 0 0 0 6 6l1.5-2.5L20 15v4a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 3 6.2 2 2 0 0 1 5 4Z"/>'
+};
+function svcSvg(name){return '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+SVC_SVG[name]+'</svg>'}
+function svcIcon(a){
+  const key=((a.name||"")+" "+(a.url||"")).toLowerCase();
+  const rules=[
+    [/gmail|googlemail/,"linear-gradient(145deg,#ea4335,#f59e0b)","mail"],
+    [/outlook|hotmail|live\.com|microsoft/,"linear-gradient(145deg,#0369a1,#38bdf8)","mail"],
+    [/yahoo/,"linear-gradient(145deg,#6001d2,#a855f7)","mail"],
+    [/icloud|apple/,"linear-gradient(145deg,#334155,#94a3b8)","cloud"],
+    [/facebook|fb\.com|meta/,"linear-gradient(145deg,#1877f2,#38bdf8)",null,"f"],
+    [/instagram|threads/,"linear-gradient(145deg,#f59e0b,#ec4899 55%,#8b5cf6)","camera"],
+    [/tiktok/,"linear-gradient(145deg,#111827,#374151)","music"],
+    [/youtube|youtu\.be/,"linear-gradient(145deg,#dc2626,#f97316)","play"],
+    [/whatsapp|wa\.me/,"linear-gradient(145deg,#16a34a,#4ade80)","phone"],
+    [/telegram|t\.me/,"linear-gradient(145deg,#0284c7,#38bdf8)","plane"],
+    [/twitter|(^|[^a-z])x([^a-z]|$)|x\.com/,"linear-gradient(145deg,#111827,#4b5563)",null,"X"],
+    [/linkedin/,"linear-gradient(145deg,#0a66c2,#38bdf8)",null,"in"],
+    [/discord/,"linear-gradient(145deg,#5865f2,#8b5cf6)","chat"],
+    [/spotify/,"linear-gradient(145deg,#15803d,#22c55e)","music"],
+    [/netflix/,"linear-gradient(145deg,#7f1d1d,#dc2626)",null,"N"],
+    [/pinterest/,"linear-gradient(145deg,#b91c1c,#f43f5e)",null,"P"],
+    [/snapchat/,"linear-gradient(145deg,#eab308,#facc15)","camera"],
+    [/shopee/,"linear-gradient(145deg,#ea580c,#fb923c)","bag"],
+    [/tokopedia/,"linear-gradient(145deg,#16a34a,#4ade80)","bag"],
+    [/lazada|bukalapak|blibli|marketplace|toko|shop|store/,"linear-gradient(145deg,#7c3aed,#38bdf8)","bag"],
+    [/dana|ovo|gopay|linkaja|e-?wallet|dompet/,"linear-gradient(145deg,#0284c7,#22d3ee)","wallet"],
+    [/bca|bri|bni|mandiri|bank|bsi|btn|jago|seabank|blu/,"linear-gradient(145deg,#1e3a8a,#0ea5e9)","bank"],
+    [/github|gitlab/,"linear-gradient(145deg,#111827,#475569)","code"],
+    [/google/,"linear-gradient(145deg,#4285f4,#34a853)",null,"G"],
+    [/mail|email|surel/,"linear-gradient(145deg,#7c5cff,#38bdf8)","mail"]
+  ];
+  for(const [re,bg,icon,letter] of rules){
+    if(re.test(key))return{bg,inner:icon?svcSvg(icon):'<span class="svc-letter'+(letter.length>1?" sm":"")+'">'+letter+'</span>'};
+  }
+  const catIcon={"Email":"mail","Media sosial":"chat","Perbankan":"bank","Marketplace":"bag","Pekerjaan":"briefcase","Keuangan":"bank","Belanja":"bag","Gawe/Konten":"briefcase","Kerja/Konten":"briefcase"};
+  const icon=catIcon[a.cat];
+  if(icon)return{bg:svcColor(a.name||a.cat||"?"),inner:svcSvg(icon)};
+  return{bg:svcColor(a.name||"?"),inner:'<span class="svc-letter">'+esc(((a.name||"?").trim()[0]||"?").toUpperCase())+'</span>'};
+}
 function renderAccounts(){
   const q=$("search").value.trim().toLowerCase();
   let list=data.accounts.filter(a=>(activeCat==="Sadaya"||a.cat===activeCat)&&(!q||(a.name+" "+a.user+" "+a.cat+" "+(a.url||"")+" "+(a.notes||"")).toLowerCase().includes(q)));
@@ -684,7 +793,7 @@ function renderAccounts(){
   $("acctCount").textContent=list.length+" akun kapendak";
   $("acctList").innerHTML=list.length?list.map(a=>{const st=strength(a.pw);return `
    <div class="acct">
-     <div class="acct-head"><div class="svc-avatar" style="background:${svcColor(a.name)}">${esc((a.name.trim()[0]||"?").toUpperCase())}</div>
+     <div class="acct-head">${(()=>{const si=svcIcon(a);return '<div class="svc-avatar" style="background:'+si.bg+'" aria-hidden="true">'+si.inner+'</div>'})()}
      <div><h3>${esc(a.name)} <span class="tag">${esc(a.cat)}</span></h3><div class="acct-meta">${a.user?esc(a.user)+" · ":""}<span class="strength-badge ${st.bits<65?"weak":st.bits>=90?"strong":""}">${esc(st.label)}</span>${a.updatedAt?" · "+new Date(a.updatedAt).toLocaleDateString("id-ID"):""}</div></div></div>
      <div class="pw" id="pw-${a.id}">••••••••••</div>
      ${a.notes?`<div class="small">📝 ${esc(a.notes)}</div>`:""}
@@ -1005,9 +1114,9 @@ const I18N_PAIRS=[
 ["Mupus vault tina alat ieu permanen. Pastikeun tos gaduh file cadangan heula.","Menghapus vault dari perangkat ini permanen. Pastikan sudah memiliki file cadangan dulu."],
 ["Pupus vault tina alat ieu","Hapus vault dari perangkat ini"],["Ngeunaan Vault","Tentang Vault"],
 ["— katerangan, cara nganggo, FAQ, sareng catetan kaamanan aya di dieu:","— keterangan, cara menggunakan, FAQ, dan catatan keamanan ada di sini:"],
-["Vault v2.0 — lokal terenkripsi (AES-GCM + PBKDF2), kanggo sadaya pangguna. Tahap salajengna anu direncanakeun: sinkron cadangan ka Google Drive nganggo login Google anjeun, supados ganti alat cukup login deui.","Vault v2.0 — lokal terenkripsi (AES-GCM + PBKDF2), untuk semua pengguna. Tahap selanjutnya yang direncanakan: sinkron cadangan ke Google Drive dengan login Google Anda, supaya ganti perangkat cukup login lagi."],
+["Vault v2.1 — lokal terenkripsi (AES-GCM + PBKDF2), kanggo sadaya pangguna. Tahap salajengna anu direncanakeun: sinkron cadangan ka Google Drive nganggo login Google anjeun, supados ganti alat cukup login deui.","Vault v2.1 — lokal terenkripsi (AES-GCM + PBKDF2), untuk semua pengguna. Tahap selanjutnya yang direncanakan: sinkron cadangan ke Google Drive dengan login Google Anda, supaya ganti perangkat cukup login lagi."],
 ["← Balik ka Catatan","← Kembali ke Catatan"],
-["Vault v2.0 • Kanggo saha waé • Developer:","Vault v2.0 • Untuk semua orang • Developer:"],
+["Vault v2.1 • Kanggo saha waé • Developer:","Vault v2.1 • Untuk semua orang • Developer:"],
 ["Katerangan • Cara nganggo • FAQ • Kaamanan","Keterangan • Cara menggunakan • FAQ • Keamanan"],
 ["KATERANGAN & PANDUAN","KETERANGAN & PANDUAN"],["Naon Vault teh?","Apa itu Vault?"],
 ["Vault nyaéta","Vault adalah"],["panyimpen kecap sandi pribadi kanggo sadayana","penyimpan kata sandi pribadi untuk semua orang"],
@@ -1054,7 +1163,7 @@ const I18N_PAIRS=[
 ["Haja dibersihkeun otomatis ±45 detik sanggeus nyalin, supados kecap sandi teu nyangkut di clipboard sareng teu teu kahaja katempel di tempat sanés.","Sengaja dibersihkan otomatis ±45 detik setelah menyalin, agar kata sandi tidak tertinggal di clipboard dan tidak tidak sengaja tertempel di tempat lain."],
 ["Pami data browser kapupus?","Jika data browser terhapus?"],
 ["Vault lokal tiasa leungit. Pulihkeun tina file cadangan terenkripsi anu anjeun simpen. Rutin unduh cadangan.","Vault lokal dapat hilang. Pulihkan dari file cadangan terenkripsi yang Anda simpan. Rutin unduh cadangan."],
-["Vault v2.0 — dijieun kalayan 🤍 kanggo sadayana.","Vault v2.0 — dibuat dengan 🤍 untuk semua orang."],
+["Vault v2.1 — dijieun kalayan 🤍 kanggo sadayana.","Vault v2.1 — dibuat dengan 🤍 untuk semua orang."],
 ["Lokal terenkripsi • AES-GCM 256-bit • PBKDF2 600.000 puteran","Lokal terenkripsi • AES-GCM 256-bit • PBKDF2 600.000 putaran"],
 ["Master password anjeun","Master password Anda"],["Ketik deui anu sami","Ketik lagi yang sama"],
 ["Misalna: Gmail, Facebook, TikTok","Misalnya: Gmail, Facebook, TikTok"],
@@ -1098,16 +1207,21 @@ const I18N_PAIRS=[
 ["Buka gancang: PIN / Biometrik","Buka cepat: PIN / Biometrik"],["Aktifkeun PIN","Aktifkan PIN"],["Aktifkeun biometrik","Aktifkan biometrik"],["Pareuman buka gancang","Matikan buka cepat"],
 ["Kaamanan sae pisan","Keamanan sangat baik"],["Kaamanan cukup sae","Keamanan cukup baik"],["Perlu perhatian","Perlu perhatian"],
 ["Teu acan aya aktivitas.","Belum ada aktivitas."],["Teu acan aya cadangan anu diunduh.","Belum ada cadangan yang diunduh."],
-["Vault v2.0 — lokal terenkripsi (AES-GCM + PBKDF2), kanggo sadaya pangguna. Tahap salajengna anu direncanakeun: sinkron cadangan ka Google Drive nganggo login Google anjeun, supados ganti alat cukup login deui.","Vault v2.0 — lokal terenkripsi (AES-GCM + PBKDF2), untuk semua pengguna. Tahap selanjutnya yang direncanakan: sinkron cadangan ke Google Drive dengan login Google Anda, supaya ganti perangkat cukup login lagi."],
-["Vault v2.0 • Kanggo saha waé • Developer:","Vault v2.0 • Untuk semua orang • Developer:"],
-["Vault v2.0 — dijieun kalayan 🤍 kanggo sadayana.","Vault v2.0 — dibuat dengan 🤍 untuk semua orang."],
+["Vault v2.1 — lokal terenkripsi (AES-GCM + PBKDF2), kanggo sadaya pangguna. Tahap salajengna anu direncanakeun: sinkron cadangan ka Google Drive nganggo login Google anjeun, supados ganti alat cukup login deui.","Vault v2.1 — lokal terenkripsi (AES-GCM + PBKDF2), untuk semua pengguna. Tahap selanjutnya yang direncanakan: sinkron cadangan ke Google Drive dengan login Google Anda, supaya ganti perangkat cukup login lagi."],
+["Vault v2.1 • Kanggo saha waé • Developer:","Vault v2.1 • Untuk semua orang • Developer:"],
+["Vault v2.1 — dijieun kalayan 🤍 kanggo sadayana.","Vault v2.1 — dibuat dengan 🤍 untuk semua orang."],
 ["Ngaran layanan kedah dieusi.","Nama layanan wajib diisi."],["Kecap sandi kedah dieusi.","Kata sandi wajib diisi."],
 ["Alamat situs teu leres, pariksa deui.","Alamat situs tidak valid, periksa lagi."],
 ["Kakuatan sandi","Kekuatan sandi"],["Salin","Salin"],
 ["Media sosial","Media sosial"],["Perbankan","Perbankan"],["Marketplace","Marketplace"],["Padamelan","Pekerjaan"],
 ["Akun kasimpen aman 🤍","Akun tersimpan aman 🤍"],["Ka daptar akun","Ke daftar akun"],["Tambah akun deui","Tambah akun lagi"],
 ["Kecap sandi masih kosong","Kata sandi masih kosong"],["Sandi kuat dijieun 🤍","Sandi kuat dibuat 🤍"],
-["opsional","opsional"],["Kecap sandi","Kata sandi"]
+["opsional","opsional"],["Kecap sandi","Kata sandi"],
+["Cadangan Google Drive — tahap salajengna","Cadangan Google Drive — tahap selanjutnya"],
+["Sinkron otomatis ka Google Drive","Sinkron otomatis ke Google Drive"],
+["acan aktif","belum aktif"],
+[": peryogi login Google sareng idin resmi (OAuth) supados file ngan asup ka Drive anjeun sorangan. Samentawis, unduh file cadangan terenkripsi di luhur teras simpen manual ka Drive — eusina tetep aman tanpa master password.",": memerlukan login Google dan izin resmi (OAuth) agar file hanya masuk ke Drive Anda sendiri. Sementara ini, unduh file cadangan terenkripsi di atas lalu simpan manual ke Drive — isinya tetap aman tanpa master password."],
+["Google Drive: acan sayogi","Google Drive: belum tersedia"]
 ];
 let vaultLang="su";try{vaultLang=localStorage.getItem(VAULT_LANG_KEY)==="id"?"id":"su"}catch(e){}
 function i18nMap(lang){const m=new Map();for(const [su,id] of I18N_PAIRS){const target=lang==="id"?id:su;m.set(su,target);m.set(id,target)}return m}
