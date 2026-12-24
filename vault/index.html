@@ -467,7 +467,9 @@ details.howto .small{margin-top:10px}
       <label for="gdriveCid">Client ID OAuth Google (publik, sanes kata sandi)</label>
       <input id="gdriveCid" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="xxxx.apps.googleusercontent.com">
       <p class="row"><button type="button" class="ghost mini" id="gdriveSaveCid">Simpen Client ID</button>
-      <button type="button" id="gdriveConnect">Sambungkeun Google</button></p>
+      <button type="button" id="gdriveConnect">Sambungkeun Google</button>
+      <button type="button" class="ghost" id="gdriveConnectRedirect">Login cara kadua</button></p>
+      <p class="small">Pami jandela login Google kosong/mentok, pencét tombol balik, teras cobi <b>Login cara kadua</b> — halaman bakal pindah ka Google teras balik deui ka Vault. Anggo Chrome, sanes browser di jero aplikasi sanes.</p>
       <p class="row"><button type="button" id="gdriveUpload">Unggah ka Drive</button>
       <button type="button" class="ghost" id="gdriveDownload">Pulihkeun ti Drive</button>
       <button type="button" class="ghost" id="gdriveDisconnect">Pegatkeun</button></p>
@@ -522,13 +524,13 @@ details.howto .small{margin-top:10px}
     <p class="small">Mupus vault tina alat ieu permanen. Pastikeun tos gaduh file cadangan heula.</p>
     <p><button class="danger" id="eraseBtn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6.8h16"/><path d="M9.2 6.8V4.4A.9.9 0 0 1 10.1 3.5h3.8a.9.9 0 0 1 .9.9v2.4"/><path d="m6.4 6.8.9 13A1.4 1.4 0 0 0 8.7 21h6.6a1.4 1.4 0 0 0 1.4-1.2l.9-13"/><path d="M10 11v5.8M14 11v5.8"/></svg>Pupus vault tina alat ieu</button></p>
   </div>
-  <div class="card"><p class="small"><b>Tentang Vault</b> — keterangan, cara menggunakan, FAQ, dan catatan keamanan ada di sini: <a href="#tentang">buka panduan</a>.</p><p class="small">Developer: <b>Jea &amp; Nansmuse</b> 🤍</p><p class="small">Vault v2.2 — lokal terenkripsi (AES-GCM + PBKDF2), untuk semua pengguna. Cadangan Google Drive tersedia di menu Cadangan setelah Client ID OAuth diisi, supaya ganti perangkat cukup login Google lagi lalu pulihkan. <a href="../">← Balik ka Catatan</a></p></div>
+  <div class="card"><p class="small"><b>Tentang Vault</b> — keterangan, cara menggunakan, FAQ, dan catatan keamanan ada di sini: <a href="#tentang">buka panduan</a>.</p><p class="small">Developer: <b>Jea &amp; Nansmuse</b> 🤍</p><p class="small">Vault v2.2.1 — lokal terenkripsi (AES-GCM + PBKDF2), untuk semua pengguna. Cadangan Google Drive tersedia di menu Cadangan setelah Client ID OAuth diisi, supaya ganti perangkat cukup login Google lagi lalu pulihkan. <a href="../">← Balik ka Catatan</a></p></div>
 </section>
 
 </main>
 
 
-<footer class="credit">Vault v2.2 • Untuk semua orang • Developer: <b>Jea &amp; Nansmuse</b> 🤍<br><a href="#tentang">Keterangan • Cara menggunakan • FAQ • Keamanan</a></footer>
+<footer class="credit">Vault v2.2.1 • Untuk semua orang • Developer: <b>Jea &amp; Nansmuse</b> 🤍<br><a href="#tentang">Keterangan • Cara menggunakan • FAQ • Keamanan</a></footer>
 
 <!-- TENTANG / BANTUAN (bisa dibuka tanpa membuka vault) -->
 <div class="modal" id="tentang" role="dialog" aria-modal="true" aria-labelledby="tentangTitle">
@@ -575,7 +577,7 @@ details.howto .small{margin-top:10px}
     <div class="devcard">
       <div class="eyebrow">DEVELOPER</div>
       <div class="devname">Jea &amp; Nansmuse</div>
-      <p>Vault v2.2 — dibuat dengan 🤍 untuk semua orang.<br>Lokal terenkripsi • AES-GCM 256-bit • PBKDF2 600.000 puteran</p>
+      <p>Vault v2.2.1 — dibuat dengan 🤍 untuk semua orang.<br>Lokal terenkripsi • AES-GCM 256-bit • PBKDF2 600.000 puteran</p>
       <p><a href="../">← Kembali ke Catatan</a></p>
     </div>
     <p style="text-align:center;margin:18px 0 4px"><a class="btn" href="#">Tutup panduan</a></p>
@@ -658,7 +660,7 @@ function refreshLockScreen(){
   $("masterPw").autocomplete=exists?"current-password":"new-password";
 }
 function lock(){
-  cryptoKey=null;saltBytes=null;data=null;editingId=null;clearTimeout(lockTimer);gdriveToken=null;gdriveTokenExp=0;clearTimeout(gdriveAutoTimer);if($("gdriveStatus"))renderGdrive();
+  cryptoKey=null;saltBytes=null;data=null;editingId=null;clearTimeout(lockTimer);gdriveToken=null;gdriveTokenExp=0;try{sessionStorage.removeItem("vault-gdrive-session")}catch(e){}clearTimeout(gdriveAutoTimer);if($("gdriveStatus"))renderGdrive();
   $("acctList").innerHTML="";$("search").value="";if($("dashSearch"))$("dashSearch").value="";if($("quickPin"))$("quickPin").value="";clearClipboard();refreshQuickLock();
   ["masterPw","masterPw2","fPw","gOut","curPw","newPw","newPw2","setPin"].forEach(id=>$(id).value="");
   $("app").classList.add("hidden");$("mainNav").classList.add("hidden");
@@ -980,61 +982,125 @@ function renderGdrive(){
       ? "Status: kasambung ka Google dina sesi ieu. File cadangan: "+GDRIVE_FILE+" (folder khusus aplikasi)."+last
       : "Status: Client ID tos aya, can kasambung. Pencét Sambungkeun Google kanggo login."+last;
   $("gdriveConnect").disabled=!validClientId(cid)||gdriveBusy;
+  if($("gdriveConnectRedirect"))$("gdriveConnectRedirect").disabled=!validClientId(cid)||gdriveBusy;
   $("gdriveUpload").disabled=!gdriveConnected()||gdriveBusy;
   $("gdriveDownload").disabled=!gdriveConnected()||gdriveBusy;
   $("gdriveDisconnect").disabled=!gdriveConnected()||gdriveBusy;
 }
+let gisPromise=null,gdriveWatchdog=null;
 function loadGis(){
-  return new Promise((resolve,reject)=>{
-    if(window.google?.accounts?.oauth2)return resolve();
+  if(window.google?.accounts?.oauth2)return Promise.resolve();
+  if(gisPromise)return gisPromise;
+  gisPromise=new Promise((resolve,reject)=>{
     const sc=document.createElement("script");
     sc.src="https://accounts.google.com/gsi/client";sc.async=true;
-    sc.onload=()=>window.google?.accounts?.oauth2?resolve():reject(new Error("gis"));
-    sc.onerror=()=>reject(new Error("gis"));
+    const to=setTimeout(()=>{gisPromise=null;reject(new Error("gis-timeout"))},15000);
+    sc.onload=()=>{clearTimeout(to);window.google?.accounts?.oauth2?resolve():reject(new Error("gis"))};
+    sc.onerror=()=>{clearTimeout(to);gisPromise=null;reject(new Error("gis"))};
     document.head.appendChild(sc);
   });
+  return gisPromise;
 }
-async function gdriveConnect(){
+function gdriveDone(){gdriveBusy=false;clearTimeout(gdriveWatchdog);gdriveWatchdog=null;renderGdrive()}
+async function gdriveOnToken(resp){
+  gdriveDone();
+  if(resp.error||!resp.access_token){
+    gdriveMsg('<div class="err">Login Google dibatalkeun/gagal'+(resp.error?' ('+esc(resp.error)+')':'')+'. Pastikeun email anjeun tos janten Test user sareng origin https://nansmuse.github.io tos ditambahkeun di Google Cloud. Pami jandelana kosong, cobi Login cara kadua.</div>');
+    return;
+  }
+  gdriveToken=resp.access_token;
+  gdriveTokenExp=Date.now()+Math.max(60,(resp.expires_in||3600)-60)*1000;
+  try{sessionStorage.setItem("vault-gdrive-session",JSON.stringify({t:gdriveToken,exp:gdriveTokenExp}))}catch(e){}
+  renderGdrive();
+  try{
+    const remote=await gdriveFind();
+    gdriveMsg(remote
+      ? '<div class="ok">✅ Kasambung ka Google. Cadangan di Drive kapendak, terakhir dirobah '+esc(new Date(remote.modifiedTime).toLocaleString("id-ID"))+'. Kantun Unggah atanapi Pulihkeun.</div>'
+      : '<div class="ok">✅ Kasambung ka Google. Teu acan aya cadangan Vault di Drive — pencét Unggah ka Drive kanggo anu kahiji.</div>');
+  }catch(e){gdriveMsg('<div class="ok">✅ Kasambung ka Google.</div>')}
+  renderGdrive();
+}
+function initGdriveClient(cid){
+  if(gdriveClient&&gdriveClientFor===cid)return gdriveClient;
+  gdriveClientFor=cid;
+  gdriveClient=google.accounts.oauth2.initTokenClient({
+    client_id:cid,scope:GDRIVE_SCOPE,
+    callback:gdriveOnToken,
+    error_callback:err=>{
+      gdriveDone();
+      gdriveMsg('<div class="err">Jandela login Google teu kabuka/ditutup'+(err&&err.type?' ('+esc(err.type)+')':'')+'. Cobi Login cara kadua di gigireun tombol Sambungkeun, sareng pastikeun popup teu diblokir browser.</div>');
+    }
+  });
+  return gdriveClient;
+}
+/* Preload GIS ti awal supados klik Sambungkeun langsung muka popup dina
+   gesture pangguna — muka popup sanggeus await di Android Chrome mindeng
+   mentok di halaman kosong accounts.google.com/gsi/transform. */
+loadGis().then(()=>{const cid=gdriveClientId();if(validClientId(cid))initGdriveClient(cid)}).catch(()=>{});
+function gdriveConnect(){
   const cid=gdriveClientId();
   if(!validClientId(cid)){gdriveMsg('<div class="err">Client ID can leres. Tempel Client ID anu tungtungna .apps.googleusercontent.com heula.</div>');return}
+  if(!window.google?.accounts?.oauth2){
+    gdriveMsg('<div class="warn">Nuju nyiapkeun login Google… antosan sakedap, teras pencét Sambungkeun Google deui.</div>');
+    loadGis().then(()=>{initGdriveClient(cid);gdriveMsg('<div class="ok">Siap. Pencét Sambungkeun Google deui kanggo login.</div>')})
+      .catch(()=>gdriveMsg('<div class="err">Teu tiasa muka login Google (peryogi internet). Cobi Login cara kadua atanapi cobi deui engke.</div>'));
+    return;
+  }
   gdriveBusy=true;renderGdrive();
+  gdriveMsg('<div class="warn">Jandela login Google dibuka… pami kosong langkung ti 30 detik, pencét balik teras anggo Login cara kadua.</div>');
+  clearTimeout(gdriveWatchdog);
+  gdriveWatchdog=setTimeout(()=>{
+    if(!gdriveBusy)return;
+    gdriveBusy=false;renderGdrive();
+    gdriveMsg('<div class="warn">Login Google can rengse. Pami jandelana kosong/mentok, tutup jandela eta, teras pencét Login cara kadua.</div>');
+  },60000);
   try{
-    await loadGis();
-    if(!gdriveClient||gdriveClientFor!==cid){
-      gdriveClientFor=cid;
-      gdriveClient=google.accounts.oauth2.initTokenClient({
-        client_id:cid,scope:GDRIVE_SCOPE,
-        callback:async resp=>{
-          gdriveBusy=false;
-          if(resp.error||!resp.access_token){
-            gdriveMsg('<div class="err">Login Google dibatalkeun/gagal. Pastikeun email anjeun tos janten Test user sareng origin https://nansmuse.github.io tos ditambahkeun di Google Cloud.</div>');
-            renderGdrive();return;
-          }
-          gdriveToken=resp.access_token;
-          gdriveTokenExp=Date.now()+Math.max(60,(resp.expires_in||3600)-60)*1000;
-          renderGdrive();
-          try{
-            const remote=await gdriveFind();
-            gdriveMsg(remote
-              ? '<div class="ok">✅ Kasambung ka Google. Cadangan di Drive kapendak, terakhir dirobah '+esc(new Date(remote.modifiedTime).toLocaleString("id-ID"))+'. Kantun Unggah atanapi Pulihkeun.</div>'
-              : '<div class="ok">✅ Kasambung ka Google. Teu acan aya cadangan Vault di Drive — pencét Unggah ka Drive kanggo anu kahiji.</div>');
-          }catch(e){gdriveMsg('<div class="ok">✅ Kasambung ka Google.</div>')}
-          renderGdrive();
-        },
-        error_callback:()=>{
-          gdriveBusy=false;
-          gdriveMsg('<div class="err">Jandela login Google teu kabuka/ditutup. Cobi deui, sareng pastikeun popup teu diblokir browser.</div>');
-          renderGdrive();
-        }
-      });
-    }
-    gdriveClient.requestAccessToken({prompt:gdriveMeta().everConnected?"":"consent"});
+    initGdriveClient(cid).requestAccessToken({prompt:gdriveMeta().everConnected?"":"consent"});
   }catch(e){
-    gdriveBusy=false;
-    gdriveMsg('<div class="err">Teu tiasa muka login Google (peryogi internet). Cobi deui engke.</div>');
-    renderGdrive();
+    gdriveDone();
+    gdriveMsg('<div class="err">Teu tiasa muka login Google. Cobi Login cara kadua.</div>');
   }
 }
+/* Cara kadua: redirect pinuh ka Google, balik deui ka halaman ieu.
+   Peryogi redirect URI halaman ieu kadaptar di Google Cloud Console. */
+function gdriveConnectRedirect(){
+  const cid=gdriveClientId();
+  if(!validClientId(cid)){gdriveMsg('<div class="err">Client ID can leres. Tempel Client ID anu tungtungna .apps.googleusercontent.com heula.</div>');return}
+  const state=Math.random().toString(36).slice(2)+Date.now().toString(36);
+  try{sessionStorage.setItem("vault-gdrive-state",state)}catch(e){}
+  const redirectUri=location.origin+location.pathname;
+  const url="https://accounts.google.com/o/oauth2/v2/auth?"+new URLSearchParams({
+    client_id:cid,redirect_uri:redirectUri,response_type:"token",scope:GDRIVE_SCOPE,
+    state:state,include_granted_scopes:"true",
+    prompt:gdriveMeta().everConnected?"":"consent"
+  }).toString();
+  gdriveMsg('<div class="warn">Pindah ka halaman login Google… engke otomatis balik deui ka Vault.</div>');
+  location.assign(url);
+}
+(function captureGdriveRedirect(){
+  if(!location.hash||location.hash.length<2)return;
+  const h=new URLSearchParams(location.hash.slice(1));
+  if(!h.has("access_token")&&!h.has("error"))return;
+  const state=h.get("state")||"";
+  let saved="";try{saved=sessionStorage.getItem("vault-gdrive-state")||"";sessionStorage.removeItem("vault-gdrive-state")}catch(e){}
+  history.replaceState(null,"",location.pathname+location.search);
+  if(h.has("error")){
+    setTimeout(()=>gdriveMsg('<div class="err">Login Google gagal ('+esc(h.get("error"))+'). Pami errorna redirect_uri_mismatch, redirect URI '+esc(location.origin+location.pathname)+' kedah ditambahkeun heula di Google Cloud Console.</div>'),300);
+    return;
+  }
+  if(!saved||state!==saved)return;
+  gdriveToken=h.get("access_token");
+  gdriveTokenExp=Date.now()+Math.max(60,(+h.get("expires_in")||3600)-60)*1000;
+  try{sessionStorage.setItem("vault-gdrive-session",JSON.stringify({t:gdriveToken,exp:gdriveTokenExp}))}catch(e){}
+  setTimeout(()=>{renderGdrive();gdriveMsg('<div class="ok">✅ Kasambung ka Google. Buka vault heula pami masih kakonci, teras pencét Unggah ka Drive.</div>')},300);
+})();
+(function restoreGdriveSession(){
+  if(gdriveToken)return;
+  try{
+    const j=JSON.parse(sessionStorage.getItem("vault-gdrive-session")||"null");
+    if(j&&j.t&&j.exp>Date.now()){gdriveToken=j.t;gdriveTokenExp=j.exp}
+  }catch(e){}
+})();
 async function gdriveFetch(url,opts={}){
   if(!gdriveConnected())throw new Error("Sesi Google tos rengse. Sambungkeun deui heula.");
   const r=await fetch(url,{...opts,headers:{...(opts.headers||{}),Authorization:"Bearer "+gdriveToken}});
@@ -1121,10 +1187,11 @@ $("gdriveSaveCid").addEventListener("click",()=>{
   gdriveMsg(cid?'<div class="ok">Client ID kasimpen dina alat ieu. Kantun Sambungkeun Google.</div>':'<div class="warn">Client ID dipupus tina alat ieu.</div>');
 });
 $("gdriveConnect").addEventListener("click",gdriveConnect);
+$("gdriveConnectRedirect").addEventListener("click",gdriveConnectRedirect);
 $("gdriveUpload").addEventListener("click",()=>gdriveUpload(true));
 $("gdriveDownload").addEventListener("click",gdriveDownload);
 $("gdriveDisconnect").addEventListener("click",()=>{
-  const t=gdriveToken;gdriveToken=null;gdriveTokenExp=0;
+  const t=gdriveToken;gdriveToken=null;gdriveTokenExp=0;try{sessionStorage.removeItem("vault-gdrive-session")}catch(e){}
   try{if(t&&window.google?.accounts?.oauth2)google.accounts.oauth2.revoke(t,()=>{})}catch(e){}
   renderGdrive();gdriveMsg('<div class="ok">Sesi Google dipegatkeun dina alat ieu. Cadangan di Drive tetep aya.</div>');
 });
@@ -1329,9 +1396,9 @@ const I18N_PAIRS=[
 ["Mupus vault tina alat ieu permanen. Pastikeun tos gaduh file cadangan heula.","Menghapus vault dari perangkat ini permanen. Pastikan sudah memiliki file cadangan dulu."],
 ["Pupus vault tina alat ieu","Hapus vault dari perangkat ini"],["Ngeunaan Vault","Tentang Vault"],
 ["— katerangan, cara nganggo, FAQ, sareng catetan kaamanan aya di dieu:","— keterangan, cara menggunakan, FAQ, dan catatan keamanan ada di sini:"],
-["Vault v2.2 — lokal terenkripsi (AES-GCM + PBKDF2), kanggo sadaya pangguna. Cadangan Google Drive sayogi di menu Cadangan sanggeus Client ID OAuth dieusi, supados ganti alat cukup login Google deui teras pulihkeun.","Vault v2.2 — lokal terenkripsi (AES-GCM + PBKDF2), untuk semua pengguna. Tahap selanjutnya yang direncanakan: sinkron cadangan ke Google Drive dengan login Google Anda, supaya ganti perangkat cukup login lagi."],
+["Vault v2.2.1 — lokal terenkripsi (AES-GCM + PBKDF2), kanggo sadaya pangguna. Cadangan Google Drive sayogi di menu Cadangan sanggeus Client ID OAuth dieusi, supados ganti alat cukup login Google deui teras pulihkeun.","Vault v2.2.1 — lokal terenkripsi (AES-GCM + PBKDF2), untuk semua pengguna. Tahap selanjutnya yang direncanakan: sinkron cadangan ke Google Drive dengan login Google Anda, supaya ganti perangkat cukup login lagi."],
 ["← Balik ka Catatan","← Kembali ke Catatan"],
-["Vault v2.2 • Kanggo saha waé • Developer:","Vault v2.2 • Untuk semua orang • Developer:"],
+["Vault v2.2.1 • Kanggo saha waé • Developer:","Vault v2.2.1 • Untuk semua orang • Developer:"],
 ["Katerangan • Cara nganggo • FAQ • Kaamanan","Keterangan • Cara menggunakan • FAQ • Keamanan"],
 ["KATERANGAN & PANDUAN","KETERANGAN & PANDUAN"],["Naon Vault teh?","Apa itu Vault?"],
 ["Vault nyaéta","Vault adalah"],["panyimpen kecap sandi pribadi kanggo sadayana","penyimpan kata sandi pribadi untuk semua orang"],
@@ -1378,7 +1445,7 @@ const I18N_PAIRS=[
 ["Haja dibersihkeun otomatis ±45 detik sanggeus nyalin, supados kecap sandi teu nyangkut di clipboard sareng teu teu kahaja katempel di tempat sanés.","Sengaja dibersihkan otomatis ±45 detik setelah menyalin, agar kata sandi tidak tertinggal di clipboard dan tidak tidak sengaja tertempel di tempat lain."],
 ["Pami data browser kapupus?","Jika data browser terhapus?"],
 ["Vault lokal tiasa leungit. Pulihkeun tina file cadangan terenkripsi anu anjeun simpen. Rutin unduh cadangan.","Vault lokal dapat hilang. Pulihkan dari file cadangan terenkripsi yang Anda simpan. Rutin unduh cadangan."],
-["Vault v2.2 — dijieun kalayan 🤍 kanggo sadayana.","Vault v2.2 — dibuat dengan 🤍 untuk semua orang."],
+["Vault v2.2.1 — dijieun kalayan 🤍 kanggo sadayana.","Vault v2.2.1 — dibuat dengan 🤍 untuk semua orang."],
 ["Lokal terenkripsi • AES-GCM 256-bit • PBKDF2 600.000 puteran","Lokal terenkripsi • AES-GCM 256-bit • PBKDF2 600.000 putaran"],
 ["Master password anjeun","Master password Anda"],["Ketik deui anu sami","Ketik lagi yang sama"],
 ["Misalna: Gmail, Facebook, TikTok","Misalnya: Gmail, Facebook, TikTok"],
@@ -1422,9 +1489,9 @@ const I18N_PAIRS=[
 ["Buka gancang: PIN / Biometrik","Buka cepat: PIN / Biometrik"],["Aktifkeun PIN","Aktifkan PIN"],["Aktifkeun biometrik","Aktifkan biometrik"],["Pareuman buka gancang","Matikan buka cepat"],
 ["Kaamanan sae pisan","Keamanan sangat baik"],["Kaamanan cukup sae","Keamanan cukup baik"],["Perlu perhatian","Perlu perhatian"],
 ["Teu acan aya aktivitas.","Belum ada aktivitas."],["Teu acan aya cadangan anu diunduh.","Belum ada cadangan yang diunduh."],
-["Vault v2.2 — lokal terenkripsi (AES-GCM + PBKDF2), kanggo sadaya pangguna. Tahap salajengna anu direncanakeun: sinkron cadangan ka Google Drive nganggo login Google anjeun, supados ganti alat cukup login deui.","Vault v2.2 — lokal terenkripsi (AES-GCM + PBKDF2), untuk semua pengguna. Tahap selanjutnya yang direncanakan: sinkron cadangan ke Google Drive dengan login Google Anda, supaya ganti perangkat cukup login lagi."],
-["Vault v2.2 • Kanggo saha waé • Developer:","Vault v2.2 • Untuk semua orang • Developer:"],
-["Vault v2.2 — dijieun kalayan 🤍 kanggo sadayana.","Vault v2.2 — dibuat dengan 🤍 untuk semua orang."],
+["Vault v2.2.1 — lokal terenkripsi (AES-GCM + PBKDF2), kanggo sadaya pangguna. Tahap salajengna anu direncanakeun: sinkron cadangan ka Google Drive nganggo login Google anjeun, supados ganti alat cukup login deui.","Vault v2.2.1 — lokal terenkripsi (AES-GCM + PBKDF2), untuk semua pengguna. Tahap selanjutnya yang direncanakan: sinkron cadangan ke Google Drive dengan login Google Anda, supaya ganti perangkat cukup login lagi."],
+["Vault v2.2.1 • Kanggo saha waé • Developer:","Vault v2.2.1 • Untuk semua orang • Developer:"],
+["Vault v2.2.1 — dijieun kalayan 🤍 kanggo sadayana.","Vault v2.2.1 — dibuat dengan 🤍 untuk semua orang."],
 ["Ngaran layanan kedah dieusi.","Nama layanan wajib diisi."],["Kecap sandi kedah dieusi.","Kata sandi wajib diisi."],
 ["Alamat situs teu leres, pariksa deui.","Alamat situs tidak valid, periksa lagi."],
 ["Kakuatan sandi","Kekuatan sandi"],["Salin","Salin"],
@@ -1481,7 +1548,16 @@ const I18N_PAIRS=[
 ["Client ID dipupus tina alat ieu.","Client ID dihapus dari perangkat ini."],
 ["Sesi Google dipegatkeun dina alat ieu. Cadangan di Drive tetep aya.","Sesi Google diputuskan di perangkat ini. Cadangan di Drive tetap ada."],
 ["Sinkron Drive otomatis aktif ☁️","Sinkron Drive otomatis aktif ☁️"],
-["Sinkron Drive otomatis pareum","Sinkron Drive otomatis mati"]
+["Sinkron Drive otomatis pareum","Sinkron Drive otomatis mati"],
+["Login cara kadua","Login cara kedua"],
+["Pami jandela login Google kosong/mentok, pencét tombol balik, teras cobi","Jika jendela login Google kosong/mentok, tekan tombol kembali, lalu coba"],
+["— halaman bakal pindah ka Google teras balik deui ka Vault. Anggo Chrome, sanes browser di jero aplikasi sanes.","— halaman akan pindah ke Google lalu kembali lagi ke Vault. Gunakan Chrome, bukan browser di dalam aplikasi lain."],
+["Nuju nyiapkeun login Google… antosan sakedap, teras pencét Sambungkeun Google deui.","Menyiapkan login Google… tunggu sebentar, lalu tekan Sambungkan Google lagi."],
+["Siap. Pencét Sambungkeun Google deui kanggo login.","Siap. Tekan Sambungkan Google lagi untuk login."],
+["Jandela login Google dibuka… pami kosong langkung ti 30 detik, pencét balik teras anggo Login cara kadua.","Jendela login Google dibuka… jika kosong lebih dari 30 detik, tekan kembali lalu gunakan Login cara kedua."],
+["Login Google can rengse. Pami jandelana kosong/mentok, tutup jandela eta, teras pencét Login cara kadua.","Login Google belum selesai. Jika jendelanya kosong/mentok, tutup jendela itu, lalu tekan Login cara kedua."],
+["Pindah ka halaman login Google… engke otomatis balik deui ka Vault.","Pindah ke halaman login Google… nanti otomatis kembali lagi ke Vault."],
+["✅ Kasambung ka Google. Buka vault heula pami masih kakonci, teras pencét Unggah ka Drive.","✅ Tersambung ke Google. Buka vault dulu jika masih terkunci, lalu tekan Unggah ke Drive."]
 ];
 let vaultLang="su";try{vaultLang=localStorage.getItem(VAULT_LANG_KEY)==="id"?"id":"su"}catch(e){}
 function i18nMap(lang){const m=new Map();for(const [su,id] of I18N_PAIRS){const target=lang==="id"?id:su;m.set(su,target);m.set(id,target)}return m}

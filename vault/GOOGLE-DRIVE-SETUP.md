@@ -30,7 +30,13 @@ Cloud Console; developer tidak bisa menggantikannya.
    https://nansmuse.github.io
    ```
 
-   (hanya origin, tanpa `/Nansmuse/vault/`). Redirect URI tidak perlu diisi.
+   (hanya origin, tanpa `/Nansmuse/vault/`).
+   Di **Authorized redirect URIs** tambahkan juga (untuk tombol
+   **Login cara kedua** jika popup login mentok kosong di Android):
+
+   ```
+   https://nansmuse.github.io/Nansmuse/vault/
+   ```
 6. Salin **Client ID** yang berakhiran `.apps.googleusercontent.com`.
 7. Buka Vault → menu **Cadangan** → tempel Client ID di kolom
    **Client ID OAuth Google** → **Simpan Client ID** →
