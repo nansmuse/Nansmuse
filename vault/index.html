@@ -229,7 +229,7 @@ details.faq p{margin:9px 0 2px}
   <div class="lockwrap"><div class="big" id="lockIcon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="10.8" width="14" height="9.2" rx="2.6"/><path d="M8.2 10.8V8a3.8 3.8 0 0 1 7.6 0v2.8"/><path d="M12 14.4v1.9"/></svg></div>
   <h2 id="lockTitle">Buka Vault</h2>
   <p class="small" id="lockDesc">Lebetkeun master password kanggo muka.</p></div>
-  <div id="lockMsg"></div>
+  <label for="langSelLock">Basa</label><select id="langSelLock" class="langSel"><option value="su">Sunda</option><option value="id">Indonesia</option></select><div id="lockMsg"></div>
   <label for="masterPw">Master password</label>
   <input id="masterPw" type="password" autocomplete="current-password" placeholder="Master password Anda">
   <div id="confirmWrap" class="hidden">
@@ -335,13 +335,16 @@ details.faq p{margin:9px 0 2px}
     <hr style="border:0;border-top:1px solid #eadfff;margin:16px 0">
     <label for="importFile">Pulihkeun tina file cadangan</label>
     <input id="importFile" type="file" accept=".json,application/json">
-    <div class="warn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4 2.8 20h18.4L12 4Z"/><path d="M12 10v4.2"/><path d="M12 17.2h.01"/></svg> Mulihkeun bakal <b>ngaganti</b> vault anu ayeuna di HP ieu. Setelah itu Anda harus membuka nganggo master password tina file cadangan eta.</div>
+    <div class="warn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4 2.8 20h18.4L12 4Z"/><path d="M12 10v4.2"/><path d="M12 17.2h.01"/></svg> Mulihkeun bakal <b>ngaganti</b> vault anu ayeuna dina alat ieu. Sanggeusna anjeun kedah muka nganggo master password tina file cadangan eta.</div>
     <div id="backupMsg" style="margin-top:10px"></div>
   </div>
 </section>
 
 <section class="page" id="page-atur">
-  <div class="card"><h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h8.2M16.2 7H20M4 12h2.2M10.2 12H20M4 17h10.2M18.2 17H20"/><circle cx="14.2" cy="7" r="2"/><circle cx="8.2" cy="12" r="2"/><circle cx="16.2" cy="17" r="2"/></svg>Pengaturan</h2>
+  <div class="card">
+    <label for="langSel">Basa</label>
+    <select id="langSel" class="langSel"><option value="su">Sunda</option><option value="id">Indonesia</option></select>
+    <p class="small">Pilih basa tampilan. Pilihan kasimpen dina alat ieu.</p><h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h8.2M16.2 7H20M4 12h2.2M10.2 12H20M4 17h10.2M18.2 17H20"/><circle cx="14.2" cy="7" r="2"/><circle cx="8.2" cy="12" r="2"/><circle cx="16.2" cy="17" r="2"/></svg>Pengaturan</h2>
     <label for="autolockSel">Konci otomatis sanggeus teu dianggo</label>
     <select id="autolockSel">
       <option value="1">1 menit</option><option value="5">5 menit</option>
@@ -361,16 +364,16 @@ details.faq p{margin:9px 0 2px}
     <p class="small">Sanggeus diganti, file cadangan heubeul tetep kabuka ku master password heubeul. Jieun cadangan anyar.</p>
   </div>
   <div class="card"><h2 style="color:#a12b3a">Zona bahaya</h2>
-    <p class="small">Mupus vault tina HP ieu permanen. Pastikeun tos gaduh file cadangan heula.</p>
-    <p><button class="danger" id="eraseBtn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6.8h16"/><path d="M9.2 6.8V4.4A.9.9 0 0 1 10.1 3.5h3.8a.9.9 0 0 1 .9.9v2.4"/><path d="m6.4 6.8.9 13A1.4 1.4 0 0 0 8.7 21h6.6a1.4 1.4 0 0 0 1.4-1.2l.9-13"/><path d="M10 11v5.8M14 11v5.8"/></svg>Pupus vault tina HP ieu</button></p>
+    <p class="small">Mupus vault tina alat ieu permanen. Pastikeun tos gaduh file cadangan heula.</p>
+    <p><button class="danger" id="eraseBtn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6.8h16"/><path d="M9.2 6.8V4.4A.9.9 0 0 1 10.1 3.5h3.8a.9.9 0 0 1 .9.9v2.4"/><path d="m6.4 6.8.9 13A1.4 1.4 0 0 0 8.7 21h6.6a1.4 1.4 0 0 0 1.4-1.2l.9-13"/><path d="M10 11v5.8M14 11v5.8"/></svg>Pupus vault tina alat ieu</button></p>
   </div>
-  <div class="card"><p class="small"><b>Tentang Vault</b> — keterangan, cara menggunakan, FAQ, dan catatan keamanan ada di sini: <a href="#tentang">buka panduan</a>.</p><p class="small">Developer: <b>Jea &amp; Nansmuse</b> 🤍</p><p class="small">Vault v1.2 — lokal terenkripsi (AES-GCM + PBKDF2), untuk semua pengguna. Tahap selanjutnya yang direncanakan: sinkron cadangan ke Google Drive dengan login Google Anda, supaya ganti perangkat cukup login lagi. <a href="../">← Balik ka Catatan</a></p></div>
+  <div class="card"><p class="small"><b>Tentang Vault</b> — keterangan, cara menggunakan, FAQ, dan catatan keamanan ada di sini: <a href="#tentang">buka panduan</a>.</p><p class="small">Developer: <b>Jea &amp; Nansmuse</b> 🤍</p><p class="small">Vault v1.3 — lokal terenkripsi (AES-GCM + PBKDF2), untuk semua pengguna. Tahap selanjutnya yang direncanakan: sinkron cadangan ke Google Drive dengan login Google Anda, supaya ganti perangkat cukup login lagi. <a href="../">← Balik ka Catatan</a></p></div>
 </section>
 
 </main>
 
 
-<footer class="credit">Vault v1.2 • Untuk semua orang • Developer: <b>Jea &amp; Nansmuse</b> 🤍<br><a href="#tentang">Keterangan • Cara menggunakan • FAQ • Keamanan</a></footer>
+<footer class="credit">Vault v1.3 • Untuk semua orang • Developer: <b>Jea &amp; Nansmuse</b> 🤍<br><a href="#tentang">Keterangan • Cara menggunakan • FAQ • Keamanan</a></footer>
 
 <!-- TENTANG / BANTUAN (bisa dibuka tanpa membuka vault) -->
 <div class="modal" id="tentang" role="dialog" aria-modal="true" aria-labelledby="tentangTitle">
@@ -397,17 +400,17 @@ details.faq p{margin:9px 0 2px}
     <h3><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="10.8" width="14" height="9.2" rx="2.6"/><path d="M8.2 10.8V8a3.8 3.8 0 0 1 7.6 0v2.8"/><path d="M12 14.4v1.9"/></svg>Catetan kaamanan</h3>
     <ul>
       <li>Enkripsi <b>AES-GCM 256-bit</b>; konci diturunkeun tina master password nganggo <b>PBKDF2-SHA256 600.000 puteran</b>, salt acak, sareng IV acak unggal nyimpen.</li>
-      <li><b>Master password teu disimpen di mana waé</b> — teu di HP, teu di server, teu ku developer. Eta sababna pami hilap, data moal tiasa dibuka deui ku saha waé.</li>
+      <li><b>Master password teu disimpen di mana waé</b> — teu dina alat, teu di server, teu ku developer. Eta sababna pami hilap, data moal tiasa dibuka deui ku saha waé.</li>
       <li>Ulah ngabagikeun master password ka saha waé, sareng ulah nyimpen file cadangan babarengan sareng master passwordna.</li>
       <li>Aktifkeun <b>verifikasi 2 léngkah (2FA)</b> di akun penting sapertos Gmail sareng Facebook.</li>
       <li>Aplikasi web ieu <b>teu tiasa autofill</b> ka aplikasi/situs sanés — alurna salin-tempel. Autofill peryogi aplikasi Android/ekstensi browser.</li>
-      <li>Versi ieu masih <b>lokal</b>: ganti HP atanapi mupus data browser tiasa ngaleungitkeun vault. Cadangan terenkripsi teh penyelamatna — unduh secara rutin.</li>
+      <li>Versi ieu masih <b>lokal</b>: ganti alat atanapi mupus data browser tiasa ngaleungitkeun vault. Cadangan terenkripsi teh penyelamatna — unduh rutin.</li>
     </ul>
 
     <h3><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.2A2.6 2.6 0 1 1 12 12.6V14"/><path d="M12 17.2h.01"/></svg>Patarosan anu sering (FAQ)</h3>
     <details class="faq"><summary>Pami master password hilap, tiasa dipulihkeun?</summary><p>Tidak bisa. Teu aya tombol “lupa password” sabab teu aya server anu nyimpen konci. Jalan hiji-hijina: émut deui master passwordna, atanapi pulihkeun file cadangan teras buka nganggo master password tina cadangan eta. Eta sababna master password kedah dicatet di tempat aman di bumi.</p></details>
-    <details class="faq"><summary>Ganti perangkat, data saya bagaimana?</summary><p>Unduh file Cadangan heula di HP heubeul, teras di HP anyar buka Vault → jieun/buka vault → menu Cadangan → pulihkeun file eta → buka nganggo master password cadangan. Tanpa file cadangan, vault lokal di HP heubeul moal kabawa.</p></details>
-    <details class="faq"><summary>Batur tiasa muka tautan ieu?</summary><p>Tiasa, tapi anu kabuka teh vault kosong di HP batur sorangan. Data Anda tetap terenkripsi di perangkat Anda dan tidak akan terlihat oleh siapa pun tanpa master password Anda.</p></details>
+    <details class="faq"><summary>Ganti alat, data abdi kumaha?</summary><p>Unduh file Cadangan heula dina alat heubeul, teras dina alat anyar buka Vault → jieun/buka vault → menu Cadangan → pulihkeun file eta → buka nganggo master password cadangan. Tanpa file cadangan, vault lokal dina alat heubeul moal kabawa.</p></details>
+    <details class="faq"><summary>Batur tiasa muka tautan ieu?</summary><p>Tiasa, tapi anu kabuka teh vault kosong dina alat batur sorangan. Data anjeun tetep terenkripsi dina alat anjeun sareng moal katingali ku saha waé tanpa master password anjeun.</p></details>
     <details class="faq"><summary>Naha teu tiasa ngeusi otomatis (autofill)?</summary><p>Sabab ieu aplikasi web/PWA. Browser teu masihan idin ka halaman web kanggo ngeusi formulir di situs/aplikasi sanés. Alur anu aman di dieu: salin sandi ti Vault, teras tempel di halaman login.</p></details>
     <details class="faq"><summary>File cadangan aman disimpen di Drive?</summary><p>Aman, sabab file-na tetep terenkripsi ku master password. Tanpa master password, eusina teu tiasa dibaca. Tapi tetep ulah ngabagikeun file cadangan sareng master passwordna ka jalmi sanés.</p></details>
     <details class="faq"><summary>Sanggeus ganti master password, cadangan heubeul kumaha?</summary><p>Cadangan heubeul tetep kabuka ku master password heubeul. Sanggeus ganti, jieun cadangan anyar supados saluyu sareng master password anyar.</p></details>
@@ -417,7 +420,7 @@ details.faq p{margin:9px 0 2px}
     <div class="devcard">
       <div class="eyebrow">DEVELOPER</div>
       <div class="devname">Jea &amp; Nansmuse</div>
-      <p>Vault v1.2 — dibuat dengan 🤍 untuk semua orang.<br>Lokal terenkripsi • AES-GCM 256-bit • PBKDF2 600.000 puteran</p>
+      <p>Vault v1.3 — dibuat dengan 🤍 untuk semua orang.<br>Lokal terenkripsi • AES-GCM 256-bit • PBKDF2 600.000 puteran</p>
       <p><a href="../">← Kembali ke Catatan</a></p>
     </div>
     <p style="text-align:center;margin:18px 0 4px"><a class="btn" href="#">Tutup panduan</a></p>
@@ -492,7 +495,7 @@ function refreshLockScreen(){
   $("confirmWrap").classList.toggle("hidden",exists);
   $("lockTitle").textContent=exists?"Buka Vault":"Jieun Vault Anyar";
   $("lockDesc").textContent=exists?"Lebetkeun master password kanggo muka.":
-    "Teu acan aya vault di HP ieu. Jieun master password heula — ieu konci hiji-hijina.";
+    "Teu acan aya vault dina alat ieu. Jieun master password heula — ieu konci hiji-hijina.";
   $("unlockBtn").textContent=exists?"🔓 Buka Vault":"🔐 Jieun Vault";
   $("masterPw").autocomplete=exists?"current-password":"new-password";
 }
@@ -601,7 +604,7 @@ $("acctList").addEventListener("click",async e=>{
     paintMeter($("formMeter"),a.pw);$("cancelEdit").classList.remove("hidden");go("tambah");
   }
   if(btn.dataset.act==="del"){
-    if(!confirm("Pupus akun "+a.name+" tina vault?"))return;
+    if(!confirm(localStorage.getItem("vault-lang")==="id"?"Hapus akun "+a.name+" dari vault?":"Pupus akun "+a.name+" tina vault?"))return;
     data.accounts=data.accounts.filter(x=>x.id!==a.id);
     await save();renderAccounts();toast("Akun "+a.name+" kapupus");
   }
@@ -666,7 +669,7 @@ $("importFile").addEventListener("change",async e=>{
   try{
     const blob=JSON.parse(await f.text());
     if(blob.app!=="vault-aa"||!blob.salt||!blob.iv||!blob.data)throw new Error("format");
-    if(!confirm("Pulihkeun cadangan ieu? Vault ayeuna di HP bakal kaganti."))return;
+    if(!confirm(localStorage.getItem("vault-lang")==="id"?"Pulihkan cadangan ini? Vault saat ini di perangkat akan diganti.":"Pulihkeun cadangan ieu? Vault ayeuna dina alat bakal kaganti."))return;
     localStorage.setItem(LS_KEY,JSON.stringify({v:1,app:"vault-aa",kdf:blob.kdf,iterations:blob.iterations,salt:blob.salt,iv:blob.iv,data:blob.data,updatedAt:blob.updatedAt}));
     lock();toast("Cadangan kapulihkeun. Buka nganggo master password cadangan eta 🔐");
   }catch(err){$("backupMsg").innerHTML='<div class="err">File tersebut bukan cadangan Vault yang benar.</div>'}
@@ -693,9 +696,9 @@ $("changeBtn").addEventListener("click",async()=>{
   msg.innerHTML='<div class="ok">✅ Master password terganti. Buat cadangan baru ya.</div>';
 });
 $("eraseBtn").addEventListener("click",()=>{
-  if(!confirm("Leres bade mupus vault tina HP ieu? Data moal tiasa balik tanpa file cadangan."))return;
-  if(!confirm("Sakali deui: pupus permanen?"))return;
-  localStorage.removeItem(LS_KEY);lock();toast("Vault kapupus tina HP ieu");
+  if(!confirm(localStorage.getItem("vault-lang")==="id"?"Benar ingin menghapus vault dari perangkat ini? Data tidak dapat kembali tanpa file cadangan.":"Leres bade mupus vault tina alat ieu? Data moal tiasa balik tanpa file cadangan."))return;
+  if(!confirm(localStorage.getItem("vault-lang")==="id"?"Sekali lagi: hapus permanen?":"Sakali deui: pupus permanen?"))return;
+  localStorage.removeItem(LS_KEY);lock();toast("Vault kapupus tina alat ieu");
 });
 $("lockNow1").addEventListener("click",lock);
 $("lockNow2").addEventListener("click",lock);
@@ -712,4 +715,176 @@ $("fPw").addEventListener("input",e=>paintMeter($("formMeter"),e.target.value));
 
 refreshLockScreen();
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
-</script></body></html>
+</script>
+<script>
+"use strict";
+/* Bahasa: Sunda (default) / Indonesia. Preferensi saja di localStorage,
+   terpisah dari data vault terenkripsi. Tidak menyentuh crypto/data pengguna. */
+const VAULT_LANG_KEY="vault-lang";
+const I18N_PAIRS=[
+["Vault — Panyimpen Kecap Sandi kanggo Sadayana","Vault — Penyimpan Kata Sandi untuk Semua"],
+["PANYIMPAN KECAP SANDI PRIBADI","PENYIMPAN KATA SANDI PRIBADI"],
+["Kanggo saha waé — kecap sandi anjeun, konci anjeun, tetep dina alat anjeun.","Untuk semua orang — kata sandi Anda, kunci Anda, tetap di perangkat Anda."],
+["Panyimpen kecap sandi terenkripsi kanggo istri atanapi pameget, saha waé. Data ngan aya dina alat ieu, dikonci master password anjeun sorangan. Teu aya anu dikirim ka server mana waé.","Penyimpan kata sandi terenkripsi untuk perempuan maupun laki-laki, siapa saja. Data hanya ada di perangkat ini, dikunci master password Anda sendiri. Tidak ada yang dikirim ke server mana pun."],
+["Lokal dina alat anjeun","Lokal di perangkat Anda"],["Teu nganggo server","Tanpa server"],
+["Katerangan & cara nganggo","Keterangan & cara menggunakan"],
+["Lebetkeun master password kanggo muka.","Masukkan master password untuk membuka."],
+["Teu acan aya vault dina alat ieu. Jieun master password heula — ieu konci hiji-hijina.","Belum ada vault di perangkat ini. Buat master password dulu — ini satu-satunya kunci."],
+["Jieun Vault Anyar","Buat Vault Baru"],["🔐 Jieun Vault","🔐 Buat Vault"],["⏳ Sakedap…","⏳ Sebentar…"],
+["Ulangi deui master password","Ulangi master password"],
+["Anggo kalimat panjang anu gampang diapal, misalna 4–5 kecap ditambah angka. Minimal 10 karakter.","Gunakan kalimat panjang yang mudah diingat, misalnya 4–5 kata ditambah angka. Minimal 10 karakter."],
+["Penting pisan:","Penting sekali:"],
+["master password teu disimpen di mana waé. Pami hilap, data di vault","master password tidak disimpan di mana pun. Jika lupa, data di vault"],
+["moal tiasa dibuka deui","tidak dapat dibuka lagi"],
+["ku saha waé, kaasup developer. Catet di tempat aman di bumi.","oleh siapa pun, termasuk developer. Catat di tempat aman di rumah."],
+["Tingali","Lihat"],["Teu acan terang cara nganggo?","Belum tahu cara menggunakan?"],
+["Baca katerangan & panduan heula","Baca keterangan & panduan dulu"],
+["— tiasa dibuka tanpa muka vault.","— dapat dibuka tanpa membuka vault."],
+["Enkripsi: AES-GCM 256-bit, konci diturunkeun tina master password nganggo PBKDF2 (600.000 puteran). Versi ieu lokal heula; cadangan Google Drive tahap salajengna.","Enkripsi: AES-GCM 256-bit, kunci diturunkan dari master password menggunakan PBKDF2 (600.000 putaran). Versi ini lokal dulu; cadangan Google Drive tahap selanjutnya."],
+["Wilujeng sumping","Selamat datang"],["akun kasimpen","akun tersimpan"],["menit auto-konci","menit kunci otomatis"],
+["Jieun sandi kuat","Buat sandi kuat"],["Konci ayeuna","Kunci sekarang"],["Menu gancang","Menu cepat"],["Konci","Kunci"],
+["Kumaha cara anggo","Cara menggunakan"],
+["1. Simpen akun (Gmail, Facebook, jsb) di menu","1. Simpan akun (Gmail, Facebook, dll.) di menu"],
+["2. Pami bade login, buka menu","2. Jika ingin login, buka menu"],
+[", pencét",", tekan"],[", teras tempel di halaman login.",", lalu tempel di halaman login."],
+["3. Rutin unduh","3. Rutin unduh"],["terenkripsi, simpen di tempat aman.","terenkripsi, simpan di tempat aman."],
+["Catetan jujur: aplikasi web teu tiasa ngeusi otomatis (autofill) ka aplikasi/situs sanés — eta peryogi aplikasi Android/ekstensi browser. Di dieu mah salin-tempel anu aman.","Catatan jujur: aplikasi web tidak dapat mengisi otomatis (autofill) ke aplikasi/situs lain — itu memerlukan aplikasi Android/ekstensi browser. Di sini salin-tempel yang aman."],
+["Panduan lengkep & FAQ","Panduan lengkap & FAQ"],["Akun Anjeun","Akun Saya"],
+["Ngaran layanan *","Nama layanan *"],["Kecap sandi *","Kata sandi *"],["Jieun","Buat"],
+["Kauangan","Keuangan"],["Balanja","Belanja"],["Gawe/Konten","Kerja/Konten"],["Sanesna","Lainnya"],
+["Catetan (opsional)","Catatan (opsional)"],["Simpen akun","Simpan akun"],["Batalkeun edit","Batal edit"],
+["Generator kecap sandi","Generator kata sandi"],["Panjangna:","Panjang:"],
+["Hurup ageung (A–Z)","Huruf besar (A–Z)"],["Hurup alit (a–z)","Huruf kecil (a–z)"],
+["Jieun deui","Buat lagi"],["Anggo di Tambah","Gunakan di Tambah"],
+["File cadangan tetep terenkripsi ku master password anjeun — aman disimpen di Drive, email ka sorangan, atanapi kartu memori. Tanpa master password, file eta teu tiasa dibuka.","File cadangan tetap terenkripsi dengan master password Anda — aman disimpan di Drive, email ke diri sendiri, atau kartu memori. Tanpa master password, file tersebut tidak dapat dibuka."],
+["Pulihkeun tina file cadangan","Pulihkan dari file cadangan"],["Mulihkeun bakal","Memulihkan akan"],["ngaganti","mengganti"],
+["vault anu ayeuna dina alat ieu. Sanggeusna anjeun kedah muka nganggo master password tina file cadangan eta.","vault yang sekarang di perangkat ini. Setelah itu Anda harus membuka dengan master password dari file cadangan tersebut."],
+["Pangaturan","Pengaturan"],["Basa","Bahasa"],
+["Pilih basa tampilan. Pilihan kasimpen dina alat ieu.","Pilih bahasa tampilan. Pilihan tersimpan di perangkat ini."],
+["Konci otomatis sanggeus teu dianggo","Kunci otomatis setelah tidak digunakan"],
+["Ulah otomatis (manual wae)","Jangan otomatis (manual saja)"],
+["Master password ayeuna","Master password saat ini"],["Master password anyar","Master password baru"],["Ulangi anu anyar","Ulangi yang baru"],
+["Sanggeus diganti, file cadangan heubeul tetep kabuka ku master password heubeul. Jieun cadangan anyar.","Setelah diganti, file cadangan lama tetap terbuka dengan master password lama. Buat cadangan baru."],
+["Mupus vault tina alat ieu permanen. Pastikeun tos gaduh file cadangan heula.","Menghapus vault dari perangkat ini permanen. Pastikan sudah memiliki file cadangan dulu."],
+["Pupus vault tina alat ieu","Hapus vault dari perangkat ini"],["Ngeunaan Vault","Tentang Vault"],
+["— katerangan, cara nganggo, FAQ, sareng catetan kaamanan aya di dieu:","— keterangan, cara menggunakan, FAQ, dan catatan keamanan ada di sini:"],
+["Vault v1.3 — lokal terenkripsi (AES-GCM + PBKDF2), kanggo sadaya pangguna. Tahap salajengna anu direncanakeun: sinkron cadangan ka Google Drive nganggo login Google anjeun, supados ganti alat cukup login deui.","Vault v1.3 — lokal terenkripsi (AES-GCM + PBKDF2), untuk semua pengguna. Tahap selanjutnya yang direncanakan: sinkron cadangan ke Google Drive dengan login Google Anda, supaya ganti perangkat cukup login lagi."],
+["← Balik ka Catatan","← Kembali ke Catatan"],
+["Vault v1.3 • Kanggo saha waé • Developer:","Vault v1.3 • Untuk semua orang • Developer:"],
+["Katerangan • Cara nganggo • FAQ • Kaamanan","Keterangan • Cara menggunakan • FAQ • Keamanan"],
+["KATERANGAN & PANDUAN","KETERANGAN & PANDUAN"],["Naon Vault teh?","Apa itu Vault?"],
+["Vault nyaéta","Vault adalah"],["panyimpen kecap sandi pribadi kanggo sadayana","penyimpan kata sandi pribadi untuk semua orang"],
+["— istri atanapi pameget — kanggo akun sapertos Gmail, Facebook, TikTok, sareng sanésna.","— perempuan maupun laki-laki — untuk akun seperti Gmail, Facebook, TikTok, dan lainnya."],
+["Slogan urang: kecap sandi anjeun, konci anjeun, tetep dina alat anjeun.","Slogan kami: kata sandi Anda, kunci Anda, tetap di perangkat Anda."],
+["Sadaya data","Semua data"],["terenkripsi sareng ngan disimpen dina alat/browser ieu","terenkripsi dan hanya disimpan di perangkat/browser ini"],
+["— teu dikirim ka server mana waé, teu aya akun, teu aya anu tiasa ningali eusina salian ti anu terang master password.","— tidak dikirim ke server mana pun, tanpa akun, dan tidak ada yang bisa melihat isinya selain yang mengetahui master password."],
+["Saha waé tiasa nganggo tautan aplikasi ieu, tapi vaultna masing-masing dina alatna sorangan. Data anjeun moal katingali ku batur, sareng data batur moal asup ka alat anjeun.","Siapa pun dapat menggunakan tautan aplikasi ini, tetapi vault masing-masing tersimpan di perangkatnya sendiri. Data Anda tidak akan terlihat oleh orang lain, dan data orang lain tidak masuk ke perangkat Anda."],
+["Jieun master password","Buat master password"],
+["(minimal 10 karakter). Anggo kalimat panjang anu gampang diapal ku anjeun, tapi hésé ditebak batur. Catet di tempat aman di bumi.","(minimal 10 karakter). Gunakan kalimat panjang yang mudah Anda ingat, tetapi sulit ditebak orang lain. Catat di tempat aman di rumah."],
+["di menu Tambah: ngaran layanan, username/email, kecap sandi, alamat situs, kategori, sareng catetan.","di menu Tambah: nama layanan, username/email, kata sandi, alamat situs, kategori, dan catatan."],
+["Pami bade login:","Jika ingin login:"],["buka menu Akun → pencét","buka menu Akun → tekan"],
+["→ tempel di halaman login. Clipboard dibersihkeun otomatis ±45 detik.","→ tempel di halaman login. Clipboard dibersihkan otomatis ±45 detik."],
+["di menu Generator kanggo akun anyar — unggal akun langkung saé sandina béda-béda.","di menu Generator untuk akun baru — setiap akun lebih baik sandinya berbeda-beda."],
+["rutin di menu Cadangan. File-na tetep terenkripsi, aman disimpen di Drive/email sorangan/kartu memori.","rutin di menu Cadangan. Filenya tetap terenkripsi, aman disimpan di Drive/email sendiri/kartu memori."],
+["pami parantos, atanapi atur konci otomatis di menu Atur. Supados gampang, tambahkeun aplikasi ieu ka layar utama alat (menu browser → Tambahkeun ka layar utama / Install app).","jika selesai, atau atur kunci otomatis di menu Atur. Agar mudah, tambahkan aplikasi ini ke layar utama perangkat (menu browser → Tambahkan ke layar utama / Install app)."],
+["Catetan kaamanan","Catatan keamanan"],
+["; konci diturunkeun tina master password nganggo","; kunci diturunkan dari master password menggunakan"],
+["PBKDF2-SHA256 600.000 puteran","PBKDF2-SHA256 600.000 putaran"],
+[", salt acak, sareng IV acak unggal nyimpen.",", salt acak, dan IV acak setiap menyimpan."],
+["Master password teu disimpen di mana waé","Master password tidak disimpan di mana pun"],
+["— teu dina alat, teu di server, teu ku developer. Eta sababna pami hilap, data moal tiasa dibuka deui ku saha waé.","— tidak di perangkat, tidak di server, tidak oleh developer. Karena itu jika lupa, data tidak dapat dibuka lagi oleh siapa pun."],
+["Ulah ngabagikeun master password ka saha waé, sareng ulah nyimpen file cadangan babarengan sareng master passwordna.","Jangan membagikan master password kepada siapa pun, dan jangan menyimpan file cadangan bersama master passwordnya."],
+["Aktifkeun","Aktifkan"],["verifikasi 2 léngkah (2FA)","verifikasi 2 langkah (2FA)"],
+["di akun penting sapertos Gmail sareng Facebook.","di akun penting seperti Gmail dan Facebook."],
+["Aplikasi web ieu","Aplikasi web ini"],["teu tiasa autofill","tidak dapat autofill"],
+["ka aplikasi/situs sanés — alurna salin-tempel. Autofill peryogi aplikasi Android/ekstensi browser.","ke aplikasi/situs lain — alurnya salin-tempel. Autofill memerlukan aplikasi Android/ekstensi browser."],
+["Versi ieu masih","Versi ini masih"],
+[": ganti alat atanapi mupus data browser tiasa ngaleungitkeun vault. Cadangan terenkripsi teh penyelamatna — unduh rutin."," : ganti perangkat atau menghapus data browser dapat menghilangkan vault. Cadangan terenkripsi adalah penyelamatnya — unduh secara rutin."],
+["Patarosan anu sering (FAQ)","Pertanyaan yang sering ditanyakan (FAQ)"],
+["Pami master password hilap, tiasa dipulihkeun?","Jika master password lupa, dapat dipulihkan?"],
+["Teu tiasa. Teu aya tombol “lupa password” sabab teu aya server anu nyimpen konci. Jalan hiji-hijina: émut deui master passwordna, atanapi pulihkeun file cadangan teras buka nganggo master password tina cadangan eta. Eta sababna master password kedah dicatet di tempat aman di bumi.","Tidak bisa. Tidak ada tombol “lupa password” karena tidak ada server yang menyimpan kunci. Satu-satunya jalan: ingat kembali master passwordnya, atau pulihkan file cadangan lalu buka dengan master password dari cadangan tersebut. Karena itu master password harus dicatat di tempat aman di rumah."],
+["Ganti alat, data abdi kumaha?","Ganti perangkat, data saya bagaimana?"],
+["Unduh file Cadangan heula dina alat heubeul, teras dina alat anyar buka Vault → jieun/buka vault → menu Cadangan → pulihkeun file eta → buka nganggo master password cadangan. Tanpa file cadangan, vault lokal dina alat heubeul moal kabawa.","Unduh file Cadangan dulu di perangkat lama, lalu di perangkat baru buka Vault → buat/buka vault → menu Cadangan → pulihkan file tersebut → buka dengan master password cadangan. Tanpa file cadangan, vault lokal di perangkat lama tidak terbawa."],
+["Batur tiasa muka tautan ieu?","Orang lain dapat membuka tautan ini?"],
+["Tiasa, tapi anu kabuka teh vault kosong dina alat batur sorangan. Data anjeun tetep terenkripsi dina alat anjeun sareng moal katingali ku saha waé tanpa master password anjeun.","Dapat, tetapi yang terbuka adalah vault kosong di perangkat orang lain sendiri. Data Anda tetap terenkripsi di perangkat Anda dan tidak akan terlihat oleh siapa pun tanpa master password Anda."],
+["Naha teu tiasa ngeusi otomatis (autofill)?","Mengapa tidak dapat mengisi otomatis (autofill)?"],
+["Sabab ieu aplikasi web/PWA. Browser teu masihan idin ka halaman web kanggo ngeusi formulir di situs/aplikasi sanés. Alur anu aman di dieu: salin sandi ti Vault, teras tempel di halaman login.","Karena ini aplikasi web/PWA. Browser tidak memberi izin ke halaman web untuk mengisi formulir di situs/aplikasi lain. Alur yang aman di sini: salin sandi dari Vault, lalu tempel di halaman login."],
+["File cadangan aman disimpen di Drive?","File cadangan aman disimpan di Drive?"],
+["Aman, sabab file-na tetep terenkripsi ku master password. Tanpa master password, eusina teu tiasa dibaca. Tapi tetep ulah ngabagikeun file cadangan sareng master passwordna ka jalmi sanés.","Aman, karena filenya tetap terenkripsi dengan master password. Tanpa master password, isinya tidak dapat dibaca. Tetapi tetap jangan membagikan file cadangan dan master passwordnya ke orang lain."],
+["Sanggeus ganti master password, cadangan heubeul kumaha?","Setelah ganti master password, cadangan lama bagaimana?"],
+["Cadangan heubeul tetep kabuka ku master password heubeul. Sanggeus ganti, jieun cadangan anyar supados saluyu sareng master password anyar.","Cadangan lama tetap terbuka dengan master password lama. Setelah ganti, buat cadangan baru agar sesuai dengan master password baru."],
+["Naha clipboard janten kosong?","Mengapa clipboard menjadi kosong?"],
+["Haja dibersihkeun otomatis ±45 detik sanggeus nyalin, supados kecap sandi teu nyangkut di clipboard sareng teu teu kahaja katempel di tempat sanés.","Sengaja dibersihkan otomatis ±45 detik setelah menyalin, agar kata sandi tidak tertinggal di clipboard dan tidak tidak sengaja tertempel di tempat lain."],
+["Pami data browser kapupus?","Jika data browser terhapus?"],
+["Vault lokal tiasa leungit. Pulihkeun tina file cadangan terenkripsi anu anjeun simpen. Rutin unduh cadangan.","Vault lokal dapat hilang. Pulihkan dari file cadangan terenkripsi yang Anda simpan. Rutin unduh cadangan."],
+["Vault v1.3 — dijieun kalayan 🤍 kanggo sadayana.","Vault v1.3 — dibuat dengan 🤍 untuk semua orang."],
+["Lokal terenkripsi • AES-GCM 256-bit • PBKDF2 600.000 puteran","Lokal terenkripsi • AES-GCM 256-bit • PBKDF2 600.000 putaran"],
+["Master password anjeun","Master password Anda"],["Ketik deui anu sami","Ketik lagi yang sama"],
+["Misalna: Gmail, Facebook, TikTok","Misalnya: Gmail, Facebook, TikTok"],
+["email atanapi username anjeun","email atau username Anda"],
+["Kecap sandi akun ieu","Kata sandi akun ini"],
+["Misalna: email pamulihan, patarosan kaamanan…","Misalnya: email pemulihan, pertanyaan keamanan…"],
+["Pilarian: gmail, facebook, bank…","Pencarian: gmail, facebook, bank…"],["Hasilna di dieu","Hasilnya di sini"],
+/* dinamis */
+["Wilujeng sumping deui 🤍","Selamat datang kembali 🤍"],["Vault hasil dijieun! Wilujeng 🎉","Vault berhasil dibuat! Selamat 🎉"],
+["kasalin. Tempel dina halaman login anjeun 🤍","tersalin. Tempel di halaman login Anda 🤍"],["kasalin 🤍","tersalin 🤍"],
+["Teu tiasa nyalin otomatis, salin manual nya","Tidak bisa menyalin otomatis, salin manual ya"],
+["Lebetkeun master password heula.","Masukkan master password terlebih dahulu."],
+["Master password lepat, atanapi data ruksak. Cobi deui lalaunan.","Master password salah, atau data rusak. Coba lagi perlahan."],
+["Ngaran layanan sareng kecap sandi kedah dieusi.","Nama layanan dan kata sandi wajib diisi."],
+["Pilih minimal hiji jinis karakter.","Pilih minimal satu jenis karakter."],
+["Kantun eusi ngaran layananana 🤍","Tinggal isi nama layanannya 🤍"],
+["⬇️ Cadangan terenkripsi kaunduh. Simpen di tempat aman 🤍","⬇️ Cadangan terenkripsi terunduh. Simpan di tempat aman 🤍"],
+["File eta sanes cadangan Vault anu leres.","File tersebut bukan cadangan Vault yang benar."],
+["Master password ayeuna lepat.","Master password saat ini salah."],
+["Master password anyar minimal 10 karakter.","Master password baru minimal 10 karakter."],
+["Ulangan master password anyar teu sami.","Ulangan master password baru tidak sama."],
+["✅ Master password kaganti. Jieun cadangan anyar nya.","✅ Master password terganti. Buat cadangan baru ya."],
+["🔒 Vault dikonci otomatis","🔒 Vault terkunci otomatis"],
+["Terakhir dirobah:","Terakhir diubah:"],["Kakuatan:","Kekuatan:"],
+["Teu kapendak. Cobi kecap pilarian sanés.","Tidak ditemukan. Coba kata pencarian lain."],
+["Teu acan aya akun. Pencét menu","Belum ada akun. Tekan menu"],["kanggo nyimpen Gmail, Facebook, jsb.","untuk menyimpan Gmail, Facebook, dll."],
+["Cadangan kapulihkeun. Buka nganggo master password cadangan eta 🔐","Cadangan terpulihkan. Buka dengan master password cadangan tersebut 🔐"],
+["Auto-konci dipareuman","Kunci otomatis dimatikan"],["Vault kapupus tina alat ieu","Vault terhapus dari perangkat ini"],
+["kasimpen aman 🤍","tersimpan aman 🤍"],[" kapupus"," terhapus"],["Kakuatan: ","Kekuatan: "],
+["Lemah pisan","Sangat lemah"],["Kuat pisan 💪","Sangat kuat 💪"],
+["(±","(±"],["bit). Hurup anu mirip (O/0, l/1) dihaja teu dianggo supados teu lepat ketik.","bit). Huruf yang mirip (O/0, l/1) sengaja tidak digunakan agar tidak salah ketik."],
+[". Minimal 10 karakter; kalimat panjang langkung sae.",". Minimal 10 karakter; kalimat panjang lebih baik."],
+["Ulangan master password teu sami. Cobi deui lalaunan.","Ulangan master password tidak sama. Coba lagi perlahan."],
+["Master password minimal 10 karakter, langkung panjang langkung aman.","Master password minimal 10 karakter, semakin panjang semakin aman."]
+];
+let vaultLang="su";try{vaultLang=localStorage.getItem(VAULT_LANG_KEY)==="id"?"id":"su"}catch(e){}
+function i18nMap(lang){const m=new Map();for(const [su,id] of I18N_PAIRS){const target=lang==="id"?id:su;m.set(su,target);m.set(id,target)}return m}
+function translateText(s,map){
+  const trimmed=s.trim();if(!trimmed)return s;
+  if(map.has(trimmed))return s.replace(trimmed,map.get(trimmed));
+  let out=s;const keys=[...map.keys()].sort((a,b)=>b.length-a.length);
+  for(const k of keys){if(k.length>=8&&out.includes(k))out=out.split(k).join(map.get(k))}
+  return out;
+}
+let applyingLang=false;
+function applyVaultLang(lang){
+  vaultLang=lang==="id"?"id":"su";
+  try{localStorage.setItem(VAULT_LANG_KEY,vaultLang)}catch(e){}
+  document.documentElement.lang=vaultLang;
+  const map=i18nMap(vaultLang);applyingLang=true;
+  document.title=map.get(document.title.trim())||document.title;
+  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode(n){
+    const p=n.parentElement;if(!p||["SCRIPT","STYLE","TEXTAREA"].includes(p.tagName))return NodeFilter.FILTER_REJECT;
+    if(p.closest("#acctList")&&!p.closest("button,a"))return NodeFilter.FILTER_REJECT;
+    return NodeFilter.FILTER_ACCEPT}});
+  const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+  for(const n of nodes){const v=translateText(n.nodeValue,map);if(v!==n.nodeValue)n.nodeValue=v}
+  document.querySelectorAll("[placeholder]").forEach(el=>{el.placeholder=translateText(el.placeholder,map)});
+  document.querySelectorAll("[aria-label]").forEach(el=>{el.setAttribute("aria-label",translateText(el.getAttribute("aria-label"),map))});
+  document.querySelectorAll(".langSel").forEach(el=>{el.value=vaultLang});
+  applyingLang=false;
+}
+document.querySelectorAll(".langSel").forEach(el=>el.addEventListener("change",e=>applyVaultLang(e.target.value)));
+applyVaultLang(vaultLang);
+let langTimer=null;
+new MutationObserver(()=>{if(applyingLang)return;clearTimeout(langTimer);langTimer=setTimeout(()=>applyVaultLang(vaultLang),30)})
+  .observe(document.body,{childList:true,subtree:true,characterData:true});
+</script>
+</body></html>
+
