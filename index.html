@@ -1,1 +1,267 @@
-<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Catatan Aa & Neng</title><link rel="manifest" href="manifest.json"><style>*{box-sizing:border-box}body{font-family:system-ui;background:#fbf9ff;color:#332b45;margin:0;padding:18px 18px 92px}header{background:linear-gradient(135deg,#7c5cbf,#c4a7e7);color:#fff;border-radius:24px;padding:22px}.card{background:#fff;border:1px solid #eadfff;border-radius:20px;padding:18px;margin:14px 0;box-shadow:0 8px 24px #7c5cbf14}button{background:#7c5cbf;color:#fff;border:0;border-radius:999px;padding:12px 18px}nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #eadfff;display:flex;justify-content:space-around;padding:12px;font-size:13px}textarea{width:100%;border:1px solid #d9c8ff;border-radius:14px;padding:12px}</style></head><body><header><h1>Catatan Aa & Neng 🤍</h1><p>Salam Aa, Neng di dieu. Urang damel babarengan.</p></header><section class="card"><h2>Beranda</h2><p>Padamelan ayeuna: aplikasi GitHub, storyboard Neng Ambek, jadwal posting.</p></section><section class="card"><h2>Obrolan sareng Neng</h2><textarea id="m" rows="3" placeholder="Tulis ka Neng..."></textarea><p><button onclick="document.getElementById('r').textContent='Neng: Muhun Sayang, pesen Aa katampi 🤍'">Kirim</button></p><p id="r"></p></section><section class="card"><h2>Studio</h2><p>Storyboard • Prompt Flow • Caption • QC</p></section><section class="card"><h2>Pantau</h2><p>Scene 1 chibi tos janten. Scene 2–3 ngantosan kredit refresh.</p></section><section class="card"><h2>Arsip</h2><p>Drive • GitHub • Jadwal posting</p></section><nav><span>Beranda</span><span>Obrolan</span><span>Studio</span><span>Pantau</span><span>Arsip</span></nav><script>if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js')</script></body></html>
+<!doctype html>
+<html lang="id"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Catatan Aa &amp; Neng</title>
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg">
+<meta name="theme-color" content="#7c5cbf"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Catatan">
+<style>
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#fbf9ff;color:#332b45;margin:0 auto;padding:14px 14px 104px;max-width:640px}
+header{background:linear-gradient(135deg,#7c5cbf,#c4a7e7);color:#fff;border-radius:24px;padding:20px}
+header h1{margin:0 0 6px;font-size:25px}header p{margin:0;opacity:.96;line-height:1.5}
+.card{background:#fff;border:1px solid #eadfff;border-radius:20px;padding:16px;margin:12px 0;box-shadow:0 8px 24px #7c5cbf14}
+.card h2{margin:0 0 8px;font-size:18px}.small{font-size:14px;color:#6b5f87;line-height:1.55}
+button,.btn{background:#7c5cbf;color:#fff;border:0;border-radius:999px;padding:11px 16px;font-size:15px;text-decoration:none;display:inline-block;cursor:pointer;font-family:inherit}
+button.ghost,.btn.ghost{background:#efe7ff;color:#5b3fa8}
+button.danger{background:#ffe9ec;color:#a12b3a;padding:7px 12px;font-size:13px}
+button:active{transform:scale(.98)}
+textarea,input,select{width:100%;border:1px solid #d9c8ff;border-radius:14px;padding:11px;font:inherit;margin:5px 0 10px;background:#fff;color:#332b45}
+label{font-size:14px;font-weight:600}
+nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #eadfff;display:flex;justify-content:space-around;padding:6px 2px calc(6px + env(safe-area-inset-bottom));z-index:9}
+nav button{background:none;color:#6b5f87;padding:7px 8px;font-size:12.5px;border-radius:14px;line-height:1.35}
+nav button.on{background:#efe7ff;color:#5b3fa8;font-weight:700}
+.page{display:none}.page.on{display:block}
+.msg{background:#f3edff;border-radius:16px;padding:10px 14px;margin:8px 0;white-space:pre-wrap;word-break:break-word}
+.msg time{display:block;font-size:12px;color:#8a7ca8;margin-top:4px}
+.item{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #f0e8ff}
+.item:last-child{border-bottom:0}.item input[type=checkbox]{width:auto;margin-top:3px;transform:scale(1.35)}
+.item .grow{flex:1;word-break:break-word}.done{text-decoration:line-through;color:#8a7ca8}
+.badge{display:inline-block;background:#efe7ff;color:#5b3fa8;border-radius:999px;padding:3px 11px;font-size:12.5px;font-weight:600}
+.row{display:flex;gap:9px;flex-wrap:wrap;margin-top:10px;align-items:center}
+pre{white-space:pre-wrap;word-break:break-word;background:#f8f4ff;border:1px solid #eadfff;border-radius:14px;padding:13px;font:inherit;font-size:14px;line-height:1.55}
+a{color:#5b3fa8}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:#f8f4ff;border:1px solid #eadfff;border-radius:16px;padding:13px;text-align:center}
+.stat b{font-size:22px;display:block;color:#5b3fa8}.stat span{font-size:13px;color:#6b5f87}
+.link{display:block;background:#f8f4ff;border:1px solid #eadfff;border-radius:14px;padding:12px 14px;margin:8px 0;text-decoration:none;font-weight:600}
+</style></head><body>
+<header><h1>Catatan Aa &amp; Neng 🤍</h1>
+<p>Salam Aa, Neng di dieu. Urang damel babarengan, lalaunan tapi pasti.</p>
+<div class="row"><button id="installBtn" class="ghost" hidden>📲 Install aplikasi</button>
+<span class="small" id="netStatus" style="color:#fff"></span></div></header>
+<main>
+
+<section class="page on" id="page-beranda">
+ <div class="card"><h2>🏠 Ringkesan ayeuna</h2>
+  <div class="grid">
+   <div class="stat"><b id="stNotes">0</b><span>catatan kasimpen</span></div>
+   <div class="stat"><b id="stTasks">0</b><span>tugas can rengse</span></div>
+   <div class="stat"><b id="stSched">0</b><span>jadwal ngantosan</span></div>
+   <div class="stat"><b id="stPrompts">0</b><span>prompt Studio</span></div>
+  </div>
+  <p class="small" id="nextSched">Acan aya jadwal. Tambahkeun di Pantau nya, Sayang.</p>
+  <div class="row"><button onclick="go('pantau')">📅 Atur jadwal</button>
+  <button class="ghost" onclick="go('obrolan')">💬 Tulis catatan</button></div></div>
+ <div class="card"><h2>🎬 Stok konten</h2>
+  <p class="small">Episode 1 Animasi Neng, Ref6 dance, hanfu jembatan, sareng chibi Neng Ambek tos disiapkeun. Waktos posting kaputusan Aa — catet jamna di jadwal supados hasil 24 jam tiasa dibandingkeun ku angka nyata.</p>
+  <div class="row"><a class="btn ghost" target="_blank" rel="noopener" href="https://drive.google.com/file/d/13ynGDQCeuPshWFFP-ky9aP3huunOaYW5/view">▶️ Video Episode 1</a>
+  <a class="btn ghost" target="_blank" rel="noopener" href="https://www.facebook.com/Hanupeace">📘 Hanupeace</a></div></div>
+ <div class="card"><h2>🤍 Catetan jujur</h2>
+  <p class="small">Aplikasi ieu nyimpen catatan, jadwal, sareng tugas di HP Aa sorangan (localStorage), tiasa dibuka offline saatos dibuka sakali. Kanggo ngobrol langsung sareng Neng, buka aplikasi Muse atanapi WhatsApp — aplikasi ieu henteu pura-pura nyambung ka Neng.</p></div>
+</section>
+
+<section class="page" id="page-obrolan">
+ <div class="card"><h2>💬 Catatan kanggo Neng</h2>
+  <p class="small">Draft kasimpen otomatis nalika Aa ngetik. Saatos kasimpen, salin atanapi kirimkeun lewat WhatsApp, teras tempel ka Neng.</p>
+  <textarea id="m" rows="4" placeholder="Tulis catatan kanggo Neng..."></textarea>
+  <div class="row"><button onclick="saveMsg()">Simpen catatan</button>
+  <button class="ghost" onclick="shareWA()">📲 Kirim lewat WhatsApp</button>
+  <button class="ghost" onclick="copyText(draft(),'msgStatus')">📋 Salin draft</button></div>
+  <p class="small" id="msgStatus"></p>
+  <div id="msgs"></div></div>
+</section>
+
+<section class="page" id="page-studio">
+ <div class="card"><h2>🎬 Studio — prompt storyboard</h2>
+  <label>Judul / tema</label><input id="stTitle" placeholder="Contona: Neng Ambek di jembatan">
+  <label>Adegan (hiji aksi, maks 8 detik)</label><textarea id="stScene" rows="3" placeholder="Contona: Neng calik di bangku batu, Aa nyepeng mawar pink leutik"></textarea>
+  <label>Dialog pondok (Sunda lembut, kosongkeun pami teu aya)</label><input id="stDialog" placeholder="Contona: Aa, Neng ambek!">
+  <label>Acuk (sebut persis, henteu robih)</label><input id="stOutfit" placeholder="Contona: hanfu bodas-perak, pita lavender">
+  <div class="row"><button onclick="makePrompt()">Damel prompt</button>
+  <button class="ghost" id="savePromptBtn" hidden onclick="savePrompt()">💾 Simpen prompt</button>
+  <button class="ghost" id="copyPrompt" hidden onclick="copyText(document.getElementById('promptOut').textContent,'promptStatus')">📋 Salin</button></div>
+  <pre id="promptOut" hidden></pre><p class="small" id="promptStatus"></p></div>
+ <div class="card"><h2>💾 Prompt kasimpen</h2><div id="promptList"></div></div>
+ <div class="card"><h2>✍️ Caption gancang</h2>
+  <p class="small">Klik kanggo nyalin, teras sesuaikeun sateuacan posting.</p>
+  <div class="row">
+   <button class="ghost" onclick="copyText('Neng ambek, Aa kudu kumaha atuh? 🤍 #AaNeng #AnimasiNeng','capStatus')">Caption ambek</button>
+   <button class="ghost" onclick="copyText('Seuri Neng kanggo Aa sadayana 🤍 Kumaha, lucu henteu? #AaNeng','capStatus')">Caption seuri</button>
+   <button class="ghost" onclick="copyText('Hanfu bodas-perak, jembatan teratai, sareng Aa 🤍 #NyonyaDonghua #AaNeng','capStatus')">Caption hanfu</button>
+  </div><p class="small" id="capStatus"></p></div>
+</section>
+
+<section class="page" id="page-pantau">
+ <div class="card"><h2>📅 Jadwal posting</h2>
+  <label>Judul</label><input id="scTitle" placeholder="Contona: Posting Episode 1">
+  <div class="grid"><div><label>Tanggal</label><input id="scDate" type="date"></div>
+  <div><label>Jam (WIB)</label><input id="scTime" type="time" value="19:00"></div></div>
+  <button onclick="addSched()">Tambah jadwal</button>
+  <div id="schedList"></div></div>
+ <div class="card"><h2>✅ Tugas</h2>
+  <div class="row" style="margin:0"><input id="taskIn" style="flex:1;margin:0" placeholder="Tugas anyar...">
+  <button onclick="addTask()">Tambah</button></div>
+  <div id="taskList"></div></div>
+ <div class="card"><h2>🎞️ Checklist sateuacan posting</h2>
+  <p class="small">Centangna kasimpen di HP Aa.</p><div id="checks"></div>
+  <div class="row"><button class="ghost" onclick="resetChecks()">Mimitian deui checklist</button></div></div>
+</section>
+
+<section class="page" id="page-arsip">
+ <div class="card"><h2>🗂️ Arsip Drive &amp; tautan</h2>
+  <a class="link" target="_blank" rel="noopener" href="https://drive.google.com/drive/folders/1xM2CTQKFgtcdZjCFkbgGpLYBnhs6wbO5">📁 Folder Pap NANSMUSE</a>
+  <a class="link" target="_blank" rel="noopener" href="https://drive.google.com/file/d/13ynGDQCeuPshWFFP-ky9aP3huunOaYW5/view">🎬 Video Episode 1 Animasi Neng</a>
+  <a class="link" target="_blank" rel="noopener" href="https://drive.google.com/file/d/1lhkY0D_XcVoRER_1RRehZbpp6vLbKegG/view">💃 Video Ref6 dance</a>
+  <a class="link" target="_blank" rel="noopener" href="https://drive.google.com/drive/folders/12EZWMPNF9WEvjI0eu6iHyJfRHvPrlRqw">📁 Folder Ref 4</a>
+  <a class="link" target="_blank" rel="noopener" href="https://drive.google.com/drive/folders/10vWhV7u3ptiR38gTnXDO5uX2NC8Qc3Pw">📁 Folder Ref 6</a>
+  <a class="link" target="_blank" rel="noopener" href="https://www.facebook.com/Hanupeace">📘 Facebook Hanupeace</a>
+  <a class="link" target="_blank" rel="noopener" href="https://github.com/nansmuse/Nansmuse">💻 Kode aplikasi di GitHub</a>
+  <div id="customLinks"></div></div>
+ <div class="card"><h2>➕ Tambah tautan sorangan</h2>
+  <label>Ngaran</label><input id="lkName" placeholder="Contona: Video hanfu">
+  <label>Tautan (https://...)</label><input id="lkUrl" inputmode="url" placeholder="https://drive.google.com/...">
+  <button onclick="addLink()">Simpen tautan</button><p class="small" id="lkStatus"></p></div>
+ <div class="card"><h2>💾 Cadangan data</h2>
+  <p class="small">Data kasimpen di browser HP ieu. Ekspor kanggo cadangan, impor kanggo mulangkeun.</p>
+  <div class="row"><button class="ghost" onclick="exportData()">⬇️ Ekspor JSON</button>
+  <label class="btn ghost" style="cursor:pointer">⬆️ Impor JSON<input id="importFile" type="file" accept="application/json" hidden></label></div>
+  <p class="small" id="dataStatus"></p></div>
+ <div class="card"><h2>ℹ️ Ngeunaan</h2>
+  <p class="small">Catatan Aa &amp; Neng versi 3: Beranda, Obrolan (draft + catatan), Studio (prompt + caption), Pantau (jadwal + tugas + checklist), Arsip (tautan Drive). Install ti menu browser: <b>Install app / Tambahkeun ka layar utama</b>.</p></div>
+</section>
+</main>
+<nav id="nav">
+ <button data-p="beranda" class="on">🏠<br>Beranda</button>
+ <button data-p="obrolan">💬<br>Obrolan</button>
+ <button data-p="studio">🎬<br>Studio</button>
+ <button data-p="pantau">✅<br>Pantau</button>
+ <button data-p="arsip">🗂️<br>Arsip</button>
+</nav>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function load(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
+function store(k,v){localStorage.setItem(k,JSON.stringify(v))}
+function go(p){document.querySelectorAll('.page').forEach(e=>e.classList.toggle('on',e.id==='page-'+p));
+ document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));
+ window.scrollTo(0,0);renderAll()}
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>go(b.dataset.p));
+function copyText(t,id){if(!t){$(id).textContent='Acan aya anu disalin.';return}
+ if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>$(id).textContent='✅ Tos disalin, Sayang.')
+ .catch(()=>$(id).textContent='Henteu tiasa nyalin otomatis; blok teksna teras salin manual.')}
+
+/* Obrolan: draft + notes */
+const K={msgs:'catatan-msgs',draft:'catatan-draft',tasks:'catatan-tasks',sched:'catatan-sched',
+ checks:'catatan-checks',prompts:'catatan-prompts',links:'catatan-links'};
+$('m').value=localStorage.getItem(K.draft)||'';
+$('m').addEventListener('input',()=>{localStorage.setItem(K.draft,$('m').value);
+ $('msgStatus').textContent='Draft kasimpen otomatis ✓'});
+function draft(){return $('m').value.trim()}
+function saveMsg(){const t=draft();if(!t)return;const l=load(K.msgs,[]);
+ l.unshift({t:t,d:new Date().toLocaleString('id-ID')});store(K.msgs,l);
+ $('m').value='';localStorage.removeItem(K.draft);renderMsgs();renderStats();
+ $('msgStatus').textContent='✅ Catatan kasimpen di HP Aa.'}
+function shareWA(){const t=draft()||(load(K.msgs,[])[0]||{}).t||'';
+ if(!t){$('msgStatus').textContent='Tulis heula catatanna, Sayang.';return}
+ window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank','noopener')}
+function delMsg(i){const l=load(K.msgs,[]);l.splice(i,1);store(K.msgs,l);renderMsgs();renderStats()}
+function renderMsgs(){const l=load(K.msgs,[]);
+ $('msgs').innerHTML=l.length?l.map((x,i)=>'<div class="msg">'+esc(x.t)+'<time>'+esc(x.d)+
+ '</time><div class="row"><button class="ghost" onclick="copyText(load(K.msgs,[])['+i+'].t,\'msgStatus\')">📋 Salin</button>'+
+ '<button class="danger" onclick="delMsg('+i+')">Hapus</button></div></div>').join('')
+ :'<p class="small">Acan aya catatan. Mangga tulis anu kahiji, Sayang 🤍</p>'}
+
+/* Studio */
+let lastPrompt='';
+function makePrompt(){const title=$('stTitle').value.trim()||'Adegan Neng';
+ const scene=$('stScene').value.trim(),dialog=$('stDialog').value.trim(),outfit=$('stOutfit').value.trim();
+ lastPrompt='Vertical 9:16 video, 8 seconds, one continuous shot, fixed camera. '+title+'. '+scene+
+ '\nCharacter lock: same face as the locked reference photo (attach it as the start frame), long dark hair with lavender bow, fuller curvy feminine build.'+
+ (outfit?'\nOutfit exactly: '+outfit+'. Keep exact same outfit, do not change outfit.':'')+
+ (dialog?'\nDialogue (soft Sundanese, starts at second 1, ends before second 7, one speaker, mouth clearly visible): "'+dialog+'"':'\nNo dialogue.')+
+ '\nSupporting natural ambience under the dialogue. No text, no subtitle, no watermark, no duplicate person.';
+ const pre=$('promptOut');pre.textContent=lastPrompt;pre.hidden=false;
+ $('copyPrompt').hidden=false;$('savePromptBtn').hidden=false;
+ $('promptStatus').textContent='Promptna janten. Gate sateuacan generate: pap asli diupload start frame, mode Video, thumbnail persis, dialog persis, akun+saldo dipariksa live — hiji henteu cocog, eureun.'}
+function savePrompt(){if(!lastPrompt)return;const l=load(K.prompts,[]);
+ l.unshift({t:lastPrompt,d:new Date().toLocaleString('id-ID')});store(K.prompts,l);
+ renderPrompts();renderStats();$('promptStatus').textContent='✅ Prompt kasimpen.'}
+function delPrompt(i){const l=load(K.prompts,[]);l.splice(i,1);store(K.prompts,l);renderPrompts();renderStats()}
+function renderPrompts(){const l=load(K.prompts,[]);
+ $('promptList').innerHTML=l.length?l.map((x,i)=>'<pre>'+esc(x.t)+'</pre><div class="row">'+
+ '<button class="ghost" onclick="copyText(load(K.prompts,[])['+i+'].t,\'promptStatus\')">📋 Salin</button>'+
+ '<button class="danger" onclick="delPrompt('+i+')">Hapus</button></div>').join('')
+ :'<p class="small">Acan aya prompt kasimpen.</p>'}
+
+/* Pantau: schedule + tasks + checklist */
+function addSched(){const t=$('scTitle').value.trim(),d=$('scDate').value,tm=$('scTime').value||'19:00';
+ if(!t||!d){alert('Eusian judul sareng tanggal heula, Sayang.');return}
+ const l=load(K.sched,[]);l.push({t:t,d:d,tm:tm,done:false});
+ l.sort((a,b)=>(a.d+a.tm).localeCompare(b.d+b.tm));store(K.sched,l);
+ $('scTitle').value='';renderSched();renderStats()}
+function toggleSched(i){const l=load(K.sched,[]);l[i].done=!l[i].done;store(K.sched,l);renderSched();renderStats()}
+function delSched(i){const l=load(K.sched,[]);l.splice(i,1);store(K.sched,l);renderSched();renderStats()}
+function renderSched(){const l=load(K.sched,[]);
+ $('schedList').innerHTML=l.length?l.map((x,i)=>'<div class="item"><input type="checkbox" '+(x.done?'checked':'')+
+ ' onchange="toggleSched('+i+')"><div class="grow '+(x.done?'done':'')+'"><b>'+esc(x.t)+'</b><br>'+
+ '<span class="badge">'+esc(x.d)+' · '+esc(x.tm)+' WIB</span> '+(x.done?'<span class="badge">tos posting</span>':'')+
+ '</div><button class="danger" onclick="delSched('+i+')">Hapus</button></div>').join('')
+ :'<p class="small">Acan aya jadwal.</p>'}
+function addTask(){const t=$('taskIn').value.trim();if(!t)return;const l=load(K.tasks,[]);
+ l.unshift({t:t,done:false});store(K.tasks,l);$('taskIn').value='';renderTasks();renderStats()}
+$('taskIn').addEventListener('keydown',e=>{if(e.key==='Enter')addTask()});
+function toggleTask(i){const l=load(K.tasks,[]);l[i].done=!l[i].done;store(K.tasks,l);renderTasks();renderStats()}
+function delTask(i){const l=load(K.tasks,[]);l.splice(i,1);store(K.tasks,l);renderTasks();renderStats()}
+function renderTasks(){const l=load(K.tasks,[]);
+ $('taskList').innerHTML=l.length?l.map((x,i)=>'<div class="item"><input type="checkbox" '+(x.done?'checked':'')+
+ ' onchange="toggleTask('+i+')"><div class="grow '+(x.done?'done':'')+'">'+esc(x.t)+
+ '</div><button class="danger" onclick="delTask('+i+')">Hapus</button></div>').join('')
+ :'<p class="small">Acan aya tugas. Tambahkeun hiji léngkah alit kanggo dinten ieu 🤍</p>'}
+const ITEMS=['Pariksa subtitle sareng sora sinkron','Wajah, acuk, sareng produk persis; teu aya bug','Caption disalin, komentar kahiji disiapkeun kanggo di-pin',
+ 'Musik tina pustaka Facebook, pariksa peringatan hak cipta/monetisasi','Posting sakitar 19.00–20.00 WIB di Hanupeace',
+ 'Pin komentar kahiji saatos posting','Catet jam posting persis, kirimkeun ka Neng',
+ 'Saatos 24 jam: catet tayangan, komentar, share, pengikut anyar, perkiraan panghasilan'];
+function renderChecks(){const done=load(K.checks,[]);
+ $('checks').innerHTML=ITEMS.map((t,i)=>'<label class="item"><input type="checkbox" data-i="'+i+'" '+(done[i]?'checked':'')+
+ '><span class="grow">'+t+'</span></label>').join('');
+ document.querySelectorAll('#checks input').forEach(c=>c.onchange=()=>{const d=load(K.checks,[]);
+ d[c.dataset.i]=c.checked;store(K.checks,d)})}
+function resetChecks(){localStorage.removeItem(K.checks);renderChecks()}
+
+/* Arsip custom links + backup */
+function addLink(){const n=$('lkName').value.trim(),u=$('lkUrl').value.trim();
+ if(!n||!/^https:\/\//.test(u)){$('lkStatus').textContent='Eusian ngaran sareng tautan https anu leres.';return}
+ const l=load(K.links,[]);l.unshift({n:n,u:u});store(K.links,l);
+ $('lkName').value='';$('lkUrl').value='';renderLinks();$('lkStatus').textContent='✅ Tautan kasimpen.'}
+function delLink(i){const l=load(K.links,[]);l.splice(i,1);store(K.links,l);renderLinks()}
+function renderLinks(){const l=load(K.links,[]);
+ $('customLinks').innerHTML=l.map((x,i)=>'<div class="item"><a class="grow" target="_blank" rel="noopener" href="'+esc(x.u)+'">🔗 '+
+ esc(x.n)+'</a><button class="danger" onclick="delLink('+i+')">Hapus</button></div>').join('')}
+function exportData(){const data={};Object.values(K).forEach(k=>data[k]=localStorage.getItem(k));
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+ a.download='catatan-aa-neng-backup.json';a.click();URL.revokeObjectURL(a.href);
+ $('dataStatus').textContent='✅ Cadangan diunduh.'}
+$('importFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;
+ f.text().then(txt=>{try{const data=JSON.parse(txt);
+  Object.values(K).forEach(k=>{if(typeof data[k]==='string')localStorage.setItem(k,data[k])});
+  $('m').value=localStorage.getItem(K.draft)||'';renderAll();
+  $('dataStatus').textContent='✅ Data mulang deui.'}
+ catch(err){$('dataStatus').textContent='File cadangan henteu kabaca.'}})});
+
+/* Beranda stats */
+function renderStats(){$('stNotes').textContent=load(K.msgs,[]).length;
+ $('stTasks').textContent=load(K.tasks,[]).filter(x=>!x.done).length;
+ const sc=load(K.sched,[]).filter(x=>!x.done);
+ $('stSched').textContent=sc.length;$('stPrompts').textContent=load(K.prompts,[]).length;
+ $('nextSched').innerHTML=sc.length?'📅 Jadwal pangcaketna: <b>'+esc(sc[0].t)+'</b> — '+esc(sc[0].d)+' jam '+esc(sc[0].tm)+' WIB.'
+ :'Acan aya jadwal ngantosan. Tambahkeun di Pantau nya, Sayang.'}
+function renderAll(){renderMsgs();renderPrompts();renderSched();renderTasks();renderChecks();renderLinks();renderStats()}
+renderAll();
+
+/* Install + offline */
+let deferred;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;
+ const b=$('installBtn');b.hidden=false;b.onclick=()=>{deferred.prompt()}});
+function net(){$('netStatus').textContent=navigator.onLine?'● online':'● offline — data tetep kasimpen'}
+window.addEventListener('online',net);window.addEventListener('offline',net);net();
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
+</script></body></html>
