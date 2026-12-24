@@ -1414,6 +1414,9 @@ function initGdriveClient(cid){
    mentok di halaman kosong accounts.google.com/gsi/transform. */
 loadGis().then(()=>{const cid=gdriveClientId();if(validClientId(cid))initGdriveClient(cid)}).catch(()=>{});
 function gdriveConnect(){
+  /* Dina APK (WebView) Google nolak login di jero aplikasi (halaman kosong),
+     jadi langsung nganggo redirect: APK muka Chrome, token balik via deep link. */
+  if(window.VaultNative){gdriveConnectRedirect();return}
   const cid=gdriveClientId();
   if(!validClientId(cid)){gdriveMsg('<div class="err">Client ID can leres. Tempel Client ID anu tungtungna .apps.googleusercontent.com heula.</div>');return}
   if(!window.google?.accounts?.oauth2){
@@ -1442,15 +1445,17 @@ function gdriveConnect(){
 function gdriveConnectRedirect(){
   const cid=gdriveClientId();
   if(!validClientId(cid)){gdriveMsg('<div class="err">Client ID can leres. Tempel Client ID anu tungtungna .apps.googleusercontent.com heula.</div>');return}
-  const state=Math.random().toString(36).slice(2)+Date.now().toString(36);
-  try{sessionStorage.setItem("vault-gdrive-state",state)}catch(e){}
+  const state=(window.VaultNative?"apk-":"")+Math.random().toString(36).slice(2)+Date.now().toString(36);
+  try{localStorage.setItem("vault-gdrive-state",state)}catch(e){}
   const redirectUri=location.origin+location.pathname;
   const url="https://accounts.google.com/o/oauth2/v2/auth?"+new URLSearchParams({
     client_id:cid,redirect_uri:redirectUri,response_type:"token",scope:GDRIVE_SCOPE,
     state:state,include_granted_scopes:"true",
     prompt:gdriveMeta().everConnected?"":"consent"
   }).toString();
-  gdriveMsg('<div class="warn">Pindah ka halaman login Google… engke otomatis balik deui ka Vault.</div>');
+  gdriveMsg(window.VaultNative
+    ? '<div class="warn">Login Google dibuka di Chrome… rengse login, otomatis balik deui ka aplikasi Vault.</div>'
+    : '<div class="warn">Pindah ka halaman login Google… engke otomatis balik deui ka Vault.</div>');
   location.assign(url);
 }
 (function captureGdriveRedirect(){
@@ -1458,7 +1463,21 @@ function gdriveConnectRedirect(){
   const h=new URLSearchParams(location.hash.slice(1));
   if(!h.has("access_token")&&!h.has("error"))return;
   const state=h.get("state")||"";
-  let saved="";try{saved=sessionStorage.getItem("vault-gdrive-state")||"";sessionStorage.removeItem("vault-gdrive-state")}catch(e){}
+  /* Login ti APK: halaman ieu dibuka di Chrome, token diteruskeun ka
+     aplikasi Vault via deep link supados sesi Google asup ka APK. */
+  if(state.indexOf("apk-")===0&&!window.VaultNative){
+    const deep="id.nansmuse.vault://auth"+location.hash;
+    const show=()=>{
+      const d=document.createElement("div");
+      d.setAttribute("style","position:fixed;inset:0;z-index:9999;background:#f4f1ff;color:#2b2140;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center;font-family:system-ui,sans-serif");
+      d.innerHTML='<div style="font-size:44px">🔐</div><h2 style="margin:0">Login Google beres</h2><p style="margin:0;max-width:320px">Balik deui ka aplikasi Vault kanggo neruskeun cadangan ka Drive.</p><a href="'+deep+'" style="background:#6d4fc2;color:#fff;text-decoration:none;font-weight:700;padding:14px 26px;border-radius:999px">Balik ka aplikasi Vault</a><p style="margin:0;font-size:13px;opacity:.7">Pami tombolna teu jalan, buka aplikasi Vault teras pencét Sambungkeun Google deui.</p>';
+      document.body.appendChild(d);
+    };
+    if(document.body)show();else document.addEventListener("DOMContentLoaded",show);
+    setTimeout(()=>{location.assign(deep)},600);
+    return;
+  }
+  let saved="";try{saved=localStorage.getItem("vault-gdrive-state")||"";localStorage.removeItem("vault-gdrive-state")}catch(e){}
   history.replaceState(null,"",location.pathname+location.search);
   if(h.has("error")){
     setTimeout(()=>gdriveMsg('<div class="err">Login Google gagal ('+esc(h.get("error"))+'). Pami errorna redirect_uri_mismatch, redirect URI '+esc(location.origin+location.pathname)+' kedah ditambahkeun heula di Google Cloud Console.</div>'),300);
