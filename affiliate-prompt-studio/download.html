@@ -74,7 +74,32 @@
   #status{transition:opacity .35s ease,transform .35s ease}
   .meta,.small{transition:opacity .6s ease}
   a{transition:color .25s ease} a:hover{color:#f0abfc}
-  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+  /* Phone screen: main view 4/5 of the loop, how-to view 1/5, then back */
+  .screen-wrap{position:relative;min-height:512px;overflow:hidden;border-radius:28px}
+  .screen{position:absolute;inset:0}
+  .screen-main{animation:screenMain 12s ease-in-out infinite}
+  .screen-how{opacity:0;pointer-events:none;animation:screenHow 12s ease-in-out infinite;background:linear-gradient(165deg,#082f49,#1e1b4b 70%,#500724);border:1px solid rgba(125,211,252,.45);border-radius:28px;padding:24px 18px}
+  @keyframes screenMain{0%,76%{opacity:1;transform:translateX(0) scale(1)}80%,96%{opacity:0;transform:translateX(-28px) scale(.98)}100%{opacity:1;transform:translateX(0) scale(1)}}
+  @keyframes screenHow{0%,76%{opacity:0;transform:translateX(28px) scale(.98)}80%,96%{opacity:1;transform:translateX(0) scale(1)}100%{opacity:0;transform:translateX(28px) scale(.98)}}
+  .how-title{font-size:25px;font-weight:900;line-height:1.2;margin-bottom:6px}
+  .how-title span{color:#38bdf8}
+  .how-sub{color:#bae6fd;font-size:14px;line-height:1.5;margin-bottom:18px}
+  .how-step{display:flex;align-items:center;gap:13px;background:rgba(2,6,23,.58);border:1.5px solid rgba(125,211,252,.28);border-radius:18px;padding:15px 14px;margin:12px 0;font-weight:850;line-height:1.35}
+  .how-step .hn{flex:0 0 auto;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#fbbf24;color:#0f172a;font-size:18px}
+  .how-step small{display:block;color:#bae6fd;font-weight:600;margin-top:2px}
+  .how-step.s1{animation:howStep1 12s ease-in-out infinite}
+  .how-step.s2{animation:howStep2 12s ease-in-out infinite}
+  .how-step.s3{animation:howStep3 12s ease-in-out infinite}
+  .how-step.s4{animation:howStep4 12s ease-in-out infinite}
+  @keyframes howStep1{0%,79%{transform:scale(1);border-color:rgba(125,211,252,.28)}80%,84%{transform:scale(1.035);border-color:#38bdf8;background:rgba(14,165,233,.28)}85%,100%{transform:scale(1);border-color:rgba(125,211,252,.28)}}
+  @keyframes howStep2{0%,84%{transform:scale(1);border-color:rgba(125,211,252,.28)}85%,89%{transform:scale(1.035);border-color:#a78bfa;background:rgba(124,58,237,.3)}90%,100%{transform:scale(1);border-color:rgba(125,211,252,.28)}}
+  @keyframes howStep3{0%,89%{transform:scale(1);border-color:rgba(125,211,252,.28)}90%,94%{transform:scale(1.035);border-color:#f472b6;background:rgba(236,72,153,.28)}95%,100%{transform:scale(1);border-color:rgba(125,211,252,.28)}}
+  @keyframes howStep4{0%,94%{transform:scale(1);border-color:rgba(125,211,252,.28)}95%,98%{transform:scale(1.035);border-color:#34d399;background:rgba(16,185,129,.3)}100%{transform:scale(1);border-color:rgba(125,211,252,.28)}}
+  .how-progress{height:7px;border-radius:999px;background:rgba(186,230,253,.22);overflow:hidden;margin-top:18px}
+  .how-progress i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#38bdf8,#a78bfa,#ec4899);transform-origin:left;animation:howProgress 12s linear infinite}
+  @keyframes howProgress{0%,80%{transform:scaleX(0)}96%,100%{transform:scaleX(1)}}
+  .phone:hover .screen-main,.phone:hover .screen-how,.phone:hover .how-step,.phone:hover .how-progress i{animation-play-state:paused}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}.screen-main{opacity:1}.screen-how{display:none}}
 </style>
 </head>
 <body>
@@ -89,13 +114,26 @@
       <div class="check"><div class="tick">✓</div>Hasil simpan ke galeri</div>
     </div>
     <div class="phone" aria-hidden="true">
-      <div class="app">🛍️ Affiliate Prompt <span>Studio</span></div>
-      <div class="field">Tempel link produk…</div>
-      <div class="prod"><div class="shirt">👕</div><div><b>Nama produk</b><br><small>terambil otomatis*</small><div class="dots"><i style="background:#0ea5e9"></i><i style="background:#ec4899"></i><i style="background:#10b981"></i></div><small>Pilih foto / model</small></div></div>
-      <div class="pbtn" style="background:#0284c7">BUAT PROMPT</div>
-      <div class="pbtn" style="background:#7c3aed">8 Prompt Video</div>
-      <div class="pbtn" style="background:#ec4899">Caption Siap</div>
-      <div class="pbtn" style="background:#0891b2">Tab GPT &amp; Flow</div>
+      <div class="screen-wrap">
+        <div class="screen screen-main">
+          <div class="app">🛍️ Affiliate Prompt <span>Studio</span></div>
+          <div class="field">Tempel link produk…</div>
+          <div class="prod"><div class="shirt">👕</div><div><b>Nama produk</b><br><small>terambil otomatis*</small><div class="dots"><i style="background:#0ea5e9"></i><i style="background:#ec4899"></i><i style="background:#10b981"></i></div><small>Pilih foto / model</small></div></div>
+          <div class="pbtn" style="background:#0284c7">BUAT PROMPT</div>
+          <div class="pbtn" style="background:#7c3aed">8 Prompt Video</div>
+          <div class="pbtn" style="background:#ec4899">Caption Siap</div>
+          <div class="pbtn" style="background:#0891b2">Tab GPT &amp; Flow</div>
+        </div>
+        <div class="screen screen-how">
+          <div class="how-title">Cara Pakai <span>Gampang</span></div>
+          <div class="how-sub">Dari link produk sampai video siap simpan.</div>
+          <div class="how-step s1"><span class="hn">1</span><div>Tempel link produk<small>Shopee, TikTok, atau marketplace lain</small></div></div>
+          <div class="how-step s2"><span class="hn">2</span><div>Pilih foto &amp; nama<small>Ambil yang paling cocok</small></div></div>
+          <div class="how-step s3"><span class="hn">3</span><div>Buat prompt GPT<small>Siapkan foto / start frame</small></div></div>
+          <div class="how-step s4"><span class="hn">4</span><div>Lanjut Flow video<small>Hasil simpan ke galeri</small></div></div>
+          <div class="how-progress"><i></i></div>
+        </div>
+      </div>
     </div>
   </section>
   <section class="steps">
