@@ -40,6 +40,41 @@
   .meta{margin-top:22px;background:rgba(14,165,233,.12);border:1px solid rgba(125,211,252,.25);border-radius:16px;padding:14px 16px;font-size:13px;line-height:1.8;word-break:break-all;color:#bae6fd}
   .small{font-size:13px;color:#93c5fd;margin-top:16px;line-height:1.7;text-align:center}
   a{color:#7dd3fc}
+
+  /* Motion & transitions */
+  html{scroll-behavior:smooth}
+  body{background-size:160% 160%;animation:bgShift 14s ease-in-out infinite alternate}
+  @keyframes bgShift{from{background-position:0% 0%}to{background-position:100% 100%}}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes popIn{from{opacity:0;transform:scale(.92) translateY(18px)}to{opacity:1;transform:scale(1) translateY(0)}}
+  @keyframes floaty{0%,100%{transform:rotate(2deg) translateY(0)}50%{transform:rotate(1deg) translateY(-14px)}}
+  @keyframes shine{from{transform:translateX(-130%) skewX(-18deg)}to{transform:translateX(230%) skewX(-18deg)}}
+  @keyframes pulseGlow{0%,100%{box-shadow:0 18px 45px rgba(236,72,153,.35)}50%{box-shadow:0 22px 65px rgba(14,165,233,.55)}}
+  @keyframes tickPop{0%{transform:scale(.6)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
+  .top{animation:fadeUp .7s ease both}
+  .hero h1{animation:fadeUp .8s .1s ease both}
+  .hero .sub{animation:fadeUp .8s .25s ease both}
+  .check{animation:fadeUp .7s ease both;transition:transform .35s ease,border-color .35s ease,background .35s ease}
+  .check:nth-of-type(1){animation-delay:.35s}.check:nth-of-type(2){animation-delay:.5s}.check:nth-of-type(3){animation-delay:.65s}
+  .check:hover{transform:translateX(8px) scale(1.015);border-color:rgba(56,189,248,.85);background:rgba(8,47,73,.72)}
+  .tick{animation:tickPop .6s ease both}
+  .phone{animation:popIn .9s .3s ease both,floaty 5s 1.3s ease-in-out infinite;transition:box-shadow .4s ease}
+  .phone:hover{box-shadow:0 38px 95px rgba(14,165,233,.38)}
+  .pbtn{transition:transform .3s ease,filter .3s ease}
+  .pbtn:hover{transform:translateY(-3px) scale(1.02);filter:brightness(1.12)}
+  .reveal{opacity:0;transform:translateY(34px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.8,.2,1)}
+  .reveal.in{opacity:1;transform:translateY(0)}
+  .step,.chip{transition:transform .35s ease,border-color .35s ease,background .35s ease,box-shadow .35s ease}
+  .step:hover{transform:translateY(-8px) rotate(-.5deg);border-color:rgba(251,191,36,.8);box-shadow:0 18px 38px rgba(0,0,0,.35)}
+  .chip:hover{transform:translateY(-4px) scale(1.04);background:rgba(14,165,233,.28);border-color:#38bdf8}
+  #dl{position:relative;overflow:hidden;transition:transform .3s ease,filter .3s ease;animation:pulseGlow 2.6s ease-in-out infinite}
+  #dl::after{content:"";position:absolute;top:0;bottom:0;width:38%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);animation:shine 2.8s ease-in-out infinite}
+  #dl:hover:not(:disabled){transform:translateY(-4px) scale(1.012);filter:brightness(1.1)}
+  #dl:active:not(:disabled){transform:scale(.985)}
+  #status{transition:opacity .35s ease,transform .35s ease}
+  .meta,.small{transition:opacity .6s ease}
+  a{transition:color .25s ease} a:hover{color:#f0abfc}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -129,6 +164,16 @@
         btn.disabled = false;
       });
   });
+})();
+</script>
+
+<script>
+(function(){
+  var els=document.querySelectorAll('.steps,.step,.chips,.chip,#dl,.meta,.small');
+  els.forEach(function(el,i){el.classList.add('reveal');el.style.transitionDelay=((i%6)*70)+'ms';});
+  if(!('IntersectionObserver' in window)){els.forEach(function(el){el.classList.add('in')});return;}
+  var io=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
+  els.forEach(function(el){io.observe(el)});
 })();
 </script>
 </body>
