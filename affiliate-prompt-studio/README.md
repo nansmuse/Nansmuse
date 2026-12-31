@@ -1,9 +1,9 @@
-# Affiliate Prompt Studio 4.3.7
+# Affiliate Prompt Studio 4.4.0
 
 Aplikasi bantu affiliate: tempel link produk, ambil foto & nama produk, buat prompt foto untuk GPT, lalu prompt video untuk Flow.
 
 - Versi web: buka `index.html` (GitHub Pages).
-- **Download APK Android 4.3.7:** buka halaman download https://nansmuse.github.io/Nansmuse/affiliate-prompt-studio/download.html lalu tekan tombol Download APK. File disusun ulang di browser dari `Affiliate-Prompt-Studio-4.3.7.apk.b64` dan diperiksa SHA-256-nya (`2fd08a5459b86fad83a415ed0d04d01ec5c87d03d32858cc8569703f7f3e5cc1`) sebelum diunduh.
+- **Download APK Android 4.4.0:** buka halaman download https://nansmuse.github.io/Nansmuse/affiliate-prompt-studio/download.html lalu tekan tombol Download APK. File disusun ulang di browser dari `Affiliate-Prompt-Studio-4.4.0.apk.b64` dan diperiksa SHA-256-nya (`543b2cc5c84a00bb19cbc2def25292485c336c4dea6daf14d2e61021a3a7eb8e`) sebelum diunduh.
 - Kode Android ada di folder `android/` (tanpa keystore).
 - Developer: Nansmuse — nansolix@gmail.com
 

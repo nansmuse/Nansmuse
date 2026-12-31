@@ -142,7 +142,7 @@ body[data-theme="hitam"] .picker-btn{background:linear-gradient(145deg,#111827,#
 .app-dialog-actions button:focus-visible{outline:3px solid #7dd3fc;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
-/* Update besar 4.3.7: audit ahli */
+/* Update besar 4.4.0: audit ahli */
 body.dark{--bg:#020617;--card:#0f172ae8;--ink:#f8fafc;--soft:#1e293b;--softink:#e0f2fe;--line:#334155;background:radial-gradient(circle at 15% 0%,#0ea5e955,transparent 36%),linear-gradient(180deg,#020617,#0f172a)}
 body.dark .card,body.dark .prompt,body.dark .check,body.dark .resultbox{background:var(--card);color:var(--ink)}
 body.dark input,body.dark textarea,body.dark select{background:#0f172a;color:#f8fafc;border-color:#334155}
@@ -167,7 +167,7 @@ body.data-saver .gallery{grid-template-columns:repeat(4,1fr)}body.data-saver .ph
 .theme-btn.on:after{content:"✓";position:absolute;top:3px;right:calc(50% - 24px);width:16px;height:16px;border-radius:50%;background:var(--accent);color:#fff;font-size:10px;font-weight:950;display:grid;place-items:center}
 body.dark .theme-btn .tname{color:#e2e8f0}
 
-/* Audit ahli 4.3.7: tema menyeluruh, kontras, sentuh */
+/* Audit ahli 4.4.0: tema menyeluruh, kontras, sentuh */
 :root{--accent:#0369a1;--accent2:#0284c7;--surface:#ffffff;--muted:#475569}
 body[data-theme="hijau"]{--accent:#047857;--accent2:#059669}
 body[data-theme="pink"]{--accent:#be185d;--accent2:#db2777}
@@ -280,7 +280,7 @@ header{animation:none}.card{backdrop-filter:none}
 <div class="card"><h2>💾 Cadangan Data</h2><p class="small">Cadangkan favorit, riwayat, jadwal, template, komisi, dan pengaturan ke satu file JSON.</p>
 <div class="row"><button class="soft" onclick="exportBackup()">⬇️ Buat Cadangan</button><button class="soft" onclick="document.getElementById('backupFile').click()">⬆️ Pulihkan Cadangan</button></div>
 <input id="backupFile" type="file" accept="application/json,.json" style="display:none" onchange="importBackup(event)"></div>
-<div class="card"><h2>🔄 Update Langsung di Aplikasi</h2><p class="small">Versi sekarang <b id="appVersionText">4.3.7</b>. Isi alamat file update JSON dari developer, lalu cek. Bila ada versi baru, APK diunduh langsung di aplikasi untuk dipasang. Versi web ini tersedia online di GitHub Pages.</p>
+<div class="card"><h2>🔄 Update Langsung di Aplikasi</h2><p class="small">Versi sekarang <b id="appVersionText">4.4.0</b>. Isi alamat file update JSON dari developer, lalu cek. Bila ada versi baru, APK diunduh langsung di aplikasi untuk dipasang. Pembaruan juga tersedia di GitHub.</p>
 <label>Alamat update (JSON)</label><input id="updateUrl" inputmode="url" placeholder="https://.../update.json" oninput="debounceSavePrefs()">
 <button class="primary" id="updateBtn" onclick="checkForUpdate()">Cek Update Sekarang</button><div class="status" id="updateStatus">Belum dicek.</div></div>
 <div class="card"><h2>📖 Panduan</h2><ol class="guide">
@@ -288,7 +288,7 @@ header{animation:none}.card{backdrop-filter:none}
 <div class="card"><h2>Data Lokal</h2><p class="small">Favorit, riwayat, jadwal, dan produk terakhir tersimpan lokal di handphone.</p>
 <div class="row"><button class="soft" onclick="clearHist()">Hapus Riwayat</button><button class="soft" onclick="clearFavs()">Hapus Favorit</button></div>
 <div class="row" style="margin-top:10px"><button class="soft" onclick="clearSchedule()">Hapus Jadwal</button><button class="soft" onclick="resetLocalData()">Reset Data</button></div></div>
-<div class="card about"><div class="about-logo">▶</div><h2>Affiliate Prompt Studio</h2><div>Versi 4.3.7</div><p>Tempel link → foto/nama → download referensi → GPT buat foto → Flow buat video.</p><div class="small" style="color:#bae6fd">Developer</div><div class="dev">Nansmuse</div><button type="button" class="mail" onclick="openDeveloperEmail()">✉️ nansolix@gmail.com</button><p class="small" style="color:#bae6fd">Versi 4.3.7 — tersedia online di GitHub Pages.</p></div></section>
+<div class="card about"><div class="about-logo">▶</div><h2>Affiliate Prompt Studio</h2><div>Versi 4.4.0</div><p>Tempel link → foto/nama → download referensi → GPT buat foto → Flow buat video.</p><div class="small" style="color:#bae6fd">Developer</div><div class="dev">Nansmuse</div><button type="button" class="mail" onclick="openDeveloperEmail()">✉️ nansolix@gmail.com</button><p class="small" style="color:#bae6fd">Target Android terbaru untuk perlindungan privasi.</p></div></section>
 <section id="schedule"><div class="card"><h2>Jadwal Konten</h2><p class="small">Jadwal tersimpan lokal di aplikasi. Ini daftar pengingat, bukan posting otomatis.</p><label>Waktu posting</label><input id="schedTime" type="datetime-local"><label>Catatan</label><input id="schedNote" placeholder="Contoh: posting video review"><button class="primary" onclick="addSchedule()">Tambah Jadwal Produk Ini</button><div id="schedList"></div></div>
 <div class="card"><h2>🔔 Pengingat Jadwal</h2><p class="small">Pengingat muncul sebagai notifikasi handphone pada waktu jadwal. Izinkan notifikasi bila diminta.</p>
 <div class="switchrow"><span><b>Notifikasi jadwal</b><br><span class="small">Aktif untuk jadwal baru</span></span><input id="reminderOn" type="checkbox" checked onchange="saveAppPrefs()"></div>
@@ -644,8 +644,8 @@ try{const last=JSON.parse(localStorage.getItem('aps_last')||'null');if(last){$('
 const DEFAULT_PHOTO_STYLE='model wanita dewasa umum memegang produk';function resetPhotoStyleDefault(){const sel=$('photoStyle');if(sel)sel.value=DEFAULT_PHOTO_STYLE;refreshPickers();syncPhotoPrompt()}window.addEventListener('pageshow',resetPhotoStyleDefault);initLabels();const _sp=$('splash');if(_sp){_sp.addEventListener('click',()=>_sp.remove());setTimeout(()=>_sp.remove(),1500)}initPickers();resetPhotoStyleDefault();initAppDialog();loadFlow();syncProduct();syncFavBtn();renderFavs();renderSchedule();renderGallery();loadSettings();refreshPickers();
 </script>
 <script>
-/* ===== Update besar 4.3.7 ===== */
-const APP_VERSION='4.3.7';
+/* ===== Update besar 4.4.0 ===== */
+const APP_VERSION='4.4.0';
 function openDeveloperEmail(){const email='nansolix@gmail.com';
  if(window.AndroidBridge&&AndroidBridge.openEmail){AndroidBridge.openEmail(email);return}
  copyText(email);toast('Email tersalin: '+email)}
@@ -848,7 +848,7 @@ const SU_DICT={
 "Pilihan foto dibatasi & pratinjau lebih ringan":"Pilihan foto diwatesan & pratinjau langkung hampang",
 "Cadangan Data":"Cadangan Data","Cadangkan favorit, riwayat, jadwal, template, komisi, dan pengaturan ke satu file JSON.":"Cadangkeun favorit, riwayat, jadwal, template, komisi, sareng pengaturan kana hiji file JSON.",
 "Buat Cadangan":"Damel Cadangan","Pulihkan Cadangan":"Mulihkeun Cadangan","Update Langsung di Aplikasi":"Update Langsung dina Aplikasi",
-"Versi sekarang":"Versi ayeuna",". Isi alamat file update JSON dari developer, lalu cek. Bila ada versi baru, APK diunduh langsung di aplikasi untuk dipasang. Versi web ini tersedia online di GitHub Pages.":". Eusi alamat file update JSON ti developer, teras cek. Pami aya versi anyar, APK diunduh langsung dina aplikasi kanggo dipasang. GitHub/halaman unduh acan dianggo sateuacan Aa tes.",
+"Versi sekarang":"Versi ayeuna",". Isi alamat file update JSON dari developer, lalu cek. Bila ada versi baru, APK diunduh langsung di aplikasi untuk dipasang. Pembaruan juga tersedia di GitHub.":". Eusi alamat file update JSON ti developer, teras cek. Pami aya versi anyar, APK diunduh langsung dina aplikasi kanggo dipasang. GitHub/halaman unduh acan dianggo sateuacan Aa tes.",
 "Alamat update (JSON)":"Alamat update (JSON)","Cek Update Sekarang":"Cek Update Ayeuna","Belum dicek.":"Acan dicek.",
 "Panduan":"Pituduh","Tempel link produk di Beranda, tunggu foto dan nama masuk.":"Tempel link produk di Beranda, antosan foto sareng nami lebet.",
 "Pilih foto/model terbaik, atur status dan kelompok.":"Pilih foto/model pangsaena, atur status sareng kelompok.",
@@ -858,8 +858,8 @@ const SU_DICT={
 "Catat jadwal, komisi, dan tandai produk sudah diposting.":"Catet jadwal, komisi, sareng tandaan produk tos diposting.",
 "Data Lokal":"Data Lokal","Favorit, riwayat, jadwal, dan produk terakhir tersimpan lokal di handphone.":"Favorit, riwayat, jadwal, sareng produk terakhir kasimpen lokal dina handphone.",
 "Hapus Riwayat":"Hapus Riwayat","Hapus Favorit":"Hapus Favorit","Hapus Jadwal":"Hapus Jadwal","Reset Data":"Reset Data",
-"Versi 4.3.7":"Versi 4.3.7","Tempel link → foto/nama → download referensi → GPT buat foto → Flow buat video.":"Tempel link → foto/nami → unduh referensi → GPT damel foto → Flow damel video.",
-"Versi 4.3.7 — tersedia online di GitHub Pages.":"Acan final sateuacan Aa tes di Redmi. Acan diupload ka GitHub.",
+"Versi 4.4.0":"Versi 4.4.0","Tempel link → foto/nama → download referensi → GPT buat foto → Flow buat video.":"Tempel link → foto/nami → unduh referensi → GPT damel foto → Flow damel video.",
+"Target Android terbaru untuk perlindungan privasi.":"Acan final sateuacan Aa tes di Redmi. Acan diupload ka GitHub.",
 "Jadwal Konten":"Jadwal Konten","Jadwal tersimpan lokal di aplikasi. Ini daftar pengingat, bukan posting otomatis.":"Jadwal kasimpen lokal dina aplikasi. Ieu daptar pangeling, sanes posting otomatis.",
 "Waktu posting":"Waktos posting","Catatan":"Catetan","Tambah Jadwal Produk Ini":"Tambih Jadwal Produk Ieu",
 "Pengingat Jadwal":"Pangeling Jadwal","Pengingat muncul sebagai notifikasi handphone pada waktu jadwal. Izinkan notifikasi bila diminta.":"Pangeling muncul janten notifikasi handphone dina waktos jadwal. Izinkeun notifikasi pami dipenta.",
@@ -992,7 +992,7 @@ resetLocalData=async function(){await _resetLocalData();
  try{const db=await idb();await new Promise(res=>{const tx=db.transaction('media','readwrite');tx.objectStore('media').clear();tx.oncomplete=res;tx.onerror=res})}catch(e){}
  if(window.AndroidBridge&&AndroidBridge.cancelAllReminders)AndroidBridge.cancelAllReminders();
  renderStats();renderTemplates();renderCommission()};
-/* Inisialisasi update 4.3.7 */
+/* Inisialisasi update 4.4.0 */
 loadCurrentMeta();checkDuplicate();if(getJSON('aps_prefs',{}).reminder!==false&&window.AndroidBridge&&AndroidBridge.scheduleReminder)getSched().forEach(x=>{const t=new Date(x.time).getTime();if(t>Date.now())AndroidBridge.scheduleReminder(String(t),x.title||'Konten affiliate',x.note||'Waktunya posting.')});renderStats();renderCommission();renderTemplates();renderFavs();renderHist();renderSchedule();applyPrefs();restoreSavedVideo();
 $('title').addEventListener('input',()=>{loadCurrentMeta();checkDuplicate()});
 $('link').addEventListener('input',()=>setTimeout(checkDuplicate,900));

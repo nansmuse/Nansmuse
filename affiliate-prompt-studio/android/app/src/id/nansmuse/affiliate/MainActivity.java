@@ -26,6 +26,7 @@ import android.webkit.WebResourceRequest;
 import android.webkit.WebViewClient;
 import android.view.Gravity;
 import android.view.View;
+import android.view.WindowInsets;
 import android.widget.Button;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
@@ -1537,6 +1538,11 @@ flowWeb.addJavascriptInterface(new ExecBridge(flowWeb), "AndroidExecDownload");
             LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f));
         root.addView(execBox, new FrameLayout.LayoutParams(
             FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
+        root.setOnApplyWindowInsetsListener((v, insets) -> {
+            android.graphics.Insets bars = insets.getInsets(WindowInsets.Type.systemBars());
+            v.setPadding(bars.left, bars.top, bars.right, bars.bottom);
+            return WindowInsets.CONSUMED;
+        });
         setContentView(root);
         if (savedInstanceState != null) web.restoreState(savedInstanceState);
         else web.loadUrl("file:///android_asset/index.html");
