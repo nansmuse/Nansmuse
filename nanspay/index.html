@@ -36,6 +36,27 @@
 .toast{position:fixed;left:50%;bottom:104px;transform:translateX(-50%) translateY(20px);background:#062b66;color:#fff;padding:12px 17px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:92%;text-align:center}
 .toast.show{opacity:1;transform:translateX(-50%)}.qr{font-size:92px;text-align:center;line-height:1.1}.tx{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #eef3f8}
 .plus{color:#079a4d;font-weight:900}.minus{color:#d64545;font-weight:900}
+
+button{transition:transform .18s ease,box-shadow .18s ease,background .18s ease,color .18s ease}
+button:active{transform:scale(.96)}
+.page.active{animation:pageIn .38s cubic-bezier(.22,1,.36,1)}
+@keyframes pageIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.hero{animation:heroIn .55s ease both}.card{animation:rise .55s .08s ease both}
+.list,.banner,.search,.deals,.box{animation:rise .55s ease both}
+.list{animation-delay:.14s}.banner{animation-delay:.2s}.search{animation-delay:.26s}.deals{animation-delay:.32s}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes heroIn{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+.act i,.svc i{transition:transform .22s ease}.act:hover i,.svc:hover i{transform:translateY(-4px) scale(1.07)}
+.nav button b,.pay{transition:transform .25s cubic-bezier(.34,1.56,.64,1)}
+.nav button.active b{transform:translateY(-3px) scale(1.12)}
+.nav button.active .pay{transform:scale(1.1) rotate(-4deg)}
+.sheet{animation:sheetUp .34s cubic-bezier(.22,1,.36,1)}
+@keyframes sheetUp{from{transform:translateY(70px);opacity:.4}to{transform:none;opacity:1}}
+.sheetwrap{transition:opacity .25s ease}.chip:hover,.btn:hover,.primary:hover,.ghost:hover{transform:translateY(-2px);box-shadow:0 8px 18px #0069c72b}
+.saldo{transition:transform .25s ease}.saldo.pulse{animation:pulse .45s ease}
+@keyframes pulse{35%{transform:scale(1.12)}}
+.qr{animation:floaty 2.4s ease-in-out infinite}@keyframes floaty{50%{transform:translateY(-7px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <main class="phone">
 <div class="demo">Mode demo lokal — saldo & transaksi hanya simulasi di HP ini, bukan uang asli.</div>
@@ -131,7 +152,7 @@ function render(){
 }
 function addTx(label,amount){
  if(amount<0&&state.saldo+amount<0){toast('Saldo demo tidak cukup. Top Up dulu ya.');return false}
- state.saldo+=amount;state.tx.push({label,amount,time:new Date().toLocaleString('id-ID')});save();render();return true;
+ state.saldo+=amount;document.querySelectorAll('.saldo,#saldo2').forEach(el=>{el.classList.remove('pulse');void el.offsetWidth;el.classList.add('pulse')});state.tx.push({label,amount,time:new Date().toLocaleString('id-ID')});save();render();return true;
 }
 const services=[
  ['📱','Pulsa & Data'],['💵','Tarik Saldo'],['🪙','Emas'],['🛡','Siaga'],
