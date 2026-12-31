@@ -1,0 +1,1002 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Affiliate Prompt Studio</title><meta name="theme-color" content="#0f172a"><style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Roboto,sans-serif;background:#f1f5f9;color:#0f172a;padding-bottom:76px}
+header{background:linear-gradient(135deg,#0f172a,#7c3aed);color:#fff;padding:18px 16px 22px}header h1{margin:0;font-size:22px}header p{margin:4px 0 0;opacity:.85;font-size:13px}
+main{padding:14px;max-width:720px;margin:auto}.card{background:#fff;border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 2px 10px #0001}
+label{font-weight:700;font-size:13px;display:block;margin:12px 0 6px}input,textarea,select{width:100%;padding:13px;border:1.5px solid #cbd5e1;border-radius:12px;font-size:16px;background:#fff}
+button{border:0;border-radius:12px;padding:14px 16px;font-weight:800;font-size:15px;cursor:pointer}.primary{background:#7c3aed;color:#fff;width:100%;margin-top:14px}.soft{background:#ede9fe;color:#5b21b6}.row{display:flex;gap:10px}.row>*{flex:1}
+.photobox{border:2px dashed #c4b5fd;border-radius:14px;background:#faf5ff;min-height:180px;display:flex;align-items:center;justify-content:center;text-align:center;color:#6d28d9;padding:12px;overflow:hidden}
+.photobox img{width:100%;max-height:340px;object-fit:contain;border-radius:10px;display:none}
+.status{font-size:13px;padding:10px;border-radius:10px;background:#f8fafc;margin-top:10px;white-space:pre-wrap}
+.loader{display:none;margin-top:12px;border:1.5px solid #ddd6fe;background:#faf5ff;border-radius:14px;padding:14px}
+.loader.on{display:block}.loadhead{display:flex;align-items:center;gap:12px}.spinner{width:34px;height:34px;flex:0 0 34px;border-radius:50%;border:4px solid #ddd6fe;border-top-color:#7c3aed;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}.loadtitle{font-weight:900;font-size:15px}.loaddetail{font-size:12.5px;color:#475569;margin-top:2px;word-break:break-word}
+.bar{height:10px;background:#e9d5ff;border-radius:999px;overflow:hidden;margin:12px 0}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7c3aed,#db2777);border-radius:999px;transition:width .45s ease}
+.stages{list-style:none;margin:0;padding:0;display:grid;gap:7px}.stages li{display:flex;gap:9px;align-items:flex-start;font-size:13px;color:#94a3b8}
+.stages .dot{width:21px;height:21px;flex:0 0 21px;border-radius:50%;border:2px solid #cbd5e1;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;background:#fff}
+.stages li.active{color:#5b21b6;font-weight:800}.stages li.active .dot{border-color:#7c3aed;color:#7c3aed;animation:pulse 1s ease-in-out infinite}
+.stages li.done{color:#166534}.stages li.done .dot{background:#22c55e;border-color:#22c55e;color:#fff}
+@keyframes pulse{50%{transform:scale(1.18);box-shadow:0 0 0 5px #ddd6fe}}
+button:disabled{opacity:.55}
+.prompt{border:1.5px solid #e2e8f0;border-radius:14px;padding:14px;margin-bottom:12px}.prompt h3{margin:0 0 8px;font-size:16px}.prompt p{white-space:pre-wrap;font-size:14px;line-height:1.55;margin:0 0 12px}
+nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #e2e8f0;display:grid;grid-template-columns:repeat(7,1fr);padding:6px env(safe-area-inset-bottom)}
+nav button{background:none;font-size:10px;padding:9px 2px;color:#64748b;border-radius:12px}nav button.on{background:#ede9fe;color:#5b21b6}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}.thumb{position:relative;padding:0;border:3px solid transparent;border-radius:12px;overflow:hidden;background:#f1f5f9;aspect-ratio:3/4}.thumb img{width:100%;height:100%;object-fit:cover;display:block}.thumb.on{border-color:#7c3aed;box-shadow:0 0 0 2px #ddd6fe}.thumb span{position:absolute;left:5px;top:5px;background:#0f172acc;color:#fff;border-radius:999px;padding:2px 7px;font-size:11px}.thumb.on span{background:#7c3aed}
+section{display:none}section.on{display:block}.hist{border-bottom:1px solid #e2e8f0;padding:12px 0}.hist b{display:block}.small{font-size:12px;color:#64748b}.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:92px;background:#0f172a;color:#fff;padding:11px 18px;border-radius:999px;display:none;z-index:9}
+
+/* UI animasi + navigasi 3.5.0; alur GPT→Flow 3.9.0 */
+header{background-size:180% 180%;animation:headerFlow 9s ease-in-out infinite}
+@keyframes headerFlow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.card{animation:cardIn .38s ease both}.card:nth-child(2){animation-delay:.05s}.card:nth-child(3){animation-delay:.1s}
+@keyframes cardIn{from{opacity:0;transform:translateY(10px) scale(.995)}to{opacity:1;transform:none}}
+section.on{animation:sectionIn .32s cubic-bezier(.2,.8,.2,1) both}
+@keyframes sectionIn{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+button{transition:transform .16s ease,box-shadow .16s ease,background .16s ease,opacity .16s ease}
+button:active{transform:scale(.965)}
+.primary{box-shadow:0 8px 20px #7c3aed33}.primary:active{box-shadow:0 3px 10px #7c3aed33}
+input,textarea,select{transition:border-color .18s ease,box-shadow .18s ease}
+input:focus,textarea:focus,select:focus{outline:none;border-color:#7c3aed;box-shadow:0 0 0 4px #ede9fe}
+nav{box-shadow:0 -8px 24px #0f172a14;backdrop-filter:blur(14px);background:#ffffffeb}
+nav button{transition:all .22s cubic-bezier(.2,.8,.2,1);position:relative}
+nav button.on{transform:translateY(-3px);box-shadow:0 7px 16px #7c3aed26;font-weight:900}
+nav button.on:after{content:"";position:absolute;left:28%;right:28%;bottom:3px;height:3px;border-radius:99px;background:#7c3aed;animation:navDot .25s ease both}
+@keyframes navDot{from{transform:scaleX(.2);opacity:0}to{transform:scaleX(1);opacity:1}}
+.thumb{transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}.thumb:active{transform:scale(.94)}.thumb.on{transform:translateY(-2px)}
+.prompt{animation:cardIn .35s ease both}
+.toast{animation:toastIn .25s ease both}@keyframes toastIn{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
+.photobox img{animation:photoIn .35s ease both}@keyframes photoIn{from{opacity:0;transform:scale(.98)}to{opacity:1;transform:none}}
+.step{border:2px solid #ddd6fe;border-radius:16px;padding:14px;margin:14px 0;background:#faf5ff}.step h3{margin:0 0 8px}.stepnum{display:inline-flex;width:28px;height:28px;border-radius:50%;background:#7c3aed;color:#fff;align-items:center;justify-content:center;margin-right:8px}.download{background:#16a34a;color:#fff;width:100%;margin-top:10px}
+
+/* Navigasi premium 3.9.0 */
+body{padding-bottom:104px}
+nav{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));border:1px solid #ffffffcc;border-radius:24px;padding:7px 5px;background:linear-gradient(180deg,#fffffff2,#f5f3ffeb);box-shadow:0 16px 38px #312e8129,0 3px 10px #0f172a14;backdrop-filter:blur(18px) saturate(1.25)}
+nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:58px;padding:6px 1px 5px;color:#7c8499;font-size:9.5px;font-weight:750;letter-spacing:.1px;border-radius:18px;overflow:hidden}
+nav button .ico{width:34px;height:30px;border-radius:12px;display:flex;align-items:center;justify-content:center;transition:all .24s cubic-bezier(.2,.9,.25,1.25)}
+nav button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:transform .24s ease}
+nav button.on{color:#fff;background:linear-gradient(145deg,#7c3aed,#db2777);transform:translateY(-4px);box-shadow:0 10px 22px #7c3aed45}
+nav button.on .ico{background:#ffffff26;box-shadow:inset 0 1px 0 #ffffff55}
+nav button.on svg{transform:scale(1.08)}
+nav button.on:after{display:none}
+nav button:active{transform:translateY(-1px) scale(.94)}
+nav button .lbl{line-height:1;white-space:nowrap}
+.flowbar{height:12px;background:#e9d5ff;border-radius:999px;overflow:hidden;margin:10px 0}.flowbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7c3aed,#16a34a);transition:width .4s}
+.checklist{display:grid;gap:8px;margin:12px 0}.check{display:flex;gap:10px;align-items:center;background:#fff;border:1.5px solid #e2e8f0;border-radius:12px;padding:10px 12px;font-size:14px}
+.check .dot{width:24px;height:24px;flex:0 0 24px;border-radius:50%;border:2px solid #cbd5e1;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:12px;color:#64748b}
+.check.done{border-color:#86efac;background:#f0fdf4;color:#166534}.check.done .dot{background:#22c55e;border-color:#22c55e;color:#fff}
+.check.now{border-color:#c4b5fd;background:#faf5ff;color:#5b21b6;font-weight:800}.check.now .dot{border-color:#7c3aed;color:#7c3aed;animation:pulse 1s infinite}
+.check small{display:block;color:#64748b;font-weight:400}.resultbox{border:1.5px dashed #c4b5fd;border-radius:14px;padding:12px;margin-top:10px;background:#fff}
+.resultbox img,.resultbox video{width:100%;max-height:320px;object-fit:contain;border-radius:10px;display:none;background:#0f172a}
+
+/* Tema + splash + tentang 3.9.0 */
+:root{--accent:#0284c7;--accent2:#38bdf8;--ink:#082f49;--bg:#e0f2fe;--card:#ffffffd9;--soft:#e0f2fe;--softink:#075985;--line:#bae6fd}
+body[data-theme="hitam"]{--accent:#111827;--accent2:#374151;--ink:#f8fafc;--bg:#030712;--card:#111827e8;--soft:#1f2937;--softink:#e5e7eb;--line:#374151}
+body[data-theme="ungu"]{--accent:#7c3aed;--accent2:#db2777;--ink:#2e1065;--bg:#f5f3ff;--card:#ffffffdd;--soft:#ede9fe;--softink:#5b21b6;--line:#ddd6fe}
+body[data-theme="hijau"]{--accent:#059669;--accent2:#34d399;--ink:#064e3b;--bg:#ecfdf5;--card:#ffffffdd;--soft:#d1fae5;--softink:#065f46;--line:#a7f3d0}
+body[data-theme="pink"]{--accent:#db2777;--accent2:#f472b6;--ink:#500724;--bg:#fdf2f8;--card:#ffffffdd;--soft:#fce7f3;--softink:#9d174d;--line:#fbcfe8}
+body{background:radial-gradient(circle at 15% 0%,var(--accent2)55,transparent 34%),linear-gradient(180deg,var(--bg),#fff);color:var(--ink);transition:background .35s,color .35s}
+body[data-theme="hitam"]{background:radial-gradient(circle at 15% 0%,#1d4ed866,transparent 36%),linear-gradient(180deg,#030712,#111827)}
+header{background:linear-gradient(135deg,#020617cc,var(--accent),var(--accent2));backdrop-filter:blur(16px)}
+.card{background:var(--card);backdrop-filter:blur(16px);border:1px solid #ffffff99}
+.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 10px 24px #0284c744}
+.soft{background:var(--soft);color:var(--softink)}
+input,textarea,select{border-color:var(--line);background:#ffffffee;color:#0f172a}
+body[data-theme="hitam"] input,body[data-theme="hitam"] textarea,body[data-theme="hitam"] select{background:#0f172a;color:#f8fafc}
+input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 4px var(--soft)}
+.photobox{border-color:var(--accent2);background:var(--soft);color:var(--softink)}
+.thumb.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--soft)}.thumb.on span{background:var(--accent)}
+nav button.on{background:linear-gradient(145deg,var(--accent),var(--accent2));box-shadow:0 10px 22px #0284c755}
+.step{border-color:var(--line);background:var(--soft)}.stepnum{background:var(--accent)}
+.spinner{border-color:var(--soft);border-top-color:var(--accent)}.bar i{background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.theme-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:8px}
+.theme-btn{display:flex;align-items:center;gap:10px;text-align:left;background:#fff;color:#0f172a;border:2px solid transparent;box-shadow:0 4px 14px #0f172a14}
+.theme-btn.on{border-color:var(--accent);transform:translateY(-2px)}
+.swatch{width:34px;height:34px;flex:0 0 34px;border-radius:50%;box-shadow:inset 0 1px 0 #fff9,0 4px 10px #0003}
+.about{position:relative;overflow:hidden;text-align:center;padding:28px 18px;background:linear-gradient(145deg,#020617,#082f49 48%,#0ea5e9);color:#fff}
+.about:before{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:#38bdf855;filter:blur(8px);right:-80px;top:-100px}
+.about>*{position:relative}.about-logo{width:76px;height:76px;margin:auto;border-radius:24px;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:950;background:linear-gradient(145deg,#e0f2fe99,#0284c7);box-shadow:0 18px 36px #0008,inset 0 1px 0 #fff}
+.about h2{margin:14px 0 2px;font-size:24px}.about .dev{font-size:18px;font-weight:900;letter-spacing:.4px}.about .mail{display:inline-block;margin-top:12px;padding:10px 14px;border-radius:999px;background:#ffffff22;border:1px solid #ffffff55;color:#fff;text-decoration:none;font-weight:800;backdrop-filter:blur(10px)}
+.about p{color:#e0f2fe;line-height:1.6}
+#splash{position:fixed;inset:0;z-index:99;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 35%,#38bdf8,#082f49 55%,#020617);color:#fff;text-align:center;animation:splashOut .55s ease 1.75s both}
+.splash-inner{animation:splashIn .8s cubic-bezier(.2,.9,.25,1.2) both;padding:24px}
+.splash-logo{width:104px;height:104px;margin:auto;border-radius:32px;display:flex;align-items:center;justify-content:center;font-size:48px;font-weight:950;background:linear-gradient(145deg,#ffffffcc,#0ea5e9);box-shadow:0 24px 54px #0009;animation:splashFloat 1.4s ease-in-out infinite}
+#splash h1{margin:20px 0 4px;font-size:30px}#splash p{margin:0;color:#bae6fd}
+.splash-bar{width:180px;height:6px;margin:22px auto 0;border-radius:99px;background:#ffffff33;overflow:hidden}.splash-bar i{display:block;height:100%;background:#fff;border-radius:99px;animation:splashLoad 1.55s ease both}
+@keyframes splashIn{from{opacity:0;transform:translateY(24px) scale(.94)}to{opacity:1;transform:none}}
+@keyframes splashFloat{50%{transform:translateY(-8px) rotate(-2deg)}}
+@keyframes splashLoad{from{width:0}to{width:100%}}
+@keyframes splashOut{to{opacity:0;visibility:hidden;transform:scale(1.04)}}
+
+/* Bottom-sheet picker 3.9.0: mengganti dropdown native Android */
+select.native-picker{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important}
+.picker-btn{width:100%;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 15px;border:1.5px solid var(--line);border-radius:15px;background:linear-gradient(145deg,#ffffffef,var(--soft));color:var(--ink);font-size:16px;font-weight:750;text-align:left;box-shadow:0 7px 20px #082f4914;transition:transform .16s,border-color .16s,box-shadow .16s}
+.picker-btn:active{transform:scale(.985)}.picker-btn:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
+.picker-btn .picker-value{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.picker-btn .picker-chev{width:30px;height:30px;flex:0 0 30px;display:grid;place-items:center;border-radius:50%;color:#fff;background:linear-gradient(145deg,#020617,var(--accent) 58%,var(--accent2));box-shadow:0 7px 16px #0284c744;font-size:17px;line-height:1}
+body[data-theme="hitam"] .picker-btn{background:linear-gradient(145deg,#111827,#082f49);color:#f8fafc}
+.picker-overlay{position:fixed;inset:0;z-index:80;display:flex;align-items:flex-end;justify-content:center;background:#02061799;backdrop-filter:blur(5px);opacity:0;visibility:hidden;transition:opacity .22s,visibility .22s}
+.picker-overlay.on{opacity:1;visibility:visible}
+.picker-sheet{width:min(720px,100%);max-height:min(78vh,640px);overflow:auto;padding:10px 16px calc(18px + env(safe-area-inset-bottom));border-radius:28px 28px 0 0;border:1px solid #7dd3fc66;border-bottom:0;background:radial-gradient(circle at 88% 0%,#38bdf866,transparent 34%),linear-gradient(160deg,#082f49f2,#020617fa 58%,#0c4a6ef2);color:#f8fafc;box-shadow:0 -22px 60px #02061788;transform:translateY(105%);transition:transform .28s cubic-bezier(.2,.9,.25,1)}
+.picker-overlay.on .picker-sheet{transform:none}
+.picker-grip{width:48px;height:5px;margin:2px auto 14px;border-radius:99px;background:#bae6fd99}
+.picker-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:14px}
+.picker-head h2{margin:0;font-size:20px;letter-spacing:.1px}.picker-head p{margin:3px 0 0;color:#bae6fd;font-size:13px}
+.picker-close{width:40px;height:40px;flex:0 0 40px;border-radius:50%;padding:0;background:#ffffff1f;color:#fff;border:1px solid #ffffff33;font-size:22px}
+.picker-options{display:grid;gap:10px}
+.picker-option{width:100%;min-height:58px;display:flex;align-items:center;gap:13px;padding:14px 15px;border-radius:17px;border:1px solid #7dd3fc38;background:#ffffff12;color:#f8fafc;text-align:left;font-size:16px;font-weight:750;backdrop-filter:blur(12px);transition:transform .15s,background .15s,border-color .15s}
+.picker-option:active{transform:scale(.985)}
+.picker-option .radio{width:25px;height:25px;flex:0 0 25px;border-radius:50%;border:2px solid #7dd3fc;display:grid;place-items:center;color:#082f49;font-size:14px;font-weight:950}
+.picker-option.on{border-color:#7dd3fc;background:linear-gradient(135deg,#e0f2fe,#38bdf8 62%,#0284c7);color:#082f49;box-shadow:0 12px 28px #0284c755}
+.picker-option.on .radio{background:#020617;border-color:#020617;color:#7dd3fc}
+.picker-empty{padding:18px;border:1px dashed #7dd3fc66;border-radius:16px;color:#bae6fd;text-align:center}
+/* Dialog aplikasi 3.10.0: mengganti alert/confirm native Android */
+.app-dialog-overlay{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:22px;background:#020617a8;backdrop-filter:blur(7px);opacity:0;visibility:hidden;transition:opacity .22s,visibility .22s}
+.app-dialog-overlay.on{opacity:1;visibility:visible}
+.app-dialog{width:min(430px,100%);padding:24px;border-radius:28px;border:1px solid #7dd3fc66;background:radial-gradient(circle at 88% 0%,#38bdf866,transparent 36%),linear-gradient(155deg,#082f49f5,#020617fa 60%,#0c4a6ef2);color:#f8fafc;box-shadow:0 28px 70px #02061799,inset 0 1px 0 #ffffff33;text-align:center;transform:translateY(18px) scale(.96);transition:transform .26s cubic-bezier(.2,.9,.25,1.15)}
+.app-dialog-overlay.on .app-dialog{transform:none}
+.app-dialog-icon{width:68px;height:68px;margin:0 auto 16px;border-radius:22px;display:grid;place-items:center;font-size:31px;background:linear-gradient(145deg,#e0f2fe,#38bdf8 58%,#0284c7);box-shadow:0 16px 34px #0284c766,inset 0 1px 0 #fff}
+.app-dialog h2{margin:0 0 9px;font-size:22px;line-height:1.25}
+.app-dialog p{margin:0;color:#bae6fd;font-size:15px;line-height:1.6}
+.app-dialog-actions{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:23px}
+.app-dialog-actions button{min-height:52px;border-radius:16px;font-size:15px}
+.app-dialog-cancel{background:#ffffff18;color:#e0f2fe;border:1px solid #7dd3fc55}
+.app-dialog-ok{background:linear-gradient(135deg,#7dd3fc,#0284c7 62%,#075985);color:#fff;box-shadow:0 12px 28px #0284c766}
+.app-dialog-actions button:focus-visible{outline:3px solid #7dd3fc;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Update besar 4.3.7: audit ahli */
+body.dark{--bg:#020617;--card:#0f172ae8;--ink:#f8fafc;--soft:#1e293b;--softink:#e0f2fe;--line:#334155;background:radial-gradient(circle at 15% 0%,#0ea5e955,transparent 36%),linear-gradient(180deg,#020617,#0f172a)}
+body.dark .card,body.dark .prompt,body.dark .check,body.dark .resultbox{background:var(--card);color:var(--ink)}
+body.dark input,body.dark textarea,body.dark select{background:#0f172a;color:#f8fafc;border-color:#334155}
+body.dark .status,body.dark .hist{color:#e2e8f0}body.dark .small{color:#94a3b8}
+body.dark nav{background:#0f172af2;border-color:#334155}
+.badge{display:inline-block;padding:3px 9px;border-radius:999px;background:var(--soft);color:var(--softink);font-size:11px;font-weight:900;margin:3px 4px 0 0}
+.badge.done{background:#dcfce7;color:#166534}.badge.posted{background:#dbeafe;color:#1d4ed8}.badge.working{background:#fef3c7;color:#92400e}
+.statgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stat{background:var(--soft);border-radius:16px;padding:14px;text-align:center}.stat b{display:block;font-size:24px}.stat span{font-size:12px;color:var(--softink)}
+.warnbox{display:none;margin-top:10px;padding:12px;border-radius:14px;background:#fff7ed;border:1.5px solid #fdba74;color:#9a3412;font-size:13px;line-height:1.5}
+.switchrow{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.switchrow input{width:26px;height:26px;accent-color:var(--accent)}
+.guide li{margin:9px 0;line-height:1.55}.money{font-weight:950;color:var(--accent)}
+body.data-saver .gallery{grid-template-columns:repeat(4,1fr)}body.data-saver .photobox img{max-height:240px}
+
+/* Tema ringkas: satu baris, tidak penuh */
+.theme-grid{grid-template-columns:repeat(5,1fr);gap:6px;margin-top:6px}
+.theme-btn{flex-direction:column;align-items:center;justify-content:flex-start;gap:5px;padding:9px 2px 7px;border-radius:16px;text-align:center;box-shadow:none;background:transparent;position:relative}
+.theme-btn .swatch{width:38px;height:38px;flex:0 0 38px}
+.theme-btn .tname{font-size:9.5px;font-weight:750;line-height:1.15;color:var(--ink)}
+.theme-btn.on{border-color:var(--accent);background:var(--soft);transform:none}
+.theme-btn.on .swatch{box-shadow:0 0 0 3px var(--card),0 0 0 5.5px var(--accent),0 4px 10px #0003}
+.theme-btn.on:after{content:"✓";position:absolute;top:3px;right:calc(50% - 24px);width:16px;height:16px;border-radius:50%;background:var(--accent);color:#fff;font-size:10px;font-weight:950;display:grid;place-items:center}
+body.dark .theme-btn .tname{color:#e2e8f0}
+
+/* Audit ahli 4.3.7: tema menyeluruh, kontras, sentuh */
+:root{--accent:#0369a1;--accent2:#0284c7;--surface:#ffffff;--muted:#475569}
+body[data-theme="hijau"]{--accent:#047857;--accent2:#059669}
+body[data-theme="pink"]{--accent:#be185d;--accent2:#db2777}
+body[data-theme="hitam"],body.dark{--surface:#0f172a;--muted:#cbd5e1;--card:#0f172ae8;--soft:#1e293b;--softink:#e0f2fe;--line:#334155;--ink:#f8fafc}
+.small{font-size:13px;line-height:1.55;color:var(--muted)}
+.status{background:var(--soft);color:var(--ink)}
+.loader{border-color:var(--line);background:var(--soft)}
+.loaddetail{color:var(--muted)}
+.stages li{color:var(--muted)}.stages .dot{background:var(--surface)}
+.stages li.failed{color:#b45309;font-weight:800}.stages li.failed .dot{background:#f59e0b;border-color:#f59e0b;color:#fff}
+.prompt,.check,.resultbox{background:var(--surface);color:var(--ink);border-color:var(--line)}
+.hist{border-color:var(--line)}
+.flowbar{background:var(--soft)}
+nav{background:color-mix(in srgb,var(--surface) 92%,transparent)}
+nav button{color:var(--muted);font-size:10px}
+.download{background:#15803d}
+.theme-btn .tname{font-size:10.5px}
+.switchrow{min-height:52px}.switchrow input{width:30px;height:30px;flex:0 0 30px}
+.picker-close{width:44px;height:44px;flex-basis:44px}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
+header{animation:none}.card{backdrop-filter:none}
+#splash{animation:splashOut .4s ease 1.05s both;cursor:pointer}
+@media (prefers-reduced-motion:reduce){#splash{display:none}}
+</style></head><body data-theme="biru"><div id="splash" aria-hidden="true"><div class="splash-inner"><div class="splash-logo">▶</div><h1>Affiliate Prompt Studio</h1><p>Developer Nansmuse</p><div class="splash-bar"><i></i></div></div></div>
+<header><h1>Affiliate Prompt Studio</h1><p>Tempel link produk → banyak pilihan foto/model &amp; nama otomatis masuk → prompt video → eksekusi GPT/Flow di dalam aplikasi</p></header>
+<main>
+<section id="home" class="on"><div class="card"><label>Link produk</label>
+<input id="link" inputmode="url" autocomplete="off" placeholder="Tempel link Shopee / TikTok / share.google di sini">
+<button class="primary" id="fetchBtn" onclick="fetchProduct(true)">Ambil Foto &amp; Nama Produk</button>
+<div class="loader" id="loader" aria-live="polite"><div class="loadhead"><div class="spinner" id="spinner"></div><div><div class="loadtitle" id="loadTitle">Menyiapkan…</div><div class="loaddetail" id="loadDetail">Data yang sedang diproses akan muncul di sini.</div></div></div>
+<div class="bar"><i id="loadBar"></i></div><button type="button" class="soft" id="loadCancel" onclick="cancelFetch()" style="width:100%;margin-bottom:12px">Batalkan Pengambilan</button>
+<ol class="stages" id="stages">
+<li data-stage="1"><span class="dot">1</span><span>Membaca link produk</span></li>
+<li data-stage="2"><span class="dot">2</span><span>Mengambil nama produk</span></li>
+<li data-stage="3"><span class="dot">3</span><span>Mengumpulkan pilihan foto</span></li>
+<li data-stage="4"><span class="dot">4</span><span>Memeriksa foto yang bisa dimuat</span></li>
+<li data-stage="5"><span class="dot">5</span><span>Membuat prompt video</span></li></ol></div>
+<p class="small">Link produk dibaca lewat jalur bantuan pihak ketiga untuk mengambil nama dan foto. Jangan tempel link berisi kata sandi atau data pribadi.</p><div class="status" id="status">Siap. Tempel link produk, pilihan foto/model dan namanya otomatis diambil.</div></div>
+<div class="card">
+<label style="margin-top:0">Foto produk</label>
+<div class="photobox"><span id="photoEmpty">Foto produk akan muncul di sini.<br>Atau pencet Ganti Foto untuk pilih dari galeri.</span><img id="photo" alt="Foto produk terpilih"></div>
+<label>Pilihan foto / model <span id="photoCount" class="small"></span></label><div class="gallery" id="gallery"></div><p class="small" id="galleryHint">Pilihan foto dari link akan muncul di sini. Pencet salah satu untuk jadi foto utama.</p>
+<div class="row" style="margin-top:10px"><button class="soft" onclick="pickPhoto()">📷 Ganti Foto</button><button class="soft" onclick="clearPhoto()">Hapus Foto</button></div><button class="download" onclick="downloadPhoto()">⬇️ Download Foto Terpilih untuk Referensi GPT</button>
+<input id="filePhoto" type="file" accept="image/*" style="display:none" onchange="manualPhoto(event)">
+<label>Nama / judul produk</label><textarea id="title" rows="3" placeholder="Nama produk otomatis, atau isi manual"></textarea>
+<label>Bahasa dialog</label><select id="lang"><option value="Sunda lembut">Sunda lembut</option><option value="Indonesia">Indonesia</option></select>
+<div class="row" style="margin-top:10px"><button class="soft" id="favBtn" onclick="toggleFav()">⭐ Simpan Favorit</button><button class="soft" onclick="makeCaptions();go('prompts')">Caption Siap Posting</button></div><button class="primary" onclick="makePrompts();makeCaptions();go('prompts')">Buat 8 Prompt Video</button></div>
+<div class="card"><h2 data-i18n="statusGroup">🏷️ Status &amp; Kelompok Produk</h2>
+<div id="duplicateWarn" class="warnbox"></div>
+<label>Status produk</label><select id="productStatus" onchange="saveCurrentMeta()"><option value="belum">Belum dibuat</option><option value="working">Sedang dibuat</option><option value="done">Selesai</option><option value="posted">Sudah diposting</option></select>
+<label>Kelompok favorit</label><input id="favGroup" placeholder="Contoh: Fashion, Dapur, Kecantikan" oninput="saveCurrentMeta()">
+<div class="row" style="margin-top:12px"><button class="soft" onclick="shareResult()">↗️ Bagikan Hasil</button><button class="soft" onclick="shareToTikTok()">🎵 Bagikan ke TikTok</button></div>
+<button class="primary" onclick="makeDailyIdeas()">💡 Ide Konten Hari Ini</button><div id="dailyIdeas"></div></div>
+</section>
+<section id="product"><div class="card"><h2>Produk</h2>
+<div class="photobox"><span id="photo2Empty">Belum ada foto produk.</span><img id="photo2" alt="Foto produk terpilih"></div>
+<label>Pilihan foto / model <span id="photoCount2" class="small"></span></label><div class="gallery" id="gallery2"></div>
+<p id="ptitle" class="small">Belum ada produk.</p>
+<div class="row"><button class="soft" onclick="pickPhoto()">📷 Ganti Foto</button><button class="soft" onclick="openLink()">Buka Link</button><button class="soft" onclick="copyText(document.getElementById('title').value)">Salin Judul</button></div><button class="download" onclick="downloadPhoto()">⬇️ Download Foto Terpilih untuk Referensi GPT</button></div></section>
+<section id="prompts"><div class="card"><h2>Caption Siap Posting</h2><div id="captions"><p class="small">Caption akan dibuat dari nama produk.</p></div></div><div class="card"><h2>Prompt Video</h2><div id="list"><p class="small">Belum dibuat. Isi produk dulu di Beranda.</p></div></div>
+<div class="card"><h2>🧩 Template Prompt Sendiri</h2><p class="small">Tulis <b>{produk}</b> dan <b>{bahasa}</b>, nanti diganti otomatis.</p>
+<label>Nama template</label><input id="tplName" placeholder="Contoh: Review warung pagi">
+<label>Isi template</label><textarea id="tplBody" rows="5" placeholder="Buat video vertikal 9:16 tentang {produk}. Dialog {bahasa}..."></textarea>
+<button class="primary" onclick="saveTemplate()">Simpan Template</button><div id="templates"></div></div>
+<div class="card"><h2>⬇️ Ekspor</h2><div class="row"><button class="soft" onclick="exportPromptsCaptions()">Ekspor Prompt + Caption</button><button class="soft" onclick="shareResult()">Bagikan Hasil</button></div></div>
+</section>
+<section id="execute"><div class="card"><h2>🚀 Eksekusi: GPT Dulu, Baru Flow</h2>
+<p class="small">Alurnya dua tahap di browser dalam aplikasi. Tahap 1 GPT membuat foto/start frame dari foto produk terpilih. Tahap 2 Flow membuat video dari hasil GPT dan prompt video. Aplikasi tidak login/generate otomatis dan tidak memakai kredit sendiri; Aa tetap menempel prompt, mengunggah referensi, lalu menekan generate.</p>
+<label>Produk yang dieksekusi</label><div class="status" id="execProduct">Belum ada produk. Isi produk dulu di Beranda.</div>
+<label>Status tahap produksi</label><div class="flowbar"><i id="flowBar"></i></div><div class="status" id="flowStatus">Tahap 0 dari 6</div><div class="checklist" id="flowChecklist"></div>
+<div class="row"><button class="soft" onclick="resetFlow()">Ulangi Tahap</button><button class="soft" onclick="markFlow('done',true)">Tandai Selesai</button></div>
+<div class="photobox" style="margin-top:12px"><span id="execPhotoEmpty">Foto terpilih akan muncul di sini.</span><img id="execPhoto" alt="Foto produk untuk referensi GPT"></div>
+<button class="download" onclick="downloadPhoto()">⬇️ Download Foto Terpilih untuk Referensi GPT</button>
+<div class="step"><h3><span class="stepnum">1</span>GPT — Buat Foto / Start Frame</h3>
+<p class="small">Download foto produk di atas, buka GPT, unggah foto itu sebagai referensi, lalu tempel prompt foto ini.</p>
+<label>Gaya foto GPT</label><select id="photoStyle" onchange="syncPhotoPrompt()"><option value="model wanita dewasa umum memegang produk" selected>Model wanita dewasa umum memegang produk (utama)</option><option value="tangan saja memegang produk">Tangan saja memegang produk</option><option value="produk di meja warung">Produk di meja warung</option><option value="close-up produk">Close-up produk</option></select>
+<label>Prompt foto untuk GPT</label><textarea id="photoPrompt" rows="9" placeholder="Prompt foto dibuat otomatis dari nama produk"></textarea>
+<div class="row" style="margin-top:10px"><button class="soft" onclick="copyText(document.getElementById('photoPrompt').value)">Salin Prompt Foto</button><button class="soft" onclick="downloadPhoto()">Download Referensi</button></div>
+<button class="primary" onclick="openGpt()">1. Buka GPT di Aplikasi</button>
+<div class="resultbox"><b>Hasil foto GPT</b><p class="small">Setelah GPT selesai, simpan hasilnya di sini sebagai referensi start frame untuk Flow.</p><img id="gptResultImg" alt="Hasil foto GPT"><div class="status" id="gptResultMeta">Belum ada hasil foto GPT.</div>
+<div class="row" style="margin-top:10px"><button class="soft" onclick="document.getElementById('gptResultFile').click()">Simpan Hasil Foto GPT</button><button class="soft" onclick="downloadSavedResult('photo')">Download Lagi</button></div>
+<input id="gptResultFile" type="file" accept="image/*" style="display:none" onchange="saveResultFile(event,'photo')"></div></div>
+<div class="step"><h3><span class="stepnum">2</span>Flow — Buat Video</h3>
+<p class="small">Setelah foto/start frame dari GPT selesai dan diunduh, kembali ke aplikasi, buka Flow, unggah hasil GPT sebagai start frame, lalu tempel prompt video ini.</p>
+<label>Pilih prompt video</label><select id="execChoice" onchange="syncExecPrompt()"></select>
+<label>Prompt video untuk Flow</label><textarea id="execPrompt" rows="8" placeholder="Buat prompt dulu di Beranda, atau tulis prompt manual di sini"></textarea>
+<div class="row" style="margin-top:10px"><button class="soft" onclick="copyText(document.getElementById('execPrompt').value)">Salin Prompt Video</button><button class="soft" onclick="syncExec()">Perbarui dari Produk</button></div>
+<button class="primary" onclick="openFlowStage()">2. Buka Flow di Aplikasi</button>
+<div class="resultbox"><b>Hasil video Flow</b><p class="small">Download dari Flow otomatis tersimpan ke <b>Galeri &gt; Movies &gt; Affiliate Prompt Studio</b>. Jika belum masuk Galeri, pakai <b>Simpan Video Manual</b>: pilih file video hasil Flow, aplikasi langsung menyimpannya ke Galeri &gt; Movies &gt; Affiliate Prompt Studio.</p><div class="status" id="videoSaveStatus">Status simpan video: belum ada. Jalur tujuan: Galeri &gt; Movies &gt; Affiliate Prompt Studio.</div><video id="flowResultVideo" controls playsinline></video><div class="status" id="flowResultMeta">Belum ada hasil video Flow.</div>
+<div class="row" style="margin-top:10px"><button class="soft" onclick="document.getElementById('flowResultFile').click()">📁 Simpan Video Manual ke Galeri</button><button class="soft" onclick="markFlow('done',true)">Video Selesai</button></div>
+<div class="row" style="margin-top:10px"><button class="soft" onclick="downloadSavedVideo()">⬇️ Simpan Ulang ke Galeri</button><button class="soft" onclick="shareSavedVideo()">↗️ Bagikan Video</button></div><button class="primary" onclick="shareToTikTok()">🎵 Bagikan ke TikTok</button><input id="flowResultFile" type="file" accept="video/*" style="display:none" onchange="saveResultFile(event,'video')"></div></div>
+<p class="small">Login Google dicoba di browser internal. Jika Google menolak login di WebView, gunakan tombol Browser Aman di toolbar sebagai cadangan.</p></div></section>
+<section id="settings"><div class="card"><h2>⚙️ Pengaturan</h2>
+<label>Bahasa dialog bawaan</label><select id="setLang" onchange="saveSettings()"><option value="Sunda lembut">Sunda lembut</option><option value="Indonesia">Indonesia</option></select>
+<label>Tujuan eksekusi bawaan</label><select id="setExec" onchange="saveSettings()"><option value="https://flow.google.com/">Flow</option><option value="https://chatgpt.com/">GPT</option></select>
+<label>Tema warna</label><div class="theme-grid" id="themeGrid">
+<button type="button" class="theme-btn" data-theme-btn="biru" onclick="setTheme('biru')"><span class="swatch" style="background:linear-gradient(135deg,#7dd3fc,#0284c7 55%,#020617)"></span><span class="tname">Biru Langit</span></button>
+<button type="button" class="theme-btn" data-theme-btn="hitam" onclick="setTheme('hitam')"><span class="swatch" style="background:linear-gradient(135deg,#4b5563,#030712)"></span><span class="tname">Hitam Elegan</span></button>
+<button type="button" class="theme-btn" data-theme-btn="ungu" onclick="setTheme('ungu')"><span class="swatch" style="background:linear-gradient(135deg,#a78bfa,#db2777)"></span><span class="tname">Ungu Premium</span></button>
+<button type="button" class="theme-btn" data-theme-btn="hijau" onclick="setTheme('hijau')"><span class="swatch" style="background:linear-gradient(135deg,#6ee7b7,#059669)"></span><span class="tname">Hijau Segar</span></button>
+<button type="button" class="theme-btn" data-theme-btn="pink" onclick="setTheme('pink')"><span class="swatch" style="background:linear-gradient(135deg,#f9a8d4,#db2777)"></span><span class="tname">Pink Manis</span></button>
+</div>
+<button class="primary" onclick="openExecution(document.getElementById('setExec').value)">Buka Tujuan Bawaan di Aplikasi</button>
+<p class="small">Browser internal dipakai untuk GPT/Flow agar tetap di dalam aplikasi. Login Google dicoba di sana; bila Google menolak WebView, toolbar browser internal menyediakan tombol Browser Aman sebagai cadangan.</p></div>
+
+<div class="card"><h2>🌐 Bahasa, Mode Gelap &amp; Hemat Kuota</h2>
+<label>Bahasa aplikasi</label><select id="appLang" onchange="setAppLanguage(this.value)"><option value="id">Indonesia</option><option value="su">Basa Sunda</option></select>
+<div class="switchrow"><span><b>Mode gelap penuh</b><br><span class="small">Tampilan gelap di semua menu</span></span><input id="darkOn" type="checkbox" onchange="saveAppPrefs()"></div>
+<div class="switchrow"><span><b>Hemat kuota foto</b><br><span class="small">Pilihan foto dibatasi &amp; pratinjau lebih ringan</span></span><input id="dataSaverOn" type="checkbox" onchange="saveAppPrefs()"></div></div>
+<div class="card"><h2>💾 Cadangan Data</h2><p class="small">Cadangkan favorit, riwayat, jadwal, template, komisi, dan pengaturan ke satu file JSON.</p>
+<div class="row"><button class="soft" onclick="exportBackup()">⬇️ Buat Cadangan</button><button class="soft" onclick="document.getElementById('backupFile').click()">⬆️ Pulihkan Cadangan</button></div>
+<input id="backupFile" type="file" accept="application/json,.json" style="display:none" onchange="importBackup(event)"></div>
+<div class="card"><h2>🔄 Update Langsung di Aplikasi</h2><p class="small">Versi sekarang <b id="appVersionText">4.3.7</b>. Isi alamat file update JSON dari developer, lalu cek. Bila ada versi baru, APK diunduh langsung di aplikasi untuk dipasang. Versi web ini tersedia online di GitHub Pages.</p>
+<label>Alamat update (JSON)</label><input id="updateUrl" inputmode="url" placeholder="https://.../update.json" oninput="debounceSavePrefs()">
+<button class="primary" id="updateBtn" onclick="checkForUpdate()">Cek Update Sekarang</button><div class="status" id="updateStatus">Belum dicek.</div></div>
+<div class="card"><h2>📖 Panduan</h2><ol class="guide">
+<li>Tempel link produk di Beranda, tunggu foto dan nama masuk.</li><li>Pilih foto/model terbaik, atur status dan kelompok.</li><li>Buat prompt, salin atau ekspor prompt + caption.</li><li>Eksekusi tahap 1 GPT untuk foto, tahap 2 Flow untuk video.</li><li>Simpan hasil video penuh, lalu bagikan atau posting ke TikTok.</li><li>Catat jadwal, komisi, dan tandai produk sudah diposting.</li></ol></div>
+<div class="card"><h2>Data Lokal</h2><p class="small">Favorit, riwayat, jadwal, dan produk terakhir tersimpan lokal di handphone.</p>
+<div class="row"><button class="soft" onclick="clearHist()">Hapus Riwayat</button><button class="soft" onclick="clearFavs()">Hapus Favorit</button></div>
+<div class="row" style="margin-top:10px"><button class="soft" onclick="clearSchedule()">Hapus Jadwal</button><button class="soft" onclick="resetLocalData()">Reset Data</button></div></div>
+<div class="card about"><div class="about-logo">▶</div><h2>Affiliate Prompt Studio</h2><div>Versi 4.3.7</div><p>Tempel link → foto/nama → download referensi → GPT buat foto → Flow buat video.</p><div class="small" style="color:#bae6fd">Developer</div><div class="dev">Nansmuse</div><button type="button" class="mail" onclick="openDeveloperEmail()">✉️ nansolix@gmail.com</button><p class="small" style="color:#bae6fd">Versi 4.3.7 — tersedia online di GitHub Pages.</p></div></section>
+<section id="schedule"><div class="card"><h2>Jadwal Konten</h2><p class="small">Jadwal tersimpan lokal di aplikasi. Ini daftar pengingat, bukan posting otomatis.</p><label>Waktu posting</label><input id="schedTime" type="datetime-local"><label>Catatan</label><input id="schedNote" placeholder="Contoh: posting video review"><button class="primary" onclick="addSchedule()">Tambah Jadwal Produk Ini</button><div id="schedList"></div></div>
+<div class="card"><h2>🔔 Pengingat Jadwal</h2><p class="small">Pengingat muncul sebagai notifikasi handphone pada waktu jadwal. Izinkan notifikasi bila diminta.</p>
+<div class="switchrow"><span><b>Notifikasi jadwal</b><br><span class="small">Aktif untuk jadwal baru</span></span><input id="reminderOn" type="checkbox" checked onchange="saveAppPrefs()"></div>
+<button class="soft" style="width:100%;margin-top:12px" onclick="rescheduleAllReminders()">Pasang Ulang Semua Pengingat</button><div class="status" id="nextReminder">Belum ada jadwal berikutnya.</div></div>
+</section>
+<section id="history">
+<div class="card"><h2>📊 Statistik</h2><div class="statgrid" id="statsGrid"></div></div>
+<div class="card"><h2>🔎 Cari &amp; Saring</h2><label>Cari favorit / riwayat</label><input id="searchBox" placeholder="Ketik nama produk..." oninput="renderFavs();renderHist()">
+<label>Kelompok favorit</label><select id="groupFilter" onchange="renderFavs()"><option value="">Semua kelompok</option></select></div>
+<div class="card"><h2>💰 Catatan Komisi</h2><label>Produk</label><input id="commProduct" placeholder="Nama produk">
+<div class="row"><div><label>Jumlah terjual</label><input id="commSales" type="number" min="0" inputmode="numeric" placeholder="0"></div><div><label>Komisi per penjualan (Rp)</label><input id="commPer" type="number" min="0" inputmode="numeric" placeholder="0"></div></div>
+<button class="primary" onclick="addCommission()">Simpan Catatan Komisi</button><div id="commissionList"></div></div>
+<div class="card"><h2>Produk Favorit</h2><div id="favs"></div></div><div class="card"><h2>Riwayat</h2><div id="hist"></div><button class="soft" onclick="clearHist()">Hapus Riwayat</button></div></section>
+</main>
+<nav aria-label="Navigasi utama"><button class="on" onclick="go('home',this)" aria-label="Beranda"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5"/><path d="M6.5 9.5V20h11V9.5"/><path d="M9.5 20v-5h5v5"/></svg></span><span class="lbl">Beranda</span></button><button class="" onclick="go('product',this)" aria-label="Produk"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 11H6.2L5 8Z"/><path d="M8.5 8a3.5 3.5 0 0 1 7 0"/><path d="M9 12h6"/></svg></span><span class="lbl">Produk</span></button><button class="" onclick="go('prompts',this)" aria-label="Prompt"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6" width="17" height="13" rx="3"/><path d="m10 9.5 5 3-5 3v-6Z"/></svg></span><span class="lbl">Prompt</span></button><button class="" onclick="go('execute',this)" aria-label="Eksekusi"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3.2 2.1 5 5.4 5 9l-3 3H10L7 12c0-3.6 1.8-6.9 5-9Z"/><circle cx="12" cy="9" r="2"/><path d="M7 13c-1.7.6-2.8 2-3.2 4.2C5.7 17 7.3 16.5 8.6 15M17 13c1.7.6 2.8 2 3.2 4.2-1.9-.2-3.5-.7-4.8-2.2"/><path d="M10.5 18.5c.4 1 .9 1.8 1.5 2.5.6-.7 1.1-1.5 1.5-2.5"/></svg></span><span class="lbl">Eksekusi</span></button><button class="" onclick="go('schedule',this)" aria-label="Jadwal"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="15" rx="3"/><path d="M8 3.5v4M16 3.5v4M4 10h16"/><path d="M8 14h3M8 17h6"/></svg></span><span class="lbl">Jadwal</span></button><button class="" onclick="go('history',this)" aria-label="Riwayat"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 1 2.2 5.3"/><path d="M4.5 17.5v-4h4"/><path d="M12 8v4.5l3 2"/></svg></span><span class="lbl">Riwayat</span></button><button class="" onclick="go('settings',this)" aria-label="Atur"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 3.5v2.4M12 18.1v2.4M3.5 12h2.4M18.1 12h2.4M6 6l1.7 1.7M16.3 16.3 18 18M18 6l-1.7 1.7M7.7 16.3 6 18"/></svg></span><span class="lbl">Atur</span></button></nav>
+<div class="picker-overlay" id="pickerOverlay" aria-hidden="true"><div class="picker-sheet" role="dialog" aria-modal="true" aria-labelledby="pickerTitle"><div class="picker-grip"></div><div class="picker-head"><div><h2 id="pickerTitle">Pilih</h2><p>Ketuk salah satu pilihan</p></div><button type="button" class="picker-close" onclick="closePicker()" aria-label="Tutup pilihan">×</button></div><div class="picker-options" id="pickerOptions"></div></div></div>
+<div class="app-dialog-overlay" id="appDialogOverlay" aria-hidden="true"><div class="app-dialog" role="alertdialog" aria-modal="true" aria-labelledby="appDialogTitle" aria-describedby="appDialogText"><div class="app-dialog-icon" id="appDialogIcon" aria-hidden="true">!</div><h2 id="appDialogTitle">Konfirmasi</h2><p id="appDialogText"></p><div class="app-dialog-actions"><button type="button" class="app-dialog-cancel" id="appDialogCancel">Batal</button><button type="button" class="app-dialog-ok" id="appDialogOk">Ya, Lanjutkan</button></div></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+const $=id=>document.getElementById(id);
+let photoUrl='',photoChoices=[],manualForLink='',fetchSeq=0,autoTimer=null,currentPrompts=[];
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function go(id,btn){document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===id));const navBtns=document.querySelectorAll('nav button');navBtns.forEach(b=>{b.classList.remove('on');b.removeAttribute('aria-current')});const activeBtn=btn||navBtns[['home','product','prompts','execute','schedule','history','settings'].indexOf(id)];if(activeBtn){activeBtn.classList.add('on');activeBtn.setAttribute('aria-current','page')}window.scrollTo({top:0,behavior:'smooth'});if(id==='history'){renderHist();renderFavs()}if(id==='schedule')renderSchedule();if(id==='execute')syncExec();if(id==='settings')loadSettings();syncProduct();refreshPickers()}
+
+let activePicker=null;
+function pickerLabel(sel){const l=sel.previousElementSibling;return l&&l.tagName==='LABEL'?l.textContent.trim():'Pilih'}
+function refreshPicker(sel){if(!sel||!sel._pickerBtn)return;const o=sel.options[sel.selectedIndex];sel._pickerBtn.querySelector('.picker-value').textContent=o?o.textContent:'Pilih';sel._pickerBtn.setAttribute('aria-label',pickerLabel(sel)+': '+(o?o.textContent:'belum dipilih'))}
+function refreshPickers(){document.querySelectorAll('select.native-picker').forEach(refreshPicker)}
+function initPickers(){document.querySelectorAll('select').forEach(sel=>{if(sel._pickerBtn)return;sel.classList.add('native-picker');sel.setAttribute('aria-hidden','true');sel.tabIndex=-1;
+ const b=document.createElement('button');b.type='button';b.className='picker-btn';b.setAttribute('aria-haspopup','dialog');b.innerHTML='<span class="picker-value"></span><span class="picker-chev" aria-hidden="true">⌄</span>';b.onclick=()=>openPicker(sel);sel.insertAdjacentElement('afterend',b);sel._pickerBtn=b;
+ sel.addEventListener('change',()=>refreshPicker(sel));new MutationObserver(()=>refreshPicker(sel)).observe(sel,{childList:true});refreshPicker(sel)});
+ const ov=$('pickerOverlay');ov.addEventListener('click',e=>{if(e.target===ov)closePicker()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closePicker()})}
+function openPicker(sel){activePicker=sel;$('pickerTitle').textContent=pickerLabel(sel);const box=$('pickerOptions');box.innerHTML='';
+ if(!sel.options.length)box.innerHTML='<div class="picker-empty">Belum ada pilihan</div>';
+ [...sel.options].forEach(o=>{const b=document.createElement('button');b.type='button';b.className='picker-option'+(o.value===sel.value?' on':'');b.setAttribute('aria-pressed',o.value===sel.value?'true':'false');
+  b.innerHTML='<span class="radio" aria-hidden="true">'+(o.value===sel.value?'✓':'')+'</span><span></span>';b.lastElementChild.textContent=o.textContent;b.onclick=()=>choosePicker(o.value);box.appendChild(b)});
+ const ov=$('pickerOverlay');ov.classList.add('on');ov.setAttribute('aria-hidden','false');document.body.style.overflow='hidden'}
+function closePicker(){const ov=$('pickerOverlay');if(!ov)return;ov.classList.remove('on');ov.setAttribute('aria-hidden','true');document.body.style.overflow='';activePicker=null}
+function choosePicker(v){if(!activePicker)return;const sel=activePicker;sel.value=v;refreshPickers();closePicker();sel.dispatchEvent(new Event('input',{bubbles:true}));sel.dispatchEvent(new Event('change',{bubbles:true}));refreshPickers()}
+let appDialogResolve=null,appDialogReturnFocus=null;
+function closeAppDialog(v){const ov=$('appDialogOverlay');ov.classList.remove('on');ov.setAttribute('aria-hidden','true');document.body.style.overflow='';const r=appDialogResolve;appDialogResolve=null;if(appDialogReturnFocus&&appDialogReturnFocus.focus)appDialogReturnFocus.focus();appDialogReturnFocus=null;if(r)r(v)}
+function appConfirm(title,text,okText,icon){return new Promise(resolve=>{if(appDialogResolve)closeAppDialog(false);appDialogResolve=resolve;appDialogReturnFocus=document.activeElement;$('appDialogTitle').textContent=title;$('appDialogText').textContent=text;$('appDialogOk').textContent=okText||'Ya, Lanjutkan';$('appDialogIcon').textContent=icon||'!';const ov=$('appDialogOverlay');ov.classList.add('on');ov.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';setTimeout(()=>$('appDialogCancel').focus(),60)})}
+function initAppDialog(){const ov=$('appDialogOverlay');$('appDialogCancel').onclick=()=>closeAppDialog(false);$('appDialogOk').onclick=()=>closeAppDialog(true);ov.addEventListener('click',e=>{if(e.target===ov)closeAppDialog(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ov.classList.contains('on'))closeAppDialog(false)})}
+function closeTopModal(){const d=$('appDialogOverlay');if(d&&d.classList.contains('on')){closeAppDialog(false);return true}const pk=$('pickerOverlay');if(pk&&pk.classList.contains('on')){closePicker();return true}return false}
+function initLabels(){document.querySelectorAll('label').forEach(l=>{if(l.htmlFor)return;let el=l.nextElementSibling;while(el&&!/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))el=el.nextElementSibling;if(el&&el.id)l.htmlFor=el.id})}
+async function clearFavs(){if(!await appConfirm('Hapus Semua Favorit?','Semua produk favorit akan dihapus dari aplikasi ini.','Ya, Hapus','⭐'))return;localStorage.removeItem('aps_fav');renderFavs();syncFavBtn();toast('Favorit dihapus')}
+async function clearSchedule(){if(!await appConfirm('Hapus Semua Jadwal?','Semua jadwal konten akan dihapus dari aplikasi ini.','Ya, Hapus','🗓️'))return;localStorage.removeItem('aps_sched');if(window.AndroidBridge&&AndroidBridge.cancelAllReminders)AndroidBridge.cancelAllReminders();renderSchedule();toast('Jadwal dihapus')}
+async function resetLocalData(){if(!await appConfirm('Reset Semua Data Lokal?','Riwayat, favorit, jadwal, produk terakhir, dan tahap produksi akan dihapus dari aplikasi ini.','Ya, Reset','↺'))return;['aps_hist','aps_fav','aps_sched','aps_last','aps_flow'].forEach(k=>localStorage.removeItem(k));renderHist();renderFavs();renderSchedule();toast('Data lokal direset')}
+let toastTimer=null;function toast(t){const el=$('toast');el.textContent=t;el.style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.style.display='none',2200)}
+function copyText(t){if(window.AndroidBridge&&AndroidBridge.copyText)AndroidBridge.copyText(t);else navigator.clipboard&&navigator.clipboard.writeText(t);toast('Tersalin')}
+function renderGallery(){const html=photoChoices.map((u,i)=>'<button type="button" class="thumb'+(u===photoUrl?' on':'')+'" onclick="choosePhoto('+i+')" aria-label="Pilih foto '+(i+1)+'"><img src="'+esc(u)+'" alt="Pilihan foto '+(i+1)+'" loading="lazy"><span>'+(u===photoUrl?'✓ ':'')+(i+1)+'</span></button>').join('');
+ ['gallery','gallery2'].forEach(id=>{if($(id))$(id).innerHTML=html});
+ const label=photoChoices.length?'('+photoChoices.length+' pilihan)':'';if($('photoCount'))$('photoCount').textContent=label;if($('photoCount2'))$('photoCount2').textContent=label;
+ if($('galleryHint'))$('galleryHint').textContent=photoChoices.length>1?'Ada '+photoChoices.length+' pilihan foto/model. Pencet thumbnail untuk mengganti foto utama.':photoChoices.length===1?'Baru 1 foto yang diberikan link ini. Foto tetap bisa diganti manual dari galeri.':'Pilihan foto dari link akan muncul di sini. Pencet salah satu untuk jadi foto utama.'}
+function setPhoto(u){photoUrl=u||'';if(photoUrl&&!photoChoices.includes(photoUrl))photoChoices.unshift(photoUrl);
+ [['photo','photoEmpty'],['photo2','photo2Empty']].forEach(([i,e])=>{const im=$(i);if(photoUrl){im.src=photoUrl;im.style.display='block';$(e).style.display='none'}else{im.removeAttribute('src');im.style.display='none';$(e).style.display='block'}});renderGallery()}
+function choosePhoto(i){const u=photoChoices[i];if(!u)return;setPhoto(u);$('status').textContent='Foto utama diganti ke pilihan '+(i+1)+' dari '+photoChoices.length+'.';toast('Foto '+(i+1)+' terpilih');syncProduct();saveHist()}
+function setPhotoChoices(list,selected){const seen=new Set();photoChoices=[];
+ (list||[]).forEach(u=>{if(!u)return;const k=imageKey(u);if(!seen.has(k)){seen.add(k);photoChoices.push(u)}});
+ photoChoices=photoChoices.slice(0,12);setPhoto(selected&&photoChoices.includes(selected)?selected:(photoChoices[0]||''))}
+function clearPhoto(){manualForLink=$('link').value.trim();photoChoices=[];setPhoto('');$('status').textContent='Foto dihapus. Pencet Ganti Foto untuk pilih foto lain, atau ambil ulang dari link.';syncProduct()}
+function pickPhoto(){const f=$('filePhoto');f.value='';f.click()}
+function manualPhoto(e){const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const scale=Math.min(1,1600/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*scale);c.height=Math.round(im.height*scale);c.getContext('2d').drawImage(im,0,0,c.width,c.height);const data=c.toDataURL('image/jpeg',.88);manualForLink=$('link').value.trim();photoChoices=[data,...photoChoices.filter(u=>u!==data)];setPhoto(data);$('status').textContent='Foto manual terpasang dan masuk pilihan pertama. Foto ini bisa diganti lagi kapan saja lewat tombol Ganti Foto.';syncProduct()};im.onerror=()=>{$('status').textContent='Foto dari galeri gagal dibaca. Coba foto lain.'};im.src=r.result};r.onerror=()=>{$('status').textContent='Foto dari galeri gagal dibaca. Coba foto lain.'};r.readAsDataURL(f)}
+function syncProduct(){$('ptitle').textContent=$('title').value||'Belum ada produk.'}
+function openLink(){const l=extractUrl($('link').value);if(!l)return;if(window.AndroidBridge&&AndroidBridge.openExternal)AndroidBridge.openExternal(l);else window.open(l,'_blank')}
+function extractUrl(text){const m=String(text||'').match(/https?:\/\/[^\s<>"']+/i);return m?m[0].replace(/[),.]+$/,''):''}
+function isCodeToken(w){w=String(w||'').replace(/[^A-Za-z0-9]/g,'');if(w.length<4||!/^[A-Za-z0-9]+$/.test(w))return false;
+ const digit=/\d/.test(w),upper=/[A-Z]/.test(w),lower=/[a-z]/.test(w);
+ const vowels=(w.match(/[aeiouAEIOU]/g)||[]).length;
+ const transitions=(w.match(/[a-z][A-Z]|[A-Z][a-z]|[A-Za-z]\d|\d[A-Za-z]/g)||[]).length;
+ const upperRatio=(w.match(/[A-Z]/g)||[]).length/Math.max(w.length,1);
+ // Kode acak marketplace: campuran huruf besar/kecil/angka, vokal sedikit, pola tidak seperti kata.
+ if(digit&&upper&&lower&&w.length>=6)return true;
+ if(digit&&(upper||lower)&&vowels/Math.max(w.length,1)<0.38)return true;
+ if(upper&&lower&&transitions>=2&&vowels/Math.max(w.length,1)<0.42)return true;
+ if(upperRatio>=0.55&&lower&&w.length>=5&&vowels/Math.max(w.length,1)<0.35)return true;
+ return false}
+function isStrongCodeToken(w){w=String(w||'').replace(/[^A-Za-z0-9]/g,'');
+ return w.length>=7&&/\d/.test(w)&&/[A-Z]/.test(w)&&/[a-z]/.test(w)}
+const commonTitleWords=new Set('anak bayi perempuan wanita pria laki setelan baju celana dress gamis kipas mini portable produk original premium murah terbaru set isi pcs pack warna motif karakter lucu nyaman adem lembut kuat tahan air listrik usb rechargeable'.split(' '));
+function looksLikeCodeTitle(t){const words=String(t||'').trim().split(/[\s\-_]+/).filter(Boolean);
+ if(!words.length)return false;
+ const code=words.filter(isCodeToken),strong=words.filter(isStrongCodeToken);
+ const common=words.filter(w=>commonTitleWords.has(w.toLowerCase()));
+ // Contoh ZS9maYEhKaRr7 GABtw: satu kode kuat + token pendek acak, tanpa kata produk yang dikenal.
+ if(words.length<=5&&strong.length&&!common.length&&words.every(w=>w.length<=14&&(isCodeToken(w)||w.length<=6||!/^[a-z]+$/i.test(w))))return true;
+ if(words.length<=4&&code.length>=Math.ceil(words.length/2)&&!common.length)return true;
+ if(words.length<=3&&code.length===words.length)return true;
+ return false}
+function cleanTitle(t){t=String(t||'').replace(/\+/g,' ').replace(/\s+/g,' ').trim();
+ t=t.replace(/\s*[-–—]\s*shop\s*\|\s*tokopedia$/i,'').replace(/\s*\|\s*tokopedia$/i,'').trim();
+ if(looksLikeCodeTitle(t))return'';
+ // Buang token kode acak yang menempel di judul asli, pertahankan kata produknya.
+ t=t.split(/\s+/).filter(w=>!isStrongCodeToken(w)).join(' ').trim();
+ if(looksLikeCodeTitle(t))return'';
+ t=t.replace(/^jual\s+/i,'').replace(/\s*[|\-–—]\s*(shopee indonesia|shopee|tokopedia|tiktok shop|tiktok|lazada|blibli|google.*)$/i,'').trim();
+ if(/^(google|shopee|tokopedia|tiktok|lazada|blibli|image result|google images?)$/i.test(t))return'';
+ if(/google image result|image result for|https?:\/\//i.test(t))return'';
+ if(/^(?:[a-z0-9-]+\.)+(?:com|co\.id|id|net|org)$/i.test(t))return'';
+ if(/tiktok\s*-\s*make your day|make your day|on tiktok$|tiktok ·|lihat video/i.test(t))return'';
+ return t.length>4?t:''}
+function titleFromSlug(s){try{s=decodeURIComponent(String(s||''))}catch(e){}
+ try{const u=new URL(s);s=u.pathname}catch(e){}
+ const segments=s.split(/[?#]/)[0].split('/').filter(Boolean);
+ const seg=segments.filter(x=>!/^(?:[a-z0-9-]+\.)+(?:com|co\.id|id)$/i.test(x)&&!/^(video|product|shop|item|t|@[^/]+)$/i.test(x)&&!looksLikeCodeTitle(x)&&!x.split(/[-_]+/).some(isStrongCodeToken)).sort((a,b)=>b.length-a.length)[0]||'';
+ let out=seg.replace(/-i\.\d+\.\d+.*$/i,'').replace(/[-_]+/g,' ').replace(/\b(i|shop|product|item)\b/gi,' ').replace(/\s+/g,' ').trim();
+ const meaningful=out.split(/\s+/).filter(w=>w.length>=3&&/[aeiou]/i.test(w)&&!isCodeToken(w));
+ if(!out.includes(' ')||out.length<=12||meaningful.length<3)return'';
+ return cleanTitle(out.replace(/\b\w/g,c=>c.toUpperCase()))}
+function titleFromDesc(desc){let t=decodeEscapes(desc||'').replace(/\\n/g,' ').trim();if(!t)return'';
+ const plain=cleanTitle(t.replace(/#[^\s#]+/g,' ').replace(/\s+/g,' '));
+ if(plain&&plain.length>=12&&!/lihat video|make your day/i.test(plain))return plain;
+ const tags=[...t.matchAll(/#([A-Za-z0-9_]+)/g)].map(x=>x[1]).filter(x=>!/^(fyp|viral|pestarasaakhirtahun|foryou|foryoupage)/i.test(x));
+ const words=[];tags.slice(0,4).forEach(tag=>{tag.replace(/([a-z])([A-Z])/g,'$1 $2').split(/[_\s]+/).forEach(w=>{w=w.trim();if(w&&!words.some(x=>x.toLowerCase()===w.toLowerCase()))words.push(w[0].toUpperCase()+w.slice(1))})});
+ const out=words.join(' ');return out.length>=8?cleanTitle(out):''}
+function decodeEscapes(s){return String(s||'').replace(/\\u0026/gi,'&').replace(/\\u003d/gi,'=').replace(/\\u002f/gi,'/').replace(/\\u003a/gi,':').replace(/\\\//g,'/').replace(/&amp;/g,'&').trim()}
+function goodImage(u){if(!u||!/^https?:\/\//i.test(u))return false;
+ if(/googlelogo|gstatic\.com\/images\/branding|favicon|sprite|icon[-_]|logo[-_.]|placeholder|blank\.|1x1|pixel|avatar|profile[-_]?pic|user[-_]?photo/i.test(u))return false;
+ return true}
+function imageKey(u){try{const x=new URL(u);return (x.origin+x.pathname).toLowerCase()}catch(e){return String(u||'').split('?')[0].toLowerCase()}}
+function imageCandidatesFromText(text,base){const out=[];const seen=new Set();
+ const push=u=>{u=decodeEscapes(u);try{u=new URL(u,base||undefined).href}catch(e){return}
+  const k=imageKey(u);if(goodImage(u)&&!seen.has(k)){seen.add(k);out.push(u)}};
+ const t=decodeEscapes(text);
+ // CDN produk yang dikenal didahulukan
+ const cdn=/(?:https?:)?\/\/(?:down-[a-z0-9-]+\.img\.susercontent\.com|cf\.shopee\.co\.id|images\.tokopedia\.net|p\d+-[^/\s"']*\.tiktokcdn[^/\s"']*|img\.lazcdn\.com|www\.static-src\.com)[^\s"'<>\\]*/gi;
+ (t.match(cdn)||[]).forEach(u=>push(u.startsWith('//')?'https:'+u:u));
+ // parameter imgurl Google Images
+ const im=t.match(/[?&]imgurl=([^&\s"'<>]+)/gi)||[];
+ im.forEach(x=>{try{push(decodeURIComponent(x.split('imgurl=')[1]))}catch(e){}});
+ // gambar markdown / og / twitter / json-ld
+ (t.match(/!\[[^\]]*\]\((https?:[^)\s]+)\)/g)||[]).forEach(x=>push(x.match(/\((https?:[^)\s]+)\)/)[1]));
+ const meta=t.match(/<meta[^>]+(?:property|name)=["'](?:og:image|twitter:image)["'][^>]*>/gi)||[];
+ meta.forEach(x=>{const c=x.match(/content=["']([^"']+)["']/i);if(c)push(c[1])});
+ const ld=t.match(/"image"\s*:\s*(?:"([^"]+)"|\[\s*"([^"]+)")/gi)||[];
+ ld.forEach(x=>{const c=x.match(/"(https?:[^"]+)"/);if(c)push(c[1])});
+ // daftar gambar produk/varian/model dari JSON marketplace & TikTok
+ const fields=t.match(/"(?:images|imageList|image_list|productImages|product_images|skuImages|sku_images|variantImages|variant_images|gallery|photos|pictures|imageUrls|image_urls|coverImages|originCover|cover|thumbnail|thumbUrl|urlList)"\s*:\s*(\[[^\]]{0,6000}\]|"[^"]+")/gi)||[];
+ fields.forEach(x=>{(x.match(/https?:\/\/[^\s"'<>\\]+/gi)||[]).forEach(push)});
+ // gambar umum terakhir
+ (t.match(/https?:\/\/[^\s"'<>\\]+\.(?:jpg|jpeg|png|webp)(?:\?[^\s"'<>\\]*)?/gi)||[]).forEach(push);
+ return out}
+function titleFromText(text,link){const t=decodeEscapes(text);let m;
+ m=t.match(/^Title:\s*(.+)$/m);if(m&&cleanTitle(m[1]))return cleanTitle(m[1]);
+ m=t.match(/<meta[^>]+(?:property|name)=["'](?:og:title|twitter:title)["'][^>]*content=["']([^"']+)["']/i)
+   ||t.match(/<meta[^>]+content=["']([^"']+)["'][^>]*(?:property|name)=["'](?:og:title|twitter:title)["']/i);
+ if(m&&cleanTitle(m[1]))return cleanTitle(m[1]);
+ m=t.match(/"(?:productName|product_name|itemName|goodsName|productTitle)"\s*:\s*"([^"]{8,240})"/i);if(m&&cleanTitle(m[1]))return cleanTitle(m[1]);
+ m=t.match(/"desc"\s*:\s*"([^"]{3,300})"/);if(m){const d=titleFromDesc(m[1]);if(d)return d}
+ m=t.match(/"name"\s*:\s*"([^"]{8,200})"/);if(m&&cleanTitle(m[1])&&!/shopee|tokopedia|tiktok/i.test(m[1]))return cleanTitle(m[1]);
+ m=t.match(/<title[^>]*>([^<]+)<\/title>/i);if(m&&cleanTitle(m[1]))return cleanTitle(m[1]);
+ m=t.match(/"product_name"\s*:\s*"([^"]{8,240})"/i);if(m&&cleanTitle(m[1]))return cleanTitle(m[1]);
+ // nama dari alt foto produk (sering ada di Tokopedia/TikTok Shop)
+ const alts=[...t.matchAll(/<img[^>]+alt=["']([^"']{12,240})["']/gi)].map(x=>cleanTitle(x[1])).filter(x=>x&&x.split(' ').length>=3);
+ if(alts.length){const freq={};alts.forEach(x=>freq[x]=(freq[x]||0)+1);
+  const best=Object.entries(freq).sort((a,b)=>b[1]-a[1]||b[0].length-a[0].length)[0];
+  if(best)return best[0]}
+ // slug produk Tokopedia di URL tujuan hasil redirect
+ m=t.match(/tokopedia\.com\/[a-z0-9-]+\/([a-z0-9][a-z0-9-]{14,})/i);
+ if(m){const s=titleFromSlug(m[1]);if(s)return s}
+ // slug produk Shopee di dalam halaman tujuan share.google
+ m=t.match(/shopee\.co\.id\/([A-Za-z0-9\-_%]{15,})/);if(m){const s=titleFromSlug(m[1]);if(s)return s}
+ return titleFromSlug(link)}
+function verifyImage(u){return new Promise(res=>{const im=new Image();let done=false;
+ const fin=ok=>{if(!done){done=true;res(ok)}};
+ im.onload=()=>fin(im.naturalWidth>40&&im.naturalHeight>40);im.onerror=()=>fin(false);
+ setTimeout(()=>fin(false),9000);im.src=u})}
+async function loadPhotoChoices(candidates,seq,keepUrl,onProgress){const uniq=[];const seen=new Set();
+ candidates.forEach(u=>{const k=imageKey(u);if(goodImage(u)&&!seen.has(k)){seen.add(k);uniq.push(u)}});
+ const checked=[];
+ const saver=getJSON('aps_prefs',{}).dataSaver,maxCheck=saver?8:24,maxKeep=saver?4:12;for(let i=0;i<Math.min(uniq.length,maxCheck)&&checked.length<maxKeep;i+=6){
+  const batch=uniq.slice(i,i+6);
+  const ok=await Promise.all(batch.map(u=>verifyImage(u)));
+  if(seq!==fetchSeq)return 0;
+  batch.forEach((u,j)=>{if(ok[j]&&checked.length<maxKeep)checked.push(u)});if(onProgress)onProgress(Math.min(i+batch.length,Math.min(uniq.length,maxCheck)),Math.min(uniq.length,maxCheck),checked.length)}
+ if(seq!==fetchSeq)return 0;
+ if(keepUrl)setPhotoChoices([keepUrl,...checked],keepUrl);else setPhotoChoices(checked);
+ return checked.length}
+const stageNames=['','Membaca link produk','Mengambil nama produk','Mengumpulkan pilihan foto','Memeriksa foto yang bisa dimuat','Membuat prompt video'];
+let loadStageNow=0,loadPctMax=0;function setStage(n,detail){const loader=$('loader');if(!loader)return;loader.classList.add('on');loadStageNow=n;
+ document.querySelectorAll('#stages li').forEach(li=>{const k=+li.dataset.stage;
+  li.classList.toggle('done',k<n);li.classList.toggle('active',k===n);
+  li.querySelector('.dot').textContent=k<n?'✓':k});
+ $('loadTitle').textContent=stageNames[n]+'…';
+ if(detail)$('loadDetail').textContent=detail;
+ loadPctMax=Math.max(loadPctMax,n*20-10);$('loadBar').style.width=loadPctMax+'%'}
+function finishLoader(ok,detail){const loader=$('loader');if(!loader)return;
+ document.querySelectorAll('#stages li').forEach(li=>{const k=+li.dataset.stage;li.classList.remove('active','failed');if(ok||k<loadStageNow){li.classList.add('done');li.querySelector('.dot').textContent='✓'}else if(k===loadStageNow){li.classList.remove('done');li.classList.add('failed');li.querySelector('.dot').textContent='!'}});
+ $('spinner').style.display='none';if(ok)$('loadBar').style.width='100%';
+ $('loadTitle').textContent=ok?'Selesai ✓':'Proses selesai, perlu isi manual';
+ if(detail)$('loadDetail').textContent=detail;
+ setTimeout(()=>{loader.classList.remove('on');$('spinner').style.display='';loadPctMax=0},ok?1600:3400)}
+function cancelFetch(){fetchSeq++;const b=$('fetchBtn');if(b){b.disabled=false;b.textContent='Ambil Foto & Nama Produk'}finishLoader(false,'Pengambilan dibatalkan. Link tetap tersimpan, bisa dicoba lagi atau isi manual.');$('status').textContent='Pengambilan dibatalkan. Isi nama manual dan pencet Ganti Foto, atau coba ambil lagi.'}
+async function readTextCapped(r,max){if(!r.body||!r.body.getReader)return (await r.text()).slice(0,max);const reader=r.body.getReader(),dec=new TextDecoder();let out='';while(out.length<max){const {done,value}=await reader.read();if(done)break;out+=dec.decode(value,{stream:true})}try{reader.cancel()}catch(e){}return out.slice(0,max)}
+async function fetchProduct(manual){const link=extractUrl($('link').value);
+ if(!link){if(manual)toast('Tempel link dulu');return}
+ $('link').value=link;const seq=++fetchSeq;
+ if(looksLikeCodeTitle($('title').value))$('title').value='';
+ const keepManualPhoto=manualForLink===link&&photoUrl.startsWith('data:');
+ let host=link;try{host=new URL(link).hostname}catch(e){}
+ $('fetchBtn').disabled=true;$('fetchBtn').textContent='Sedang mengambil…';
+ setStage(1,'Link dari '+host+' dibaca. Menyiapkan jalur pengambilan nama dan foto.');
+ $('status').textContent='Mengambil foto & nama produk…';
+ let title='',candidates=[];
+ try{const u=new URL(link);
+  ['imgurl','img','image'].forEach(k=>{const v=u.searchParams.get(k);if(v)candidates.push(decodeURIComponent(v))});
+  title=titleFromSlug(u.searchParams.get('url')||link)}catch(e){}
+ candidates=candidates.filter(goodImage);
+ const sources=[
+  'https://api.allorigins.win/raw?url='+encodeURIComponent(link),
+  'https://api.codetabs.com/v1/proxy?quest='+encodeURIComponent(link),
+  'https://corsproxy.io/?url='+encodeURIComponent(link),
+  'https://r.jina.ai/'+link];
+ let attempt=0;
+ for(const src of sources){if(seq!==fetchSeq)return;
+  if(title&&candidates.length>=8)break;
+  attempt++;
+  setStage(title?3:2,(title?'Nama: “'+title+'”. ':'Nama belum ketemu. ')+'Percobaan jalur '+attempt+' dari '+sources.length+' · foto terkumpul: '+candidates.length+'.');
+  try{const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),10000);
+   const r=await fetch(src,{signal:ctl.signal});clearTimeout(to);if(!r.ok)continue;
+   const text=await readTextCapped(r,2000000);if(!text||text.length<40)continue;
+   if(!title)title=titleFromText(text,link);
+   imageCandidatesFromText(text,link).forEach(u=>{if(!candidates.includes(u))candidates.push(u)});
+   setStage(title?3:2,(title?'Nama ketemu: “'+title+'”. ':'Nama belum ketemu dari jalur ini. ')+'Foto terkumpul sementara: '+candidates.length+'.');
+  }catch(e){}}
+ if(seq!==fetchSeq)return;
+ title=cleanTitle(title);
+ const oldTitle=$('title').value.trim();if(title)$('title').value=title;else if(looksLikeCodeTitle(oldTitle))$('title').value='';title=$('title').value.trim();
+ setStage(3,(title?'Nama: “'+title+'”. ':'Nama belum ketemu, nanti bisa diisi manual. ')+'Total calon foto terkumpul: '+candidates.length+'.');
+ let photoCount=0;
+ const oldPhoto=photoUrl,oldChoices=photoChoices.slice();
+ setStage(4,'Memeriksa '+Math.min(candidates.length,24)+' calon foto, memilih maksimal 12 yang benar-benar bisa dimuat.');
+ photoCount=await loadPhotoChoices(candidates,seq,keepManualPhoto?photoUrl:'',(done,total,okCount)=>{
+  if(seq===fetchSeq)setStage(4,'Foto diperiksa '+done+' dari '+total+' · yang lolos: '+okCount+(title?' · nama: “'+title+'”':''))});
+ if(!photoCount&&oldPhoto){photoChoices=oldChoices;setPhoto(oldPhoto)}let photoOk=!!photoUrl;
+ if(seq!==fetchSeq)return;
+ if(title&&photoOk)$('status').textContent='Berhasil. Nama produk masuk dan ada '+photoChoices.length+' pilihan foto/model. Pencet thumbnail untuk memilih foto utama, atau Ganti Foto untuk foto manual.';
+ else if(title)$('status').textContent='Nama produk masuk, tapi foto dari situs tidak bisa diambil. Pencet Ganti Foto untuk pilih dari galeri.';
+ else if(photoOk)$('status').textContent='Ada '+photoChoices.length+' pilihan foto/model, tapi nama produk tidak diberikan situs. Isi nama manual sebentar, lalu buat prompt.';
+ else $('status').textContent='Situs memblokir pengambilan otomatis. Isi nama manual dan pencet Ganti Foto, prompt tetap bisa dibuat.';
+ setStage(5,'Membuat 8 prompt video'+(title?' untuk “'+title+'”':'')+' dari '+photoChoices.length+' pilihan foto.');
+ syncProduct();
+ if(title){makePrompts();makeCaptions();saveHist()}
+ $('fetchBtn').disabled=false;$('fetchBtn').textContent='Ambil Foto & Nama Produk';
+ finishLoader(!!(title||photoOk),(title?'Nama: “'+title+'”. ':'Nama belum ketemu, isi manual ya. ')+'Pilihan foto: '+photoChoices.length+'. Prompt video: 8 variasi.')}
+function makePrompts(){const t=$('title').value.trim()||'produk ini',lang=$('lang').value;
+ const base='Produk: '+t+'. Gunakan foto/model terpilih sebagai referensi produk. Video vertikal 9:16, 8 detik, realistis, cahaya terang, tanpa teks, tanpa subtitle, tanpa watermark. Dialog bahasa '+lang+', fokus hanya pada produk, jangan mengarang spesifikasi. Akhiri: “Buruan cek keranjang kuning.”';
+ const kinds=[['Review Tangan Saja','Hanya dua tangan perempuan dewasa memegang sudut produk, menyentuh tekstur, mengangkat sedikit, lalu meletakkan rapi di tengah meja bersih.'],
+ ['Model Wanita Review Produk','Model wanita dewasa umum, pakaian sopan tertutup, memegang produk di samping wajah, tersenyum, menunjukkan detail produk ke kamera.'],
+ ['Cerita Warung','Suasana warung desa pagi, produk di meja kayu, tangan mengambil produk, kamera mendekat perlahan.'],
+ ['Unboxing','Paket dibuka di meja bersih, produk dikeluarkan perlahan, kamera close-up pada produk.'],
+ ['Close-up Tekstur','Kamera sangat dekat menyusuri permukaan produk, tekstur terlihat jelas, gerakan halus.'],
+ ['Hook Penasaran','Detik pertama produk muncul mengejutkan dari samping frame, lalu ditunjukkan jelas ke kamera.'],
+ ['Sebelum–Sesudah','Tampilkan kebutuhan sehari-hari, lalu produk dipakai/ditunjukkan sebagai solusinya, tanpa klaim berlebihan.'],
+ ['Tanya Jawab','Satu pertanyaan singkat tentang produk, lalu jawab sambil menunjukkan produk dari dua sudut.']];
+ currentPrompts=kinds.map(k=>({name:k[0],text:base+' '+k[1]}));
+ $('list').innerHTML=currentPrompts.map((k,i)=>'<div class="prompt"><h3>'+(i+1)+'. '+esc(k.name)+'</h3><p>'+esc(k.text)+'</p><div class="row"><button class="soft" onclick="copyText(currentPrompts['+i+'].text)">Salin Prompt</button><button class="soft" onclick="executePhotoPrompt()">1. GPT Foto</button><button class="soft" onclick="executePrompt('+i+',\'https://flow.google.com/\')">2. Flow Video</button></div></div>').join('');
+ syncExec();
+ saveHist()}
+
+function makePhotoPrompt(){const t=$('title').value.trim()||'produk ini',style=$('photoStyle')?$('photoStyle').value:'model wanita dewasa umum memegang produk';
+ const scenes={'model wanita dewasa umum memegang produk':'model wanita dewasa umum, bukan tokoh tertentu, pakaian sopan tertutup, tersenyum lembut, memegang produk di samping wajah dengan dua tangan normal, wajah tiga perempat menghadap kamera, produk terlihat besar dan jelas',
+ 'tangan saja memegang produk':'hanya dua tangan perempuan dewasa yang lembut memegang sudut produk di atas meja bersih, tanpa wajah, sepuluh jari normal, produk menjadi fokus utama',
+ 'produk di meja warung':'produk berdiri rapi di meja kayu warung desa yang terang, latar rak warung lembut tidak mengganggu, satu tangan perempuan dewasa menyentuh sisi produk',
+ 'close-up produk':'close-up produk memenuhi sebagian besar frame, tekstur dan detail produk terlihat sangat jelas, latar bersih terang'};
+ return 'Buat foto vertikal 9:16 sebagai start frame video affiliate untuk produk: '+t+'. Gunakan foto produk yang saya unggah sebagai referensi utama. Pertahankan produk persis sama: bentuk, warna, kemasan, logo, tulisan, dan detailnya jangan diubah, jangan diganti produk lain, jangan menambah klaim atau spesifikasi. Adegan: '+(scenes[style]||scenes['model wanita dewasa umum memegang produk'])+'. Cahaya pagi terang alami, realistis seperti foto kamera handphone, fokus tajam pada produk, komposisi aman untuk video vertikal, tidak ada teks tambahan, tidak ada subtitle, tidak ada watermark, tidak ada tangan/jari berlebih.'}
+function syncPhotoPrompt(){if($('photoPrompt'))$('photoPrompt').value=makePhotoPrompt()}
+function executePhotoPrompt(){syncExec();go('execute');openExecution('https://chatgpt.com/',$('photoPrompt').value)}
+function onPhotoSaved(ok,name){if(ok){markFlow('download',true);toast('Tersimpan di Galeri > Pictures > Affiliate Prompt Studio > '+name)}else toast('Download foto gagal. Coba lagi atau Ganti Foto.')}
+async function downloadPhoto(){if(!photoUrl){toast('Pilih foto produk dulu');return}
+ const title=($('title').value.trim()||'produk-affiliate').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,50)||'produk-affiliate';
+ const d=new Date(),pad=n=>String(n).padStart(2,'0');
+ const name='Referensi-GPT-'+title+'-'+d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'-'+pad(d.getHours())+pad(d.getMinutes())+pad(d.getSeconds())+'.jpg';
+ let source=photoUrl;
+ try{if(source.startsWith('blob:')){const blob=await(await fetch(source)).blob();source=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(blob)})}}catch(e){}
+ if(window.AndroidBridge&&AndroidBridge.saveImage){AndroidBridge.saveImage(name,source);toast('Menyimpan ke Galeri > Pictures > Affiliate Prompt Studio…');return}
+ const a=document.createElement('a');a.href=source;a.download=name;a.target='_blank';document.body.appendChild(a);a.click();a.remove();toast('Download foto dimulai')}
+
+
+const flowSteps=[['product','Produk siap','Nama dan foto produk sudah masuk'],['download','Referensi diunduh','Foto produk siap diunggah ke GPT'],['gpt','GPT dibuka','Prompt foto sudah disalin'],['photo','Hasil foto GPT disimpan','Start frame siap untuk Flow'],['flow','Flow dibuka','Prompt video sudah disalin'],['video','Hasil video disimpan','Video siap dicek dan diposting']];
+let flowState={};
+function flowKey(){return ($('link').value.trim()||$('title').value.trim()||'produk').toLowerCase()}
+function loadFlow(){try{flowState=JSON.parse(localStorage.getItem('aps_flow')||'{}')}catch(e){flowState={}} if(flowState.key!==flowKey())flowState={key:flowKey()};renderFlow()}
+function saveFlow(){flowState.key=flowKey();try{localStorage.setItem('aps_flow',JSON.stringify(flowState))}catch(e){} renderFlow()}
+function markFlow(k,v){if(!flowState.key)loadFlow();flowState[k]=v?Date.now():0;if(k==='done'&&v){flowSteps.forEach(x=>flowState[x[0]]=flowState[x[0]]||Date.now())}saveFlow()}
+function resetFlow(){flowState={key:flowKey()};saveFlow();toast('Tahap diulangi')}
+function renderFlow(){const box=$('flowChecklist');if(!box)return;let done=0,nowFound=false;
+ box.innerHTML=flowSteps.map((x,i)=>{const ok=!!flowState[x[0]];if(ok)done++;const now=!ok&&!nowFound;if(now)nowFound=true;
+  return '<div class="check '+(ok?'done':now?'now':'')+'"><span class="dot">'+(ok?'✓':i+1)+'</span><span>'+x[1]+'<small>'+x[2]+'</small></span></div>'}).join('');
+ $('flowBar').style.width=Math.round(done/flowSteps.length*100)+'%';
+ $('flowStatus').textContent=done===flowSteps.length?'Selesai ✓ 6 dari 6 tahap. Video siap dicek dan diposting.':'Tahap '+done+' dari 6 · berikutnya: '+(flowSteps.find(x=>!flowState[x[0]])||['','Selesai'])[1];
+ const pm=$('gptResultMeta'),vm=$('flowResultMeta');
+ if(pm&&flowState.photoMeta)pm.textContent='Tersimpan: '+flowState.photoMeta;
+ if(vm&&flowState.videoMeta)vm.textContent='Tersimpan: '+flowState.videoMeta;
+ const im=$('gptResultImg');if(im&&flowState.photoData){im.src=flowState.photoData;im.style.display='block'}}
+function openGpt(){markFlow('gpt',true);openExecution('https://chatgpt.com/',$('photoPrompt').value)}
+function openFlowStage(){markFlow('flow',true);openExecution('https://flow.google.com/',$('execPrompt').value)}
+function saveResultFile(e,kind){const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
+ const meta=f.name+' · '+(f.size/1048576).toFixed(2)+' MB · '+new Date().toLocaleString('id-ID');
+ if(kind==='photo'){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');const scale=Math.min(1,720/Math.max(im.width,im.height));c.width=Math.round(im.width*scale);c.height=Math.round(im.height*scale);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+   flowState.photoData=c.toDataURL('image/jpeg',.82);flowState.photoMeta=meta;markFlow('photo',true);toast('Hasil foto GPT tersimpan')};im.src=r.result};r.readAsDataURL(f)}
+ else{flowState.videoMeta=meta;const v=$('flowResultVideo');if(v){v.src=URL.createObjectURL(f);v.style.display='block'}markFlow('video',true);toast('Hasil video Flow tercatat')}}
+function downloadSavedResult(kind){if(kind==='photo'&&flowState.photoData){if(window.AndroidBridge&&AndroidBridge.saveImage){AndroidBridge.saveImage('Hasil-GPT-Start-Frame.jpg',flowState.photoData);toast('Menyimpan ke Galeri > Pictures > Affiliate Prompt Studio…')}else{const a=document.createElement('a');a.href=flowState.photoData;a.download='Hasil-GPT-Start-Frame.jpg';a.click()}}else toast('Belum ada hasil foto tersimpan')}
+function setTheme(t,opts){document.body.dataset.theme=t;document.querySelectorAll('[data-theme-btn]').forEach(b=>{const on=b.dataset.themeBtn===t;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')});try{const x=JSON.parse(localStorage.getItem('aps_settings')||'{}');x.theme=t;localStorage.setItem('aps_settings',JSON.stringify(x))}catch(e){} if(!opts||!opts.diam)toast('Tema diganti')}
+function saveSettings(){try{const old=JSON.parse(localStorage.getItem('aps_settings')||'{}');localStorage.setItem('aps_settings',JSON.stringify({lang:$('setLang').value,exec:$('setExec').value,theme:old.theme||document.body.dataset.theme||'biru'}))}catch(e){} $('lang').value=$('setLang').value;refreshPickers();toast('Pengaturan tersimpan')}
+function loadSettings(){let x={};try{x=JSON.parse(localStorage.getItem('aps_settings')||'{}')}catch(e){} if(x.lang){$('setLang').value=x.lang;$('lang').value=x.lang} if(x.exec)$('setExec').value=x.exec;setTheme(x.theme||'biru',{diam:true})}
+function openFlow(prompt){copyText(prompt);openExecution('https://flow.google.com/',prompt)}
+function syncExec(){const c=$('execChoice');if(!c)return;const old=c.value;
+ c.innerHTML=currentPrompts.length?currentPrompts.map((k,i)=>'<option value="'+i+'">'+(i+1)+'. '+esc(k.name)+'</option>').join(''):'<option value="">Belum ada prompt</option>';
+ if(old&&currentPrompts[+old])c.value=old;
+ $('execProduct').textContent=($('title').value.trim()||'Belum ada produk')+(photoChoices.length?' · '+photoChoices.length+' pilihan foto':'');
+ const ep=$('execPhoto');if(ep){if(photoUrl){ep.src=photoUrl;ep.style.display='block';$('execPhotoEmpty').style.display='none'}else{ep.removeAttribute('src');ep.style.display='none';$('execPhotoEmpty').style.display='block'}}
+ syncPhotoPrompt();syncExecPrompt();refreshPickers();if($('title').value.trim()&&photoUrl&&!flowState.product)markFlow('product',true);else renderFlow()}
+function syncExecPrompt(){const c=$('execChoice');if(c&&currentPrompts[+c.value])$('execPrompt').value=currentPrompts[+c.value].text}
+function executePrompt(i,url){const k=currentPrompts[i];if(!k)return;if($('execChoice'))$('execChoice').value=String(i);if($('execPrompt'))$('execPrompt').value=k.text;refreshPickers();openExecution(url,k.text)}
+function openExecution(url,prompt){prompt=prompt||$('execPrompt').value;copyText(prompt);
+ if(window.AndroidBridge&&AndroidBridge.openExecution){AndroidBridge.openExecution(url,prompt);toast('Prompt tersalin. Tempel di browser aplikasi.')}
+ else{window.open(url,'_blank');toast('Prompt tersalin. Browser internal hanya di aplikasi Android.')}}
+function hashtags(){const t=$('title').value.trim();const words=t.toLowerCase().replace(/[^a-z0-9\s]/g,' ').split(/\s+/).filter(w=>w.length>2).slice(0,5);return [...new Set(['#affiliate','#racunshopee','#tiktokshop',...words.map(w=>'#'+w)])].join(' ')}
+function makeCaptions(){const t=$('title').value.trim()||'produk ini';const caps=[
+ t+' ✨ Lihat detailnya sampai akhir ya. Cek keranjang kuning sebelum kehabisan! '+hashtags(),
+ 'Yang lagi cari '+t.toLowerCase()+', coba lihat yang ini dulu. Simpan videonya biar tidak hilang. '+hashtags(),
+ 'Review singkat '+t+'. Menurut kamu gimana? Tulis di komentar ya. '+hashtags()];
+ $('captions').innerHTML=caps.map((c,i)=>'<div class="prompt"><h3>Caption '+(i+1)+'</h3><p>'+esc(c)+'</p><button class="soft" onclick="copyText(this.previousElementSibling.textContent)">Salin Caption</button></div>').join('')}
+function getFav(){try{return JSON.parse(localStorage.getItem('aps_fav')||'[]')}catch(e){return[]}}
+function isFav(){const t=$('title').value.trim(),l=$('link').value.trim();return getFav().some(x=>x.title===t&&x.link===l)}
+function syncFavBtn(){const b=$('favBtn');if(b)b.textContent=isFav()?'⭐ Favorit Tersimpan':'⭐ Simpan Favorit'}
+function toggleFav(){const t=$('title').value.trim();if(!t){toast('Isi nama produk dulu');return}let f=getFav();const l=$('link').value.trim();
+ if(isFav())f=f.filter(x=>!(x.title===t&&x.link===l));else f.unshift({title:t,link:l,photo:photoUrl.startsWith('data:')?'':photoUrl,photos:photoChoices.filter(u=>!u.startsWith('data:')).slice(0,12),at:Date.now()});
+ localStorage.setItem('aps_fav',JSON.stringify(f.slice(0,50)));syncFavBtn();renderFavs();toast(isFav()?'Masuk favorit':'Dihapus dari favorit')}
+function renderFavs(){const f=getFav();$('favs').innerHTML=f.length?f.map((x,i)=>'<div class="hist"><b>'+esc(x.title)+'</b><span class="small">Favorit</span><div class="row" style="margin-top:8px"><button class="soft" onclick="loadFav('+i+')">Pakai Lagi</button><button class="soft" onclick="delFav('+i+')">Hapus</button></div></div>').join(''):'<p class="small">Belum ada produk favorit.</p>'}
+function loadFav(i){const x=getFav()[i];if(!x)return;$('title').value=x.title;$('link').value=x.link||'';manualForLink='';setPhotoChoices(x.photos&&x.photos.length?x.photos:(x.photo?[x.photo]:[]),x.photo);makePrompts();makeCaptions();syncFavBtn();go('prompts')}
+function delFav(i){const f=getFav();f.splice(i,1);localStorage.setItem('aps_fav',JSON.stringify(f));renderFavs();syncFavBtn()}
+function getSched(){try{return JSON.parse(localStorage.getItem('aps_sched')||'[]')}catch(e){return[]}}
+function addSchedule(){const time=$('schedTime').value;if(!time){toast('Pilih waktu dulu');return}const a=getSched();
+ a.unshift({time,note:$('schedNote').value.trim(),title:$('title').value.trim(),link:$('link').value.trim()});
+ a.sort((x,y)=>x.time.localeCompare(y.time));localStorage.setItem('aps_sched',JSON.stringify(a.slice(0,100)));renderSchedule();toast('Jadwal tersimpan')}
+function renderSchedule(){const a=getSched();$('schedList').innerHTML=a.length?a.map((x,i)=>'<div class="hist"><b>'+esc(x.title||x.note||'Konten affiliate')+'</b><span class="small">'+esc(new Date(x.time).toLocaleString('id-ID'))+(x.note?' · '+esc(x.note):'')+'</span><div class="row" style="margin-top:8px"><button class="soft" onclick="delSchedule('+i+')">Hapus Jadwal</button></div></div>').join(''):'<p class="small">Belum ada jadwal.</p>'}
+function delSchedule(i){const a=getSched();const x=a.splice(i,1)[0];localStorage.setItem('aps_sched',JSON.stringify(a));if(x&&window.AndroidBridge&&AndroidBridge.cancelReminder)AndroidBridge.cancelReminder(String(new Date(x.time).getTime()));renderSchedule()}
+function saveHist(){const t=$('title').value.trim();if(!t)return;let h=[];try{h=JSON.parse(localStorage.getItem('aps_hist')||'[]')}catch(e){}
+ h=h.filter(x=>x.title!==t);h.unshift({title:t,link:$('link').value,photo:photoUrl.startsWith('data:')?'':photoUrl,photos:photoChoices.filter(u=>!u.startsWith('data:')).slice(0,12),at:Date.now()});
+ try{localStorage.setItem('aps_hist',JSON.stringify(h.slice(0,30)));localStorage.setItem('aps_last',JSON.stringify({title:t,link:$('link').value,photo:photoUrl.startsWith('data:')?'':photoUrl,photos:photoChoices.filter(u=>!u.startsWith('data:')).slice(0,12)}))}catch(e){}}
+function renderHist(){let h=[];try{h=JSON.parse(localStorage.getItem('aps_hist')||'[]')}catch(e){}
+ $('hist').innerHTML=h.length?h.map((x,i)=>'<div class="hist"><b>'+esc(x.title)+'</b><span class="small">'+esc(new Date(x.at).toLocaleString('id-ID'))+'</span><div class="row" style="margin-top:8px"><button class="soft" onclick="loadHist('+i+')">Pakai Lagi</button></div></div>').join(''):'<p class="small">Belum ada riwayat.</p>'}
+function loadHist(i){const h=JSON.parse(localStorage.getItem('aps_hist')||'[]')[i];if(!h)return;$('title').value=h.title;$('link').value=h.link||'';manualForLink='';setPhotoChoices(h.photos&&h.photos.length?h.photos:(h.photo?[h.photo]:[]),h.photo);makePrompts();go('prompts')}
+async function clearHist(){if(!await appConfirm('Hapus Riwayat?','Semua riwayat produk akan dihapus dari aplikasi ini.','Ya, Hapus','🕘'))return;localStorage.removeItem('aps_hist');renderHist();toast('Riwayat dihapus')}
+// Tempel link = otomatis ambil foto & nama, tanpa perlu pencet tombol
+$('link').addEventListener('input',()=>{clearTimeout(autoTimer);
+ if(extractUrl($('link').value))autoTimer=setTimeout(()=>fetchProduct(false),700)});
+$('link').addEventListener('paste',()=>{clearTimeout(autoTimer);autoTimer=setTimeout(()=>fetchProduct(false),350)});
+$('title').addEventListener('input',()=>{syncProduct();syncFavBtn();syncPhotoPrompt();loadFlow()});
+try{const last=JSON.parse(localStorage.getItem('aps_last')||'null');if(last){$('title').value=cleanTitle(last.title||'');$('link').value=last.link||'';const saved=last.photos&&last.photos.length?last.photos:(last.photo?[last.photo]:[]);if(saved.length)Promise.all(saved.slice(0,12).map(u=>verifyImage(u))).then(ok=>setPhotoChoices(saved.filter((u,i)=>ok[i]),last.photo))}}catch(e){}
+const DEFAULT_PHOTO_STYLE='model wanita dewasa umum memegang produk';function resetPhotoStyleDefault(){const sel=$('photoStyle');if(sel)sel.value=DEFAULT_PHOTO_STYLE;refreshPickers();syncPhotoPrompt()}window.addEventListener('pageshow',resetPhotoStyleDefault);initLabels();const _sp=$('splash');if(_sp){_sp.addEventListener('click',()=>_sp.remove());setTimeout(()=>_sp.remove(),1500)}initPickers();resetPhotoStyleDefault();initAppDialog();loadFlow();syncProduct();syncFavBtn();renderFavs();renderSchedule();renderGallery();loadSettings();refreshPickers();
+</script>
+<script>
+/* ===== Update besar 4.3.7 ===== */
+const APP_VERSION='4.3.7';
+function openDeveloperEmail(){const email='nansolix@gmail.com';
+ if(window.AndroidBridge&&AndroidBridge.openEmail){AndroidBridge.openEmail(email);return}
+ copyText(email);toast('Email tersalin: '+email)}
+function getJSON(k,d){try{const v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v}catch(e){return d}}
+function setJSON(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){toast('Penyimpanan penuh')}}
+function statusLabel(v){return {belum:'Belum dibuat',working:'Sedang dibuat',done:'Selesai',posted:'Sudah diposting'}[v]||'Belum dibuat'}
+function currentMeta(){return {status:($('productStatus')||{}).value||'belum',group:(($('favGroup')||{}).value||'').trim()}}
+function saveCurrentMeta(){const m=getJSON('aps_meta',{});m[flowKey()]=currentMeta();setJSON('aps_meta',m);checkDuplicate();renderStats()}
+function loadCurrentMeta(){const m=getJSON('aps_meta',{})[flowKey()]||{};if($('productStatus'))$('productStatus').value=m.status||'belum';if($('favGroup'))$('favGroup').value=m.group||'';refreshPickers()}
+function checkDuplicate(){const box=$('duplicateWarn');if(!box)return;const t=$('title').value.trim().toLowerCase(),l=extractUrl($('link').value);
+ const all=[...getFav().map(x=>({...x,where:'favorit'})),...getJSON('aps_hist',[]).map(x=>({...x,where:'riwayat'}))];
+ const hit=all.find(x=>!((l&&extractUrl(x.link||'')===l)&&(t&&String(x.title||'').trim().toLowerCase()===t))&&((l&&extractUrl(x.link||'')===l)||(t&&String(x.title||'').trim().toLowerCase()===t)));
+ if(hit&&(t||l)){box.style.display='block';box.innerHTML='⚠️ <b>Produk ini sudah pernah dibuat</b> dan ada di '+esc(hit.where)+': '+esc(hit.title)+'. Tetap bisa dilanjutkan bila ingin membuat versi baru.'}
+ else box.style.display='none'}
+function saveTextFile(name,text,mime){mime=mime||'text/plain';
+ if(window.AndroidBridge&&AndroidBridge.saveFile){AndroidBridge.saveFile(name,text,mime);toast('Menyimpan '+name);return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:mime}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);toast('File dibuat')}
+function captionTexts(){return [...document.querySelectorAll('#captions .prompt p')].map(x=>x.textContent)}
+function exportPromptsCaptions(){if(!currentPrompts.length)makePrompts();if(!captionTexts().length)makeCaptions();
+ const t=$('title').value.trim()||'Produk Affiliate';
+ const text='AFFILIATE PROMPT STUDIO\nProduk: '+t+'\nLink: '+$('link').value.trim()+'\n\nPROMPT FOTO GPT\n'+makePhotoPrompt()+'\n\nPROMPT VIDEO\n'+currentPrompts.map((p,i)=>(i+1)+'. '+p.name+'\n'+p.text).join('\n\n')+'\n\nCAPTION\n'+captionTexts().map((c,i)=>(i+1)+'. '+c).join('\n\n');
+ saveTextFile('prompt-caption-'+t.toLowerCase().replace(/[^a-z0-9]+/g,'-').slice(0,50)+'.txt',text)}
+async function shareResult(){const t=$('title').value.trim()||'Produk Affiliate';if(!captionTexts().length)makeCaptions();
+ const text=t+'\n'+(captionTexts()[0]||'')+'\n'+$('link').value.trim();
+ try{if(navigator.share){await navigator.share({title:t,text});return}}catch(e){if(e&&e.name==='AbortError')return}
+ if(window.AndroidBridge&&AndroidBridge.shareText){AndroidBridge.shareText(t,text);return}copyText(text)}
+async function shareToTikTok(){if(!captionTexts().length)makeCaptions();copyText(captionTexts()[0]||$('title').value);
+ const blob=await idbGetVideo().catch(()=>null);
+ if(blob&&navigator.canShare){const f=new File([blob],'video-affiliate.mp4',{type:blob.type||'video/mp4'});
+  if(navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text:captionTexts()[0]||''});return}catch(e){if(e&&e.name==='AbortError')return}}}
+ if(window.AndroidBridge&&AndroidBridge.openTikTok){AndroidBridge.openTikTok();toast('Caption tersalin. Pilih video hasil Flow di TikTok.');return}
+ window.open('https://www.tiktok.com/upload','_blank');toast('Caption tersalin untuk TikTok')}
+/* IndexedDB: simpan hasil video penuh */
+function idb(){return new Promise((res,rej)=>{const r=indexedDB.open('affiliate-prompt-studio',1);
+ r.onupgradeneeded=()=>r.result.createObjectStore('media');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+async function idbPutVideo(blob,meta){const db=await idb();return new Promise((res,rej)=>{const tx=db.transaction('media','readwrite');
+ tx.objectStore('media').put({blob,meta,at:Date.now()},'video:'+flowKey());tx.oncomplete=res;tx.onerror=()=>rej(tx.error)})}
+async function idbGetVideo(){const db=await idb();return new Promise((res,rej)=>{const q=db.transaction('media').objectStore('media').get('video:'+flowKey());
+ q.onsuccess=()=>res(q.result?q.result.blob:null);q.onerror=()=>rej(q.error)})}
+let savedVideoUrl='';
+async function restoreSavedVideo(){try{const blob=await idbGetVideo();const v=$('flowResultVideo');if(!blob||!v)return;
+ if(savedVideoUrl)URL.revokeObjectURL(savedVideoUrl);savedVideoUrl=URL.createObjectURL(blob);v.src=savedVideoUrl;v.style.display='block';
+ if(!flowState.videoMeta)$('flowResultMeta').textContent='Video penuh tersimpan di aplikasi · '+(blob.size/1048576).toFixed(2)+' MB'}catch(e){}}
+function onVideoSaved(ok,name,where){const st=$('videoSaveStatus');if(st)st.textContent=ok?('✅ Tersimpan: '+where+' > '+name):'❌ Video belum tersimpan ke Galeri. Tekan Simpan Video di browser Flow, atau Simpan Video Manual di sini.';if(ok){markFlow('video',true);toast('Tersimpan di '+where+' > '+name)}}
+async function downloadSavedVideo(){const blob=await idbGetVideo().catch(()=>null);if(!blob){toast('Belum ada video penuh tersimpan');return}
+ if(window.AndroidBridge&&AndroidBridge.saveVideo){const buf=new Uint8Array(await blob.arrayBuffer());let bin='';for(let i=0;i<buf.length;i+=32768)bin+=String.fromCharCode.apply(null,buf.subarray(i,i+32768));AndroidBridge.saveVideo('Hasil-Video-Flow.mp4',btoa(bin));const st=$('videoSaveStatus');if(st)st.textContent='⏳ Menyimpan ke Galeri > Movies > Affiliate Prompt Studio…';toast('Menyimpan video ke Galeri > Movies > Affiliate Prompt Studio…');return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='hasil-video-flow.mp4';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);toast('Download video penuh dimulai')}
+async function shareSavedVideo(){const blob=await idbGetVideo().catch(()=>null);if(!blob){toast('Belum ada video penuh tersimpan');return}
+ const f=new File([blob],'hasil-video-flow.mp4',{type:blob.type||'video/mp4'});
+ if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:$('title').value||'Video Affiliate'});return}catch(e){if(e&&e.name==='AbortError')return}}
+ downloadSavedVideo();toast('Video diunduh, bagikan dari Galeri/Download')}
+/* Override simpan hasil: video penuh ke IndexedDB */
+const _saveResultFile=saveResultFile;
+saveResultFile=function(e,kind){const f=e.target.files&&e.target.files[0];
+ if(kind!=='video'){_saveResultFile(e,kind);return}
+ e.target.value='';if(!f)return;const meta=f.name+' · '+(f.size/1048576).toFixed(2)+' MB · '+new Date().toLocaleString('id-ID');
+ idbPutVideo(f,meta).then(()=>{flowState.videoMeta=meta+' · tersimpan penuh';const v=$('flowResultVideo');
+  if(savedVideoUrl)URL.revokeObjectURL(savedVideoUrl);savedVideoUrl=URL.createObjectURL(f);v.src=savedVideoUrl;v.style.display='block';
+  markFlow('video',true);setProductStatus('done');const st=$('videoSaveStatus');if(st)st.textContent='⏳ Menyimpan ke Galeri > Movies > Affiliate Prompt Studio…';toast('Menyimpan video manual ke Galeri…');downloadSavedVideo()}).catch(()=>toast('Gagal menyimpan video penuh'))};
+function setProductStatus(v){if($('productStatus'))$('productStatus').value=v;saveCurrentMeta();refreshPickers()}
+/* Favorit: kelompok, status, cari */
+const _toggleFav=toggleFav;
+toggleFav=function(){const before=isFav();_toggleFav();if(!before){const f=getFav();const m=currentMeta();
+ if(f[0]){f[0].group=m.group;f[0].status=m.status;setJSON('aps_fav',f)}}renderFavs();renderStats()};
+function itemBadges(x){const st=['belum','working','done','posted'].includes(x.status)?x.status:'belum';return '<span class="badge '+st+'">'+statusLabel(st)+'</span>'+(x.group?'<span class="badge">📁 '+esc(x.group)+'</span>':'')}
+renderFavs=function(){const q=(($('searchBox')||{}).value||'').toLowerCase(),g=($('groupFilter')||{}).value||'';
+ const all=getFav();const groups=[...new Set(all.map(x=>x.group).filter(Boolean))];
+ const gf=$('groupFilter');if(gf){const old=gf.value;gf.innerHTML='<option value="">Semua kelompok</option>'+groups.map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join('');gf.value=groups.includes(old)?old:'';refreshPickers()}
+ const rows=all.map((x,i)=>({x,i})).filter(({x})=>(!g||x.group===g)&&(!q||String(x.title).toLowerCase().includes(q)||String(x.group||'').toLowerCase().includes(q)));
+ $('favs').innerHTML=rows.length?rows.map(({x,i})=>'<div class="hist"><b>'+esc(x.title)+'</b>'+itemBadges(x)+'<div class="row" style="margin-top:8px"><button class="soft" onclick="loadFav('+i+')">Pakai Lagi</button><button class="soft" onclick="cycleStatus(\'fav\','+i+')">Ganti Status</button><button class="soft" onclick="delFav('+i+')">Hapus</button></div></div>').join(''):'<p class="small">Tidak ada favorit yang cocok.</p>'};
+renderHist=function(){const q=(($('searchBox')||{}).value||'').toLowerCase();const all=getJSON('aps_hist',[]);
+ const rows=all.map((x,i)=>({x,i})).filter(({x})=>!q||String(x.title).toLowerCase().includes(q));
+ $('hist').innerHTML=rows.length?rows.map(({x,i})=>'<div class="hist"><b>'+esc(x.title)+'</b><span class="small">'+esc(new Date(x.at).toLocaleString('id-ID'))+'</span><br>'+itemBadges(x)+'<div class="row" style="margin-top:8px"><button class="soft" onclick="loadHist('+i+')">Pakai Lagi</button><button class="soft" onclick="cycleStatus(\'hist\','+i+')">Ganti Status</button></div></div>').join(''):'<p class="small">Tidak ada riwayat yang cocok.</p>'};
+function cycleStatus(kind,i){const key=kind==='fav'?'aps_fav':'aps_hist',a=getJSON(key,[]);if(!a[i])return;
+ const order=['belum','working','done','posted'];a[i].status=order[(order.indexOf(a[i].status||'belum')+1)%4];setJSON(key,a);
+ renderFavs();renderHist();renderStats();toast('Status: '+statusLabel(a[i].status))}
+/* Simpan status/kelompok ke riwayat */
+const _saveHist=saveHist;
+saveHist=function(){_saveHist();const h=getJSON('aps_hist',[]);if(h[0]){Object.assign(h[0],currentMeta());setJSON('aps_hist',h)}checkDuplicate();renderStats()};
+/* Jadwal + pengingat */
+const _addSchedule=addSchedule;
+addSchedule=function(){const before=new Set(getSched().map(x=>x.time+'|'+(x.title||'')+'|'+(x.note||'')));_addSchedule();const a=getSched().find(x=>!before.has(x.time+'|'+(x.title||'')+'|'+(x.note||'')))||getSched()[0];const prefs=getJSON('aps_prefs',{});
+ if(a&&prefs.reminder!==false&&window.AndroidBridge&&AndroidBridge.scheduleReminder){
+  AndroidBridge.scheduleReminder(String(new Date(a.time).getTime()),a.title||'Konten affiliate',a.note||'Waktunya posting konten affiliate.')}
+ renderSchedule()};
+const _renderSchedule=renderSchedule;
+renderSchedule=function(){_renderSchedule();const now=Date.now();const next=getSched().filter(x=>new Date(x.time).getTime()>now)
+ .sort((a,b)=>new Date(a.time)-new Date(b.time))[0];const box=$('nextReminder');
+ if(box)box.textContent=next?'Pengingat berikutnya: '+(next.title||next.note||'Konten affiliate')+' · '+new Date(next.time).toLocaleString('id-ID'):'Belum ada jadwal berikutnya.'};
+function rescheduleAllReminders(){let n=0;getSched().forEach(x=>{const t=new Date(x.time).getTime();
+ if(t>Date.now()&&window.AndroidBridge&&AndroidBridge.scheduleReminder){AndroidBridge.scheduleReminder(String(t),x.title||'Konten affiliate',x.note||'Waktunya posting.');n++}});
+ toast(n?n+' pengingat dipasang':'Tidak ada jadwal mendatang / notifikasi hanya di aplikasi')}
+/* Statistik, komisi, ide */
+function renderStats(){const box=$('statsGrid');if(!box)return;const fav=getFav(),hist=getJSON('aps_hist',[]),sched=getSched(),comm=getJSON('aps_commission',[]);
+ const posted=[...fav,...hist].filter(x=>x.status==='posted').length;
+ const totalComm=comm.reduce((s,x)=>s+(+x.sales||0)*(+x.per||0),0);
+ box.innerHTML=[['Produk dibuat',hist.length],['Favorit',fav.length],['Sudah diposting',posted],['Jadwal',sched.length],
+ ['Total komisi','Rp'+totalComm.toLocaleString('id-ID')],['Template',getJSON('aps_templates',[]).length]]
+ .map(x=>'<div class="stat"><b>'+esc(x[1])+'</b><span>'+esc(x[0])+'</span></div>').join('')}
+function addCommission(){const product=$('commProduct').value.trim()||$('title').value.trim();if(!product){toast('Isi nama produk komisi');return}
+ const a=getJSON('aps_commission',[]);a.unshift({product,sales:+$('commSales').value||0,per:+$('commPer').value||0,at:Date.now()});
+ setJSON('aps_commission',a.slice(0,100));renderCommission();renderStats();toast('Catatan komisi tersimpan')}
+function renderCommission(){const a=getJSON('aps_commission',[]);const box=$('commissionList');if(!box)return;
+ const best=[...a].sort((x,y)=>(y.sales*y.per)-(x.sales*x.per))[0];
+ box.innerHTML=(best?'<div class="status">🏆 Paling menghasilkan: <b>'+esc(best.product)+'</b> · <span class="money">Rp'+(best.sales*best.per).toLocaleString('id-ID')+'</span></div>':'')+
+ (a.length?a.map((x,i)=>'<div class="hist"><b>'+esc(x.product)+'</b><span class="small">'+x.sales+' terjual × Rp'+(+x.per).toLocaleString('id-ID')+' = </span><span class="money">Rp'+(x.sales*x.per).toLocaleString('id-ID')+'</span><div class="row" style="margin-top:8px"><button class="soft" onclick="delCommission('+i+')">Hapus</button></div></div>').join(''):'<p class="small">Belum ada catatan komisi.</p>')}
+function delCommission(i){const a=getJSON('aps_commission',[]);a.splice(i,1);setJSON('aps_commission',a);renderCommission();renderStats()}
+function makeDailyIdeas(){const pool=[...getFav(),...getJSON('aps_hist',[])];const titles=[...new Set(pool.map(x=>x.title).filter(Boolean))];
+ const base=titles.length?titles:[$('title').value.trim()||'produk favorit'];
+ const angles=['Review jujur 8 detik: tunjukkan detail paling berguna.','Cerita warung pagi: masalah kecil lalu produk jadi solusi.','Close-up tekstur + satu kalimat hook penasaran.','Tanya jawab: jawab keberatan pembeli paling umum.','Sebelum–sesudah tanpa klaim berlebihan.'];
+ const day=Math.floor(Date.now()/86400000);
+ $('dailyIdeas').innerHTML=angles.map((a,i)=>{const t=base[(day+i)%base.length];
+  return '<div class="prompt"><h3>Ide '+(i+1)+' · '+esc(t)+'</h3><p>'+esc(a)+'</p><button class="soft" onclick="useIdea('+i+')">Pakai Ide Ini</button></div>'}).join('');
+ window._ideas=angles.map((a,i)=>({title:base[(day+i)%base.length],angle:a}))}
+function useIdea(i){const x=(window._ideas||[])[i];if(!x)return;$('title').value=x.title;makePrompts();makeCaptions();go('prompts');toast('Ide dipakai: '+x.angle)}
+/* Template sendiri */
+function renderTemplates(){const a=getJSON('aps_templates',[]);const box=$('templates');if(!box)return;
+ box.innerHTML=a.length?a.map((x,i)=>'<div class="hist"><b>'+esc(x.name)+'</b><span class="small">'+esc(x.body.slice(0,120))+'...</span><div class="row" style="margin-top:8px"><button class="soft" onclick="useTemplate('+i+')">Pakai Template</button><button class="soft" onclick="delTemplate('+i+')">Hapus</button></div></div>').join(''):'<p class="small">Belum ada template sendiri.</p>'}
+function saveTemplate(){const name=$('tplName').value.trim(),body=$('tplBody').value.trim();if(!name||!body){toast('Isi nama dan isi template');return}
+ const a=getJSON('aps_templates',[]);a.unshift({name,body});setJSON('aps_templates',a.slice(0,50));renderTemplates();renderStats();toast('Template tersimpan')}
+function useTemplate(i){const x=getJSON('aps_templates',[])[i];if(!x)return;if(!currentPrompts.length)makePrompts();
+ const text=x.body.replaceAll('{produk}',$('title').value.trim()||'produk ini').replaceAll('{bahasa}',$('lang').value);
+ currentPrompts.unshift({name:'Template: '+x.name,text});makePromptsFromCurrent();syncExec();toast('Template masuk prompt pertama')}
+function makePromptsFromCurrent(){$('list').innerHTML=currentPrompts.map((k,i)=>'<div class="prompt"><h3>'+(i+1)+'. '+esc(k.name)+'</h3><p>'+esc(k.text)+'</p><div class="row"><button class="soft" onclick="copyText(currentPrompts['+i+'].text)">Salin Prompt</button><button class="soft" onclick="executePhotoPrompt()">1. GPT Foto</button><button class="soft" onclick="executePrompt('+i+',\'https://flow.google.com/\')">2. Flow Video</button></div></div>').join('')}
+function delTemplate(i){const a=getJSON('aps_templates',[]);a.splice(i,1);setJSON('aps_templates',a);renderTemplates();renderStats()}
+/* Cadangan */
+const BACKUP_KEYS=['aps_fav','aps_hist','aps_sched','aps_last','aps_flow','aps_settings','aps_templates','aps_commission','aps_meta','aps_prefs'];
+function exportBackup(){const data={app:'Affiliate Prompt Studio',version:APP_VERSION,exportedAt:new Date().toISOString(),data:{}};
+ BACKUP_KEYS.forEach(k=>{const v=localStorage.getItem(k);if(v!=null)data.data[k]=v});
+ saveTextFile('cadangan-affiliate-prompt-studio.json',JSON.stringify(data,null,2),'application/json')}
+async function importBackup(e){const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
+ try{if(f.size>5000000)throw new Error('terlalu besar');const parsed=JSON.parse(await f.text());
+  if(!parsed||parsed.app!=='Affiliate Prompt Studio'||!parsed.data||typeof parsed.data!=='object')throw new Error('bukan cadangan aplikasi ini');
+  const data=parsed.data,keys=BACKUP_KEYS.filter(k=>typeof data[k]==='string');
+  if(!keys.length)throw new Error('cadangan kosong');
+  keys.forEach(k=>{if(data[k].length>2000000)throw new Error('isi cadangan terlalu besar');JSON.parse(data[k])});
+  if(!await appConfirm('Pulihkan Cadangan?','Data aplikasi sekarang akan diganti isi file cadangan.','Ya, Pulihkan','💾'))return;
+  const snapshot={};BACKUP_KEYS.forEach(k=>snapshot[k]=localStorage.getItem(k));
+  try{keys.forEach(k=>localStorage.setItem(k,data[k]))}catch(err){BACKUP_KEYS.forEach(k=>{if(snapshot[k]==null)localStorage.removeItem(k);else localStorage.setItem(k,snapshot[k])});throw err}
+  toast('Cadangan dipulihkan');setTimeout(()=>location.reload(),700)}
+ catch(err){toast('File cadangan tidak valid')}}
+/* Preferensi */
+let prefsTimer=null;function debounceSavePrefs(){clearTimeout(prefsTimer);prefsTimer=setTimeout(()=>saveAppPrefs(true),600)}
+function saveAppPrefs(diam){const p={lang:($('appLang')||{}).value||'id',dark:!!($('darkOn')||{}).checked,
+ dataSaver:!!($('dataSaverOn')||{}).checked,reminder:($('reminderOn')?$('reminderOn').checked:true),
+ updateUrl:(($('updateUrl')||{}).value||'').trim()};setJSON('aps_prefs',p);applyPrefs(p);if(!diam)toast('Pengaturan tersimpan')}
+function applyPrefs(p){p=p||getJSON('aps_prefs',{});document.body.classList.toggle('dark',!!p.dark);
+ document.body.classList.toggle('data-saver',!!p.dataSaver);
+ if($('darkOn'))$('darkOn').checked=!!p.dark;if($('dataSaverOn'))$('dataSaverOn').checked=!!p.dataSaver;
+ if($('reminderOn'))$('reminderOn').checked=p.reminder!==false;if($('updateUrl'))$('updateUrl').value=p.updateUrl||'';
+ if($('appLang'))$('appLang').value=p.lang||'id';applyLanguage(p.lang||'id');renderGallery()}
+
+/* Bahasa konsisten: Indonesia penuh / Sunda penuh, termasuk teks dinamis */
+const SU_DICT={
+"Tempel link produk → banyak pilihan foto/model & nama otomatis masuk → prompt video → eksekusi GPT/Flow di dalam aplikasi":"Tempel link produk → seueur pilihan foto/model & nami otomatis lebet → prompt video → eksekusi GPT/Flow di jero aplikasi",
+"Link produk":"Link produk","Ambil Foto & Nama Produk":"Candak Foto & Nami Produk","Menyiapkan…":"Nyiapkeun…",
+"Data yang sedang diproses akan muncul di sini.":"Data anu nuju diproses bakal muncul di dieu.",
+"Membaca link produk":"Maca link produk","Mengambil nama produk":"Nyandak nami produk","Mengumpulkan pilihan foto":"Ngumpulkeun pilihan foto",
+"Memeriksa foto yang bisa dimuat":"Mariksa foto anu tiasa dimuat","Membuat prompt video":"Ngadamel prompt video",
+"Siap. Tempel link produk, pilihan foto/model dan namanya otomatis diambil.":"Siap. Tempel link produk, pilihan foto/model sareng namina otomatis dicandak.",
+"Foto produk":"Foto produk","Foto produk akan muncul di sini.":"Foto produk bakal muncul di dieu.",
+"Atau pencet Ganti Foto untuk pilih dari galeri.":"Atanapi pencet Gentos Foto kanggo milih ti galeri.",
+"Pilihan foto / model":"Pilihan foto / model","Pilihan foto dari link akan muncul di sini. Pencet salah satu untuk jadi foto utama.":"Pilihan foto ti link bakal muncul di dieu. Pencet salah sahiji kanggo janten foto utama.",
+"Ganti Foto":"Gentos Foto","Hapus Foto":"Hapus Foto","Download Foto Terpilih untuk Referensi GPT":"Unduh Foto Kapilih kanggo Referensi GPT",
+"Nama / judul produk":"Nami / judul produk","Bahasa dialog":"Basa dialog","Sunda lembut":"Sunda lemes","Simpan Favorit":"Simpen Favorit",
+"Caption Siap Posting":"Caption Siap Posting","Buat 8 Prompt Video":"Damelkeun 8 Prompt Video",
+"Status & Kelompok Produk":"Status & Kelompok Produk","Status produk":"Status produk","Belum dibuat":"Acan didamel","Sedang dibuat":"Nuju didamel",
+"Selesai":"Rengse","Sudah diposting":"Tos diposting","Kelompok favorit":"Kelompok favorit","Bagikan Hasil":"Bagikeun Hasil",
+"Bagikan ke TikTok":"Bagikeun ka TikTok","Ide Konten Hari Ini":"Ide Konten Dinten Ieu","Produk":"Produk",
+"Belum ada foto produk.":"Acan aya foto produk.","Belum ada produk.":"Acan aya produk.","Buka Link":"Buka Link","Salin Judul":"Salin Judul",
+"Caption akan dibuat dari nama produk.":"Caption bakal didamel tina nami produk.","Prompt Video":"Prompt Video",
+"Belum dibuat. Isi produk dulu di Beranda.":"Acan didamel. Eusi produk heula di Beranda.",
+"Template Prompt Sendiri":"Template Prompt Sorangan","Tulis":"Tulis","dan":"sareng",", nanti diganti otomatis.":", engke digentos otomatis.",
+"Nama template":"Nami template","Isi template":"Eusi template","Simpan Template":"Simpen Template","Ekspor":"Ekspor",
+"Ekspor Prompt + Caption":"Ekspor Prompt + Caption","Eksekusi: GPT Dulu, Baru Flow":"Eksekusi: GPT Heula, Nembe Flow",
+"Alurnya dua tahap di browser dalam aplikasi. Tahap 1 GPT membuat foto/start frame dari foto produk terpilih. Tahap 2 Flow membuat video dari hasil GPT dan prompt video. Aplikasi tidak login/generate otomatis dan tidak memakai kredit sendiri; Aa tetap menempel prompt, mengunggah referensi, lalu menekan generate.":"Alurna dua tahap di browser jero aplikasi. Tahap 1 GPT ngadamel foto/start frame tina foto produk kapilih. Tahap 2 Flow ngadamel video tina hasil GPT sareng prompt video. Aplikasi henteu login/generate otomatis sareng henteu nganggo kredit sorangan; Aa tetep nempel prompt, ngunggah referensi, teras mencet generate.",
+"Produk yang dieksekusi":"Produk anu dieksekusi","Belum ada produk. Isi produk dulu di Beranda.":"Acan aya produk. Eusi produk heula di Beranda.",
+"Status tahap produksi":"Status tahap produksi","Ulangi Tahap":"Malikan Tahap","Tandai Selesai":"Tandaan Rengse",
+"Foto terpilih akan muncul di sini.":"Foto kapilih bakal muncul di dieu.","GPT — Buat Foto / Start Frame":"GPT — Damel Foto / Start Frame",
+"Download foto produk di atas, buka GPT, unggah foto itu sebagai referensi, lalu tempel prompt foto ini.":"Unduh foto produk di luhur, buka GPT, unggah foto eta janten referensi, teras tempel prompt foto ieu.",
+"Gaya foto GPT":"Gaya foto GPT","Model wanita dewasa umum memegang produk (utama)":"Model wanita dewasa umum nyepeng produk (utama)","Tangan saja memegang produk":"Panangan wae nyepeng produk",
+"Produk di meja warung":"Produk dina meja warung","Close-up produk":"Close-up produk","Prompt foto untuk GPT":"Prompt foto kanggo GPT",
+"Salin Prompt Foto":"Salin Prompt Foto","Download Referensi":"Unduh Referensi","1. Buka GPT di Aplikasi":"1. Buka GPT dina Aplikasi",
+"Hasil foto GPT":"Hasil foto GPT","Setelah GPT selesai, simpan hasilnya di sini sebagai referensi start frame untuk Flow.":"Saatos GPT rengse, simpen hasilna di dieu janten referensi start frame kanggo Flow.",
+"Belum ada hasil foto GPT.":"Acan aya hasil foto GPT.","Simpan Hasil Foto GPT":"Simpen Hasil Foto GPT","Download Lagi":"Unduh Deui",
+"Flow — Buat Video":"Flow — Damel Video",
+"Setelah foto/start frame dari GPT selesai dan diunduh, kembali ke aplikasi, buka Flow, unggah hasil GPT sebagai start frame, lalu tempel prompt video ini.":"Saatos foto/start frame ti GPT rengse sareng diunduh, uih deui ka aplikasi, buka Flow, unggah hasil GPT janten start frame, teras tempel prompt video ieu.",
+"Pilih prompt video":"Pilih prompt video","Prompt video untuk Flow":"Prompt video kanggo Flow","Salin Prompt Video":"Salin Prompt Video",
+"Perbarui dari Produk":"Anyarkeun tina Produk","2. Buka Flow di Aplikasi":"2. Buka Flow dina Aplikasi","Hasil video Flow":"Hasil video Flow",
+"Setelah video selesai, simpan referensinya di sini. Video penuh disimpan di penyimpanan aplikasi (IndexedDB), bisa diputar lagi, diunduh, dan dibagikan setelah aplikasi dibuka ulang.":"Saatos video rengse, simpen referensina di dieu. Video pinuh disimpen dina panyimpenan aplikasi (IndexedDB), tiasa diputer deui, diunduh, sareng dibagikeun saatos aplikasi dibuka deui.",
+"Belum ada hasil video Flow.":"Acan aya hasil video Flow.","Simpan Hasil Video Flow":"Simpen Hasil Video Flow","Video Selesai":"Video Rengse",
+"Download Video Penuh":"Unduh Video Pinuh","Bagikan Video":"Bagikeun Video",
+"Login Google dicoba di browser internal. Jika Google menolak login di WebView, gunakan tombol Browser Aman di toolbar sebagai cadangan.":"Login Google dicobi di browser internal. Pami Google nolak login di WebView, anggo tombol Browser Aman dina toolbar janten cadangan.",
+"Pengaturan":"Pengaturan","Bahasa dialog bawaan":"Basa dialog bawaan","Tujuan eksekusi bawaan":"Tujuan eksekusi bawaan",
+"Tema warna":"Tema warna","Biru Langit":"Biru Langit","Hitam Elegan":"Hideung Elegan","Ungu Premium":"Ungu Premium","Hijau Segar":"Hejo Seger","Pink Manis":"Pink Manis",
+"Buka Tujuan Bawaan di Aplikasi":"Buka Tujuan Bawaan dina Aplikasi",
+"Browser internal dipakai untuk GPT/Flow agar tetap di dalam aplikasi. Login Google dicoba di sana; bila Google menolak WebView, toolbar browser internal menyediakan tombol Browser Aman sebagai cadangan.":"Browser internal dianggo kanggo GPT/Flow supados tetep di jero aplikasi. Login Google dicobi di dinya; pami Google nolak WebView, toolbar browser internal nyayogikeun tombol Browser Aman janten cadangan.",
+"Bahasa, Mode Gelap & Hemat Kuota":"Basa, Mode Poek & Hemat Kuota","Bahasa aplikasi":"Basa aplikasi","Basa Sunda":"Basa Sunda",
+"Mode gelap penuh":"Mode poek pinuh","Tampilan gelap di semua menu":"Tampilan poek di sadaya menu","Hemat kuota foto":"Hemat kuota foto",
+"Pilihan foto dibatasi & pratinjau lebih ringan":"Pilihan foto diwatesan & pratinjau langkung hampang",
+"Cadangan Data":"Cadangan Data","Cadangkan favorit, riwayat, jadwal, template, komisi, dan pengaturan ke satu file JSON.":"Cadangkeun favorit, riwayat, jadwal, template, komisi, sareng pengaturan kana hiji file JSON.",
+"Buat Cadangan":"Damel Cadangan","Pulihkan Cadangan":"Mulihkeun Cadangan","Update Langsung di Aplikasi":"Update Langsung dina Aplikasi",
+"Versi sekarang":"Versi ayeuna",". Isi alamat file update JSON dari developer, lalu cek. Bila ada versi baru, APK diunduh langsung di aplikasi untuk dipasang. Versi web ini tersedia online di GitHub Pages.":". Eusi alamat file update JSON ti developer, teras cek. Pami aya versi anyar, APK diunduh langsung dina aplikasi kanggo dipasang. GitHub/halaman unduh acan dianggo sateuacan Aa tes.",
+"Alamat update (JSON)":"Alamat update (JSON)","Cek Update Sekarang":"Cek Update Ayeuna","Belum dicek.":"Acan dicek.",
+"Panduan":"Pituduh","Tempel link produk di Beranda, tunggu foto dan nama masuk.":"Tempel link produk di Beranda, antosan foto sareng nami lebet.",
+"Pilih foto/model terbaik, atur status dan kelompok.":"Pilih foto/model pangsaena, atur status sareng kelompok.",
+"Buat prompt, salin atau ekspor prompt + caption.":"Damel prompt, salin atanapi ekspor prompt + caption.",
+"Eksekusi tahap 1 GPT untuk foto, tahap 2 Flow untuk video.":"Eksekusi tahap 1 GPT kanggo foto, tahap 2 Flow kanggo video.",
+"Simpan hasil video penuh, lalu bagikan atau posting ke TikTok.":"Simpen hasil video pinuh, teras bagikeun atanapi posting ka TikTok.",
+"Catat jadwal, komisi, dan tandai produk sudah diposting.":"Catet jadwal, komisi, sareng tandaan produk tos diposting.",
+"Data Lokal":"Data Lokal","Favorit, riwayat, jadwal, dan produk terakhir tersimpan lokal di handphone.":"Favorit, riwayat, jadwal, sareng produk terakhir kasimpen lokal dina handphone.",
+"Hapus Riwayat":"Hapus Riwayat","Hapus Favorit":"Hapus Favorit","Hapus Jadwal":"Hapus Jadwal","Reset Data":"Reset Data",
+"Versi 4.3.7":"Versi 4.3.7","Tempel link → foto/nama → download referensi → GPT buat foto → Flow buat video.":"Tempel link → foto/nami → unduh referensi → GPT damel foto → Flow damel video.",
+"Versi 4.3.7 — tersedia online di GitHub Pages.":"Acan final sateuacan Aa tes di Redmi. Acan diupload ka GitHub.",
+"Jadwal Konten":"Jadwal Konten","Jadwal tersimpan lokal di aplikasi. Ini daftar pengingat, bukan posting otomatis.":"Jadwal kasimpen lokal dina aplikasi. Ieu daptar pangeling, sanes posting otomatis.",
+"Waktu posting":"Waktos posting","Catatan":"Catetan","Tambah Jadwal Produk Ini":"Tambih Jadwal Produk Ieu",
+"Pengingat Jadwal":"Pangeling Jadwal","Pengingat muncul sebagai notifikasi handphone pada waktu jadwal. Izinkan notifikasi bila diminta.":"Pangeling muncul janten notifikasi handphone dina waktos jadwal. Izinkeun notifikasi pami dipenta.",
+"Notifikasi jadwal":"Notifikasi jadwal","Aktif untuk jadwal baru":"Aktif kanggo jadwal anyar",
+"Pasang Ulang Semua Pengingat":"Pasang Deui Sadaya Pangeling","Belum ada jadwal berikutnya.":"Acan aya jadwal salajengna.",
+"Statistik":"Statistik","Cari & Saring":"Milarian & Saring","Cari favorit / riwayat":"Milarian favorit / riwayat","Semua kelompok":"Sadaya kelompok",
+"Catatan Komisi":"Catetan Komisi","Jumlah terjual":"Jumlah kajual","Komisi per penjualan (Rp)":"Komisi per penjualan (Rp)",
+"Simpan Catatan Komisi":"Simpen Catetan Komisi","Produk Favorit":"Produk Favorit","Riwayat":"Riwayat","Beranda":"Beranda",
+"Prompt":"Prompt","Eksekusi":"Eksekusi","Jadwal":"Jadwal","Atur":"Atur","Pilih":"Pilih","Ketuk salah satu pilihan":"Ketuk salah sahiji pilihan",
+"Konfirmasi":"Konfirmasi","Batal":"Batal","Batalkan Pengambilan":"Batalkeun Panyandakan","Ya, Lanjutkan":"Muhun, Lajengkeun","Belum ada pilihan":"Acan aya pilihan",
+"Tempel link Shopee / TikTok / share.google di sini":"Tempel link Shopee / TikTok / share.google di dieu",
+"Nama produk otomatis, atau isi manual":"Nami produk otomatis, atanapi eusi manual",
+"Contoh: Fashion, Dapur, Kecantikan":"Conto: Fashion, Dapur, Kecantikan","Contoh: Review warung pagi":"Conto: Review warung enjing",
+"Buat video vertikal 9:16 tentang {produk}. Dialog {bahasa}...":"Damel video vertikal 9:16 ngeunaan {produk}. Dialog {bahasa}...",
+"Prompt foto dibuat otomatis dari nama produk":"Prompt foto didamel otomatis tina nami produk",
+"Buat prompt dulu di Beranda, atau tulis prompt manual di sini":"Damel prompt heula di Beranda, atanapi tulis prompt manual di dieu",
+"Contoh: posting video review":"Conto: posting video review","Ketik nama produk...":"Ketik nami produk...","Nama produk":"Nami produk",
+"Alamat APK update kosong":"Alamat APK update kosong","Belum ada hasil foto tersimpan":"Acan aya hasil foto kasimpen",
+"Belum ada video penuh tersimpan":"Acan aya video pinuh kasimpen","Cadangan dipulihkan":"Cadangan dipulihkeun",
+"Caption tersalin untuk TikTok":"Caption kasalin kanggo TikTok","Caption tersalin. Pilih video hasil Flow di TikTok.":"Caption kasalin. Pilih video hasil Flow di TikTok.",
+"Catatan komisi tersimpan":"Catetan komisi kasimpen","Data lokal direset":"Data lokal direset","Download foto dimulai":"Unduh foto dimimitian",
+"Download video penuh dimulai":"Unduh video pinuh dimimitian","Favorit dihapus":"Favorit dihapus","File cadangan tidak valid":"File cadangan henteu valid",
+"File dibuat":"File didamel","Gagal menyimpan video penuh":"Gagal nyimpen video pinuh","Hasil foto GPT tersimpan":"Hasil foto GPT kasimpen",
+"Hasil video Flow tercatat":"Hasil video Flow kacatet","Isi nama dan isi template":"Eusi nami sareng eusi template",
+"Isi nama produk dulu":"Eusi nami produk heula","Isi nama produk komisi":"Eusi nami produk komisi","Jadwal dihapus":"Jadwal dihapus",
+"Jadwal tersimpan":"Jadwal kasimpen","Mengunduh foto referensi…":"Ngunduh foto referensi…","Pengaturan tersimpan":"Pengaturan kasimpen",
+"Penyimpanan penuh":"Panyimpenan pinuh","Pilih foto produk dulu":"Pilih foto produk heula","Pilih waktu dulu":"Pilih waktos heula",
+"Prompt tersalin. Browser internal hanya di aplikasi Android.":"Prompt kasalin. Browser internal mung dina aplikasi Android.",
+"Prompt tersalin. Tempel di browser aplikasi.":"Prompt kasalin. Tempel di browser aplikasi.","Riwayat dihapus":"Riwayat dihapus",
+"Tahap diulangi":"Tahap dimalikan","Tema diganti":"Tema digentos","Tempel link dulu":"Tempel link heula",
+"Template masuk prompt pertama":"Template lebet prompt kahiji","Template tersimpan":"Template kasimpen","Tersalin":"Kasalin",
+"Update diunduh di aplikasi":"Update diunduh dina aplikasi","Video diunduh, bagikan dari Galeri/Download":"Video diunduh, bagikeun ti Galeri/Unduhan",
+"Video penuh tersimpan di aplikasi":"Video pinuh kasimpen dina aplikasi","Sedang mengambil…":"Nuju nyandak…",
+"Mengambil foto & nama produk…":"Nyandak foto & nami produk…",
+"Foto dihapus. Pencet Ganti Foto untuk pilih foto lain, atau ambil ulang dari link.":"Foto dihapus. Pencet Gentos Foto kanggo milih foto sanes, atanapi candak deui tina link.",
+"Foto manual terpasang dan masuk pilihan pertama. Foto ini bisa diganti lagi kapan saja lewat tombol Ganti Foto.":"Foto manual kapasang sareng lebet pilihan kahiji. Foto ieu tiasa digentos deui iraha wae lewat tombol Gentos Foto.",
+"Foto dari galeri gagal dibaca. Coba foto lain.":"Foto ti galeri gagal dibaca. Cobi foto sanes.",
+"Nama produk masuk, tapi foto dari situs tidak bisa diambil. Pencet Ganti Foto untuk pilih dari galeri.":"Nami produk lebet, tapi foto ti situs henteu tiasa dicandak. Pencet Gentos Foto kanggo milih ti galeri.",
+"Situs memblokir pengambilan otomatis. Isi nama manual dan pencet Ganti Foto, prompt tetap bisa dibuat.":"Situs meblokir panyandakan otomatis. Eusi nami manual sareng pencet Gentos Foto, prompt tetep tiasa didamel.",
+"Hemat kuota aktif: 4 foto pertama ditampilkan. Matikan di Pengaturan untuk melihat semua.":"Hemat kuota aktif: 4 foto kahiji ditampilkeun. Pareuman di Pengaturan kanggo ningali sadayana.",
+"Isi alamat update JSON dulu. Server update belum dipasang sebelum Aa tes.":"Eusi alamat update JSON heula. Server update acan dipasang sateuacan Aa tes.",
+"Memeriksa update...":"Mariksa update...","Gagal memeriksa update. Periksa alamat dan koneksi internet.":"Gagal mariksa update. Pariksa alamat sareng koneksi internet.",
+"Produk dibuat":"Produk didamel","Favorit":"Favorit","Template":"Template","Paling menghasilkan":"Pangluhurna hasilna",
+"terjual":"kajual","Belum ada catatan komisi.":"Acan aya catetan komisi.","Belum ada template sendiri.":"Acan aya template sorangan.",
+"Pakai Template":"Anggo Template","Pakai Ide Ini":"Anggo Ide Ieu","Salin Prompt":"Salin Prompt","1. GPT Foto":"1. GPT Foto","2. Flow Video":"2. Flow Video",
+"Hapus":"Hapus","Pakai":"Anggo","Buka":"Buka","Jadwal berikutnya":"Jadwal salajengna",
+"Pulihkan Cadangan?":"Mulihkeun Cadangan?","Data aplikasi sekarang akan diganti isi file cadangan.":"Data aplikasi ayeuna bakal digentos eusi file cadangan.",
+"Ya, Pulihkan":"Muhun, Mulihkeun","Hapus semua riwayat?":"Hapus sadaya riwayat?","Hapus semua favorit?":"Hapus sadaya favorit?",
+"Hapus semua jadwal?":"Hapus sadaya jadwal?","Reset semua data lokal aplikasi?":"Reset sadaya data lokal aplikasi?",
+"Produk ini sudah pernah dibuat":"Produk ieu tos pernah didamel","Bahasa aplikasi: Indonesia":"Basa aplikasi: Indonesia",
+"Review Tangan Saja":"Review Panangan Wae","Model Wanita Review Produk":"Model Wanita Review Produk","Cerita Warung":"Carita Warung","Unboxing":"Unboxing","Close-up Tekstur":"Close-up Tekstur","Hook Penasaran":"Hook Panasaran","Sebelum–Sesudah":"Sateuacan–Saatos","Tanya Jawab":"Tanya Jawab","Belum ada favorit.":"Acan aya favorit.","Belum ada riwayat.":"Acan aya riwayat.","Belum ada jadwal.":"Acan aya jadwal."
+};
+const ID_DICT={};Object.keys(SU_DICT).forEach(k=>{if(SU_DICT[k]!==k)ID_DICT[SU_DICT[k]]=k});
+/* perbaikan kata Sunda lama agar mode Indonesia murni */
+Object.assign(ID_DICT,{"Mode Poek":"Mode Gelap","mode poek":"mode gelap","Poek":"Gelap","poek":"gelap","Pituduh":"Panduan","pituduh":"panduan","Basa":"Bahasa","basa":"bahasa","Nami":"Nama","nami":"nama","Damelkeun":"Buat","damel":"buat","Simpen":"Simpan","simpen":"simpan","Gentos":"Ganti","gentos":"ganti","Acan":"Belum","acan":"belum","Tos":"Sudah","tos":"sudah","Heula":"Dulu","heula":"dulu","Nembe":"Baru","nembe":"baru","Dinten Ieu":"Hari Ini","dinten ieu":"hari ini","Hideung":"Hitam","Hejo":"Hijau","Pinuh":"Penuh","pinuh":"penuh","Catetan":"Catatan","catetan":"catatan","Milarian":"Cari","milarian":"cari","Sadaya":"Semua","sadaya":"semua","Kajual":"Terjual","kajual":"terjual","Bagikeun":"Bagikan","bagikeun":"bagikan","Unduh":"Download","unduh":"download"});
+const SU_PATTERNS=[
+[/^Tahap (\d+) dari (\d+)$/,"Tahap $1 ti $2"],[/^Ada (\d+) pilihan foto\/model\. Pencet thumbnail untuk mengganti foto utama\.$/,"Aya $1 pilihan foto/model. Pencet thumbnail kanggo ngagentos foto utama."],
+[/^Berhasil\. Nama produk masuk dan ada (\d+) pilihan foto\/model\. Pencet thumbnail untuk memilih foto utama, atau Ganti Foto untuk foto manual\.$/,"Hasil. Nami produk lebet sareng aya $1 pilihan foto/model. Pencet thumbnail kanggo milih foto utama, atanapi Gentos Foto kanggo foto manual."],
+[/^Ada (\d+) pilihan foto\/model, tapi nama produk tidak diberikan situs\. Isi nama manual sebentar, lalu buat prompt\.$/,"Aya $1 pilihan foto/model, tapi nami produk henteu dipasihkeun situs. Eusi nami manual sakeudeung, teras damel prompt."],
+[/^Foto utama diganti ke pilihan (\d+) dari (\d+)\.$/,"Foto utama digentos kana pilihan $1 ti $2."],[/^Foto (\d+) terpilih$/,"Foto $1 kapilih"],
+[/^Sudah versi terbaru \((.+)\)\.$/,"Tos versi panganyarna ($1)."],[/^Pengingat: (.+)$/,"Pangeling: $1"],[/^Ide (\d+) · (.+)$/,"Ide $1 · $2"],
+[/^Tersimpan: (.+)$/,"Kasimpen: $1"],[/^Video penuh tersimpan di aplikasi · (.+)$/,"Video pinuh kasimpen dina aplikasi · $1"]];
+const ID_PATTERNS=[
+[/^Tahap (\d+) ti (\d+)$/,"Tahap $1 dari $2"],[/^Aya (\d+) pilihan foto\/model\. Pencet thumbnail kanggo ngagentos foto utama\.$/,"Ada $1 pilihan foto/model. Pencet thumbnail untuk mengganti foto utama."],
+[/^Hasil\. Nami produk lebet sareng aya (\d+) pilihan foto\/model\. Pencet thumbnail kanggo milih foto utama, atanapi Gentos Foto kanggo foto manual\.$/,"Berhasil. Nama produk masuk dan ada $1 pilihan foto/model. Pencet thumbnail untuk memilih foto utama, atau Ganti Foto untuk foto manual."],
+[/^Aya (\d+) pilihan foto\/model, tapi nami produk henteu dipasihkeun situs\. Eusi nami manual sakeudeung, teras damel prompt\.$/,"Ada $1 pilihan foto/model, tapi nama produk tidak diberikan situs. Isi nama manual sebentar, lalu buat prompt."],
+[/^Foto utama digentos kana pilihan (\d+) ti (\d+)\.$/,"Foto utama diganti ke pilihan $1 dari $2."],[/^Foto (\d+) kapilih$/,"Foto $1 terpilih"],
+[/^Tos versi panganyarna \((.+)\)\.$/,"Sudah versi terbaru ($1)."],[/^Pangeling: (.+)$/,"Pengingat: $1"],[/^Kasimpen: (.+)$/,"Tersimpan: $1"],
+[/^Video pinuh kasimpen dina aplikasi · (.+)$/,"Video penuh tersimpan di aplikasi · $1"]];
+let APP_LANG='id',_i18nBusy=false;
+function trText(t,lang){const raw=t,trim=t.trim();if(!trim)return t;
+ const lead=raw.slice(0,raw.length-raw.trimStart().length),tail=raw.slice(raw.trimEnd().length);
+ const dict=lang==='su'?SU_DICT:ID_DICT,pats=lang==='su'?SU_PATTERNS:ID_PATTERNS;
+ /* pisahkan emoji/ikon di depan */
+ const m=trim.match(/^([^\p{L}\p{N}]+)?([\s\S]*)$/u);const pre=m[1]||'',core=(m[2]||'').trim();
+ if(dict[core])return lead+pre+dict[core]+tail;
+ if(dict[trim])return lead+dict[trim]+tail;
+ for(const [re,rep] of pats){if(re.test(core))return lead+pre+core.replace(re,rep)+tail}
+ return t}
+function trNode(n){const p=n.parentElement;if(!p)return;
+ if(p.closest('script,style,textarea'))return;
+ if(p.closest('.prompt')&&!p.closest('button')){if(p.tagName==='H3'){const m=n.nodeValue.match(/^(\d+\.\s*)([\s\S]*)$/);if(m){const v=trText(m[2],APP_LANG);if(v!==m[2])n.nodeValue=m[1]+v}}return} /* isi prompt/caption tidak diubah */
+ if(p.closest('#ptitle,.hist b,.stat b'))return;
+ const v=trText(n.nodeValue,APP_LANG);if(v!==n.nodeValue)n.nodeValue=v}
+function trTree(root){if(_i18nBusy)return;_i18nBusy=true;
+ try{const w=document.createTreeWalker(root||document.body,NodeFilter.SHOW_TEXT);const nodes=[];while(w.nextNode())nodes.push(w.currentNode);nodes.forEach(trNode);
+ document.querySelectorAll('[placeholder]').forEach(el=>{const v=trText(el.getAttribute('placeholder'),APP_LANG);if(v!==el.getAttribute('placeholder'))el.setAttribute('placeholder',v)});
+ document.querySelectorAll('[aria-label]').forEach(el=>{const v=trText(el.getAttribute('aria-label'),APP_LANG);if(v!==el.getAttribute('aria-label'))el.setAttribute('aria-label',v)});
+ }finally{_i18nBusy=false}}
+const _i18nObs=new MutationObserver(ms=>{if(_i18nBusy)return;ms.forEach(m=>{if(m.type==='characterData')trNode(m.target);
+ m.addedNodes&&m.addedNodes.forEach(n=>{if(n.nodeType===3)trNode(n);else if(n.nodeType===1)trTree(n)})})});
+function applyLanguage(lang){APP_LANG=lang==='su'?'su':'id';document.documentElement.lang=APP_LANG;
+ trTree(document.body);refreshPickers();
+ if(!window._i18nOn){window._i18nOn=true;_i18nObs.observe(document.body,{subtree:true,childList:true,characterData:true})}}
+
+function setAppLanguage(lang){const p=getJSON('aps_prefs',{});p.lang=lang;setJSON('aps_prefs',p);applyPrefs(p);toast(lang==='su'?'Basa aplikasi: Sunda':'Bahasa aplikasi: Indonesia')}
+/* Hemat kuota: batasi galeri */
+const _renderGallery=renderGallery;
+renderGallery=function(){_renderGallery();const p=getJSON('aps_prefs',{});
+ if(p.dataSaver){['gallery','gallery2'].forEach(id=>{const g=$(id);if(g)[...g.children].forEach((c,i)=>c.style.display=i<4?'':'none')});
+  if($('galleryHint'))$('galleryHint').textContent='Hemat kuota aktif: 4 foto pertama ditampilkan. Matikan di Pengaturan untuk melihat semua.'}};
+/* Update langsung */
+function versionNewer(a,b){const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);
+ for(let i=0;i<3;i++){if((x[i]||0)>(y[i]||0))return true;if((x[i]||0)<(y[i]||0))return false}return false}
+async function checkForUpdate(){const url=(($('updateUrl')||{}).value||'').trim();const box=$('updateStatus');
+ if(!url){box.textContent='Isi alamat update JSON dulu. Server update belum dipasang sebelum Aa tes.';return}
+ if(!/^https:\/\//i.test(url)){box.textContent='Alamat update harus diawali https:// agar aman.';return}
+ box.textContent='Memeriksa update...';$('updateBtn').disabled=true;
+ try{const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),12000);
+  const r=await fetch(url,{cache:'no-store',signal:ctl.signal});clearTimeout(to);if(!r.ok)throw new Error(r.status);
+  const info=await r.json();const apk=String(info.apkUrl||info.url||'');
+  if(versionNewer(info.version,APP_VERSION)&&/^https:\/\//i.test(apk)){box.textContent='';const head=document.createElement('b');head.textContent='Update '+info.version+' tersedia. ';box.appendChild(head);box.appendChild(document.createTextNode(String(info.notes||'')));
+   const btn=document.createElement('button');btn.className='primary';btn.textContent='Download & Pasang Update';btn.onclick=()=>downloadUpdate(apk);box.appendChild(document.createElement('br'));box.appendChild(btn)}
+  else if(versionNewer(info.version,APP_VERSION))box.textContent='Update tersedia, tetapi alamat APK tidak aman (harus https).';
+  else box.textContent='Sudah versi terbaru ('+APP_VERSION+').'}
+ catch(e){box.textContent='Gagal memeriksa update. Periksa alamat dan koneksi internet.'}
+ $('updateBtn').disabled=false}
+function downloadUpdate(url){if(!url||!/^https:\/\//i.test(url)){toast('Alamat APK update tidak aman');return}
+ if(window.AndroidBridge&&AndroidBridge.downloadUpdate){AndroidBridge.downloadUpdate(url);toast('Update diunduh di aplikasi');return}
+ window.open(url,'_blank')}
+/* Navigasi: segarkan panel baru */
+const _go=go;
+go=function(id,btn){_go(id,btn);if(id==='history'){renderStats();renderCommission();renderFavs();renderHist()}
+ if(id==='prompts')renderTemplates();if(id==='schedule')renderSchedule();if(id==='execute')restoreSavedVideo();
+ if(id==='settings')applyPrefs();loadCurrentMeta();checkDuplicate()};
+/* Reset data ikut bersihkan data baru */
+const _resetLocalData=resetLocalData;
+resetLocalData=async function(){await _resetLocalData();
+ ['aps_templates','aps_commission','aps_meta'].forEach(k=>localStorage.removeItem(k));
+ try{const db=await idb();await new Promise(res=>{const tx=db.transaction('media','readwrite');tx.objectStore('media').clear();tx.oncomplete=res;tx.onerror=res})}catch(e){}
+ if(window.AndroidBridge&&AndroidBridge.cancelAllReminders)AndroidBridge.cancelAllReminders();
+ renderStats();renderTemplates();renderCommission()};
+/* Inisialisasi update 4.3.7 */
+loadCurrentMeta();checkDuplicate();if(getJSON('aps_prefs',{}).reminder!==false&&window.AndroidBridge&&AndroidBridge.scheduleReminder)getSched().forEach(x=>{const t=new Date(x.time).getTime();if(t>Date.now())AndroidBridge.scheduleReminder(String(t),x.title||'Konten affiliate',x.note||'Waktunya posting.')});renderStats();renderCommission();renderTemplates();renderFavs();renderHist();renderSchedule();applyPrefs();restoreSavedVideo();
+$('title').addEventListener('input',()=>{loadCurrentMeta();checkDuplicate()});
+$('link').addEventListener('input',()=>setTimeout(checkDuplicate,900));
+setInterval(()=>{const now=Date.now();getSched().forEach(x=>{const t=new Date(x.time).getTime();
+ if(t>now&&t-now<60000&&!x._warned){x._warned=1;toast('Pengingat: '+(x.title||x.note||'Konten affiliate'))}})},30000);
+</script>
+</body></html>
