@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Download Affiliate Prompt Studio 4.3.7 — Nansmuse</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:linear-gradient(160deg,#020617,#082f49 55%,#0c4a6e);color:#f0f9ff;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+  .card{max-width:480px;width:100%;background:rgba(2,6,23,.55);border:1px solid rgba(125,211,252,.35);border-radius:24px;padding:28px 24px;backdrop-filter:blur(10px);box-shadow:0 20px 60px rgba(0,0,0,.5)}
+  h1{font-size:24px;margin:0 0 6px}
+  .sub{color:#bae6fd;margin:0 0 18px;line-height:1.5}
+  .meta{background:rgba(14,165,233,.12);border:1px solid rgba(125,211,252,.25);border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.7;word-break:break-all}
+  button{width:100%;margin-top:18px;padding:16px;border:0;border-radius:16px;font-size:17px;font-weight:700;color:#082f49;background:linear-gradient(90deg,#7dd3fc,#38bdf8);cursor:pointer}
+  button:disabled{opacity:.55;cursor:wait}
+  #status{margin-top:14px;font-size:14px;line-height:1.6;color:#e0f2fe;min-height:22px}
+  .small{font-size:12px;color:#93c5fd;margin-top:16px;line-height:1.6}
+  a{color:#7dd3fc}
+</style>
+</head>
+<body>
+<main class="card">
+  <h1>Affiliate Prompt Studio 4.3.7</h1>
+  <p class="sub">Aplikasi Android bantu affiliate: tempel link produk, ambil foto &amp; nama produk, buat prompt foto untuk GPT, lalu prompt video untuk Flow.</p>
+  <div class="meta">
+    File: <b>Affiliate-Prompt-Studio-4.3.7.apk</b><br>
+    Ukuran: 624.779 byte<br>
+    SHA-256: 2fd08a5459b86fad83a415ed0d04d01ec5c87d03d32858cc8569703f7f3e5cc1<br>
+    Developer: Nansmuse — nansolix@gmail.com
+  </div>
+  <button id="dl" type="button">⬇ Download APK 4.3.7</button>
+  <div id="status" role="status"></div>
+  <p class="small">File APK disusun ulang di browser Anda dari data resmi di repositori GitHub ini dan diperiksa ukuran serta SHA-256-nya sebelum diunduh. Setelah terunduh, buka file APK untuk memasang. Bila Android meminta izin memasang dari browser, izinkan hanya untuk file ini.</p>
+  <p class="small"><a href="./">Buka versi web</a> · <a href="https://github.com/nansmuse/Nansmuse/tree/main/affiliate-prompt-studio">Lihat kode di GitHub</a></p>
+</main>
+<script>
+(function(){
+  var EXPECTED_SIZE = 624779;
+  var EXPECTED_SHA256 = "2fd08a5459b86fad83a415ed0d04d01ec5c87d03d32858cc8569703f7f3e5cc1";
+  var btn = document.getElementById("dl");
+  var status = document.getElementById("status");
+  function hex(buf){
+    return Array.prototype.map.call(new Uint8Array(buf), function(b){
+      return ("0" + b.toString(16)).slice(-2);
+    }).join("");
+  }
+  btn.addEventListener("click", function(){
+    btn.disabled = true;
+    status.textContent = "Mengambil data APK dari GitHub…";
+    fetch("Affiliate-Prompt-Studio-4.3.7.apk.b64", {cache:"no-store"})
+      .then(function(r){ if(!r.ok) throw new Error("HTTP " + r.status); return r.text(); })
+      .then(function(text){
+        status.textContent = "Menyusun file APK…";
+        var b64 = text.replace(/\s+/g, "");
+        var bin = atob(b64);
+        var bytes = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        if (bytes.length !== EXPECTED_SIZE) throw new Error("Ukuran file tidak cocok: " + bytes.length);
+        if (window.crypto && crypto.subtle && crypto.subtle.digest) {
+          return crypto.subtle.digest("SHA-256", bytes).then(function(hash){
+            if (hex(hash) !== EXPECTED_SHA256) throw new Error("SHA-256 tidak cocok, unduhan dibatalkan.");
+            return bytes;
+          });
+        }
+        return bytes;
+      })
+      .then(function(bytes){
+        var blob = new Blob([bytes], {type:"application/vnd.android.package-archive"});
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = "Affiliate-Prompt-Studio-4.3.7.apk";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(function(){ URL.revokeObjectURL(url); }, 60000);
+        status.textContent = "✅ APK 4.3.7 terverifikasi dan sedang diunduh. Buka file-nya untuk memasang.";
+        btn.disabled = false;
+      })
+      .catch(function(err){
+        status.textContent = "❌ Gagal: " + err.message + " Coba muat ulang halaman ini lalu tekan tombol lagi.";
+        btn.disabled = false;
+      });
+  });
+})();
+</script>
+</body>
+</html>
